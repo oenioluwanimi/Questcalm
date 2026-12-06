@@ -156,3 +156,9 @@ Safeguards:
 ## Deployment
 
 The output is fully static (`dist/`), so it can be deployed to Netlify, Vercel, Cloudflare Pages or any static host. Set `SITE_URL` and the `PUBLIC_*` variables in the host's environment before building. After launch, submit `/sitemap-index.xml` in Google Search Console.
+
+**Clean URLs.** Pages are built as files (`about.html`) and linked without the extension (`/about`), so the host must map one to the other:
+
+- **Vercel:** `vercel.json` sets `cleanUrls: true`. Without it, every internal link returns 404.
+- **Netlify and Cloudflare Pages:** they do this by default.
+- **Other hosts:** enable their equivalent, such as "pretty URLs" or an `.html` extension fallback.
