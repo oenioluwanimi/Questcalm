@@ -1,0 +1,7 @@
+/* Entry stylesheet — imported once by BaseLayout. */
+@import '@fontsource-variable/fraunces/soft.css';
+@import '@fontsource-variable/fraunces/soft-italic.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import './tokens.css';
+@import './base.css';
+@import './utilities.css';

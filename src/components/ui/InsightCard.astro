@@ -1,0 +1,128 @@
+---
+/**
+ * Article teaser used on the resource centre and in related lists: cover
+ * photograph, the article's small generative sigil as a quiet signature,
+ * and editorial metadata.
+ */
+import Photo from '@/components/ui/Photo.astro';
+import Sigil from '@/components/ui/Sigil.astro';
+import type { Insight } from '@/lib/utils/insights';
+import type { PhotoKey } from '@/data/photos';
+import { formatDate, readingTime } from '@/lib/utils/format';
+
+interface Props {
+  entry: Insight;
+  featured?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { entry, featured = false, headingLevel = 'h3' } = Astro.props;
+const { data } = entry;
+const Heading = headingLevel;
+---
+
+<article class:list={['card', { 'card--featured': featured }]} data-category={data.category}>
+  <a href={`/insights/${entry.id}`} class="card__link" data-cursor="Read">
+    <div class="card__art">
+      <Photo
+        photo={data.cover as PhotoKey}
+        aspect={featured ? '5 / 4' : '4 / 3'}
+        sizes={featured ? '(max-width: 768px) 92vw, 50vw' : '(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 30vw'}
+        widths={featured ? [600, 900, 1300] : [400, 640, 900]}
+        eager={featured}
+        reveal={false}
+      />
+      <span class="card__sigil" aria-hidden="true"><Sigil seed={data.seed} tone={data.tone} animate={false} /></span>
+    </div>
+    <div class="card__body">
+      <p class="card__meta">
+        <span class="card__cat">{data.category}</span>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime(entry.body)} min read</span>
+      </p>
+      <Heading class="card__title">{data.title}</Heading>
+      <p class="card__desc">{data.description}</p>
+      <p class="card__foot">
+        <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>
+        <span class="card__more">Read <span aria-hidden="true">→</span></span>
+      </p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card__link {
+    display: grid;
+    gap: 1.4rem;
+    text-decoration: none;
+    height: 100%;
+    align-content: start;
+  }
+  .card__art { position: relative; }
+  .card__art :global(.photo__img) {
+    transition: transform 1.6s var(--ease-out);
+  }
+  .card__link:hover .card__art :global(.photo__img) { transform: scale(1.04); }
+  /* The article's sigil, sitting on the photograph like a small seal. */
+  .card__sigil {
+    position: absolute;
+    right: 0.9rem;
+    bottom: -1.2rem;
+    width: 3.4rem;
+    padding: 0.35rem;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: 0 8px 24px -12px rgb(16 26 21 / 0.4);
+    transition: transform 1.2s var(--ease-out);
+  }
+  .card__link:hover .card__sigil { transform: rotate(18deg); }
+  .card__body { display: grid; gap: 0.7rem; align-content: start; }
+  .card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+  }
+  .card__cat { color: var(--accent); font-weight: 560; }
+  .card__title {
+    font-size: var(--fs-h4);
+    font-weight: 380;
+    line-height: 1.2;
+    transition: color var(--dur-base);
+  }
+  .card__link:hover .card__title { color: var(--accent); }
+  .card__desc { color: var(--fg-muted); font-size: 0.96rem; }
+  .card__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.8rem;
+    margin-top: 0.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+  .card__more {
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+  .card__more span { display: inline-block; transition: transform var(--dur-base) var(--ease-out); }
+  .card__link:hover .card__more span { transform: translateX(6px); }
+
+  .card--featured .card__link {
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(1.5rem, 4vw, 4.5rem);
+    align-items: center;
+  }
+  .card--featured .card__sigil { width: 4.5rem; right: 1.5rem; bottom: -1.6rem; }
+  .card--featured .card__title { font-size: var(--fs-h2); line-height: 1.04; font-weight: 300; }
+  .card--featured .card__desc { font-size: var(--fs-lead); line-height: 1.5; }
+  @media (max-width: 47.99rem) {
+    .card--featured .card__link { grid-template-columns: 1fr; }
+  }
+</style>

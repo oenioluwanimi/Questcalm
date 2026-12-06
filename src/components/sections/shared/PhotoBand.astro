@@ -1,0 +1,71 @@
+---
+/**
+ * A full-bleed photographic pause. Used sparingly — one per page at most —
+ * to give the eye somewhere to rest between denser chapters.
+ */
+import Photo from '@/components/ui/Photo.astro';
+import type { PhotoKey } from '@/data/photos';
+
+interface Props {
+  photo: PhotoKey;
+  eyebrow?: string;
+  /** Statement; may include <em>. */
+  statement: string;
+  focus?: string;
+}
+const { photo, eyebrow, statement, focus } = Astro.props;
+---
+
+<section class="band" data-theme="night" aria-label={eyebrow ?? 'A moment of reflection'}>
+  <Photo photo={photo} aspect="auto" shape="rect" class="band__photo" drift={0.1} focus={focus} sizes="100vw" widths={[800, 1200, 1600, 2000]} reveal={false} />
+  <div class="band__veil" aria-hidden="true"></div>
+  <div class="container band__inner">
+    {eyebrow && <p class="eyebrow" data-reveal="fade">{eyebrow}</p>}
+    <p class="band__statement" data-reveal="lines" set:html={statement} />
+  </div>
+</section>
+
+<style>
+  .band {
+    position: relative;
+    min-height: clamp(30rem, 88vh, 56rem);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    background: var(--c-night);
+    color: var(--fg);
+  }
+  .band :global(.band__photo) {
+    position: absolute;
+    inset: 0;
+  }
+  .band :global(.band__photo .photo__frame) {
+    height: 100%;
+    background: var(--c-night);
+  }
+  /* A night-to-dawn veil keeps text legible and ties the photo to the palette. */
+  .band__veil {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(16 26 21 / 0.35) 0%, rgb(16 26 21 / 0) 30%, rgb(16 26 21 / 0.2) 55%, rgb(16 26 21 / 0.82) 100%),
+      linear-gradient(90deg, rgb(16 26 21 / 0.45), transparent 60%);
+  }
+  .band__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-m);
+    padding-block: var(--space-2xl) var(--space-xl);
+  }
+  .band__statement {
+    max-width: 22ch;
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    text-shadow: 0 2px 30px rgb(16 26 21 / 0.4);
+  }
+  .band__statement :global(em) { color: var(--accent); }
+</style>

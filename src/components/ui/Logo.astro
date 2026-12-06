@@ -1,0 +1,62 @@
+---
+/**
+ * Quest Calm mark: a circle holding still water — a restless wave above a
+ * level horizon. The wave is the "quest", the horizon is the "calm".
+ */
+interface Props {
+  withWordmark?: boolean;
+  class?: string;
+}
+const { withWordmark = true, class: className } = Astro.props;
+---
+
+<span class:list={['logo', className]}>
+  <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+    <path d="M4.6 15.2c2.4-2.2 4.6-2.2 6.9 0s4.6 2.2 6.9 0 4.6-2.2 6.9 0 2.3 1.4 2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" class="logo__wave"></path>
+    <path d="M3.4 20.2h25.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+    <circle cx="16" cy="8.6" r="1.5" fill="currentColor" class="logo__sun"></circle>
+  </svg>
+  {withWordmark && (
+    <span class="logo__word">Quest <em>Calm</em></span>
+  )}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: inherit;
+  }
+  .logo__mark {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+  }
+  .logo__wave {
+    transition: d 600ms var(--ease-out);
+  }
+  .logo__sun {
+    transition: transform 600ms var(--ease-out);
+  }
+  :global(a:hover) > .logo .logo__wave,
+  .logo:hover .logo__wave {
+    d: path('M4.6 15.2c2.4-0.4 4.6-0.4 6.9 0s4.6 0.4 6.9 0 4.6-0.4 6.9 0 2.3 0.2 2.3 0.2');
+  }
+  :global(a:hover) > .logo .logo__sun,
+  .logo:hover .logo__sun {
+    transform: translateY(-1px);
+  }
+  .logo__word {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 380;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variation-settings: 'SOFT' 100;
+  }
+  .logo__word em {
+    font-weight: 300;
+  }
+</style>

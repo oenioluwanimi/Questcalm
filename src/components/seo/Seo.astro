@@ -1,0 +1,65 @@
+---
+/**
+ * Per-page SEO metadata: title, description, canonical, Open Graph, Twitter
+ * and optional JSON-LD graph. Every page passes a unique title + description.
+ */
+import { site } from '@/config/site';
+import { absoluteUrl } from '@/lib/utils/format';
+import { organisationSchema, websiteSchema } from '@/lib/utils/schema';
+
+export interface SeoProps {
+  title: string;
+  description: string;
+  /** Path to a social image, relative to the site root or absolute. */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  /** Additional JSON-LD nodes merged into the page's @graph. */
+  schema?: Record<string, unknown>[];
+  publishedTime?: Date;
+  modifiedTime?: Date;
+}
+
+const { title, description, image, imageAlt, type = 'website', noindex = false, schema = [], publishedTime, modifiedTime } =
+  Astro.props as SeoProps;
+
+const siteUrl = (Astro.site ?? new URL('https://questcalm.example')).toString();
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1'), siteUrl).toString();
+const fullTitle = title.includes(site.shortName) ? title : `${title} | ${site.name}`;
+const ogImage = absoluteUrl(image ?? site.defaultOgImage, siteUrl);
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [organisationSchema(siteUrl), websiteSchema(siteUrl), ...schema],
+};
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt ?? `${site.name} — ${site.tagline}`} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{site.integrations.searchConsoleVerification && (
+  <meta name="google-site-verification" content={site.integrations.searchConsoleVerification} />
+)}
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />

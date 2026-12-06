@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/shared/PageHero.astro';
+import { site } from '@/config/site';
+---
+
+<BaseLayout
+  title="Privacy Notice"
+  description="How Quest Calm Therapy collects, uses and protects the personal information you share through this website."
+>
+  <PageHero eyebrow="Privacy" lede="Your trust matters. This notice explains what information this website collects and how it is used.">
+    <Fragment slot="title">Privacy <em>notice</em></Fragment>
+  </PageHero>
+
+  <section class="section" data-theme="light">
+    <div class="container">
+      <div class="prose">
+        <p><em>This notice is a starting template and should be reviewed by Quest Calm Therapy (and, where appropriate, a legal adviser) before launch, to reflect your data protection obligations in the countries where you practise.</em></p>
+
+        <h2>What we collect</h2>
+        <p>When you send an enquiry, we collect the details you choose to provide: your name, email address, phone number (optional), preferred contact method, who the support is for, an area of interest, your availability and an optional short message.</p>
+        <p>We deliberately do not ask for medical history or other sensitive health information through the website. Please don’t include such details in the message field — they can be discussed privately once you are in contact with your counsellor.</p>
+
+        <h2>How we use it</h2>
+        <p>Your information is used only to respond to your enquiry and arrange an initial conversation. It is not sold or shared for marketing purposes.</p>
+
+        <h2>How enquiries are delivered</h2>
+        <p>Enquiries are sent securely over HTTPS to a form-handling service configured by {site.name}. That service processes the data on our behalf solely to deliver your message.</p>
+
+        <h2>Analytics and cookies</h2>
+        <p>This website does not use advertising cookies. If privacy-friendly, cookie-free analytics are enabled, they record anonymous, aggregate visit statistics only.</p>
+
+        <h2>Your rights</h2>
+        <p>You may ask to see, correct or delete the personal information we hold about you. To make a request, please get in touch via the <a href="/contact">contact page</a>.</p>
+
+        <h2>Updates</h2>
+        <p>We may update this notice from time to time. The latest version will always be available on this page.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

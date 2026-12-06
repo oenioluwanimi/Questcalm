@@ -1,0 +1,106 @@
+---
+/**
+ * Generative "sigil" artwork. Each service and article receives its own
+ * sculptural form, rendered at build time from a seed and a tonal palette —
+ * original imagery with zero image requests, crisp at any size.
+ */
+import { blobPath, createRng, tones, type Tone } from '@/lib/utils/organic';
+
+interface Props {
+  seed: number;
+  tone: Tone;
+  /** Gentle CSS breathing and orbit animation. */
+  animate?: boolean;
+  class?: string;
+  label?: string;
+}
+
+const { seed, tone, animate = true, class: className, label } = Astro.props;
+const palette = tones[tone];
+const rand = createRng(seed * 97);
+const uid = `s${seed}-${Math.floor(rand() * 1e6).toString(36)}`;
+
+const main = blobPath({ seed, points: 9, irregularity: 0.14 + rand() * 0.1, cx: 200, cy: 205, radius: 118 });
+const shadow = blobPath({ seed: seed + 7, points: 7, irregularity: 0.3, cx: 214, cy: 236, radius: 132 });
+const highlight = blobPath({ seed: seed + 3, points: 6, irregularity: 0.35, cx: 168, cy: 160, radius: 46 });
+const orbitTilt = Math.round(-35 + rand() * 70);
+const orbitRx = 150 + Math.round(rand() * 25);
+const orbitRy = 38 + Math.round(rand() * 26);
+const moonAngle = rand() * Math.PI * 2;
+const moon = { x: 200 + Math.cos(moonAngle) * orbitRx, y: 205 + Math.sin(moonAngle) * orbitRy };
+const lightX = 30 + Math.round(rand() * 20);
+---
+
+<svg
+  class:list={['sigil', { 'sigil--animate': animate }, className]}
+  viewBox="0 0 400 400"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  style={`--sigil-delay:${-(seed % 9)}s`}
+>
+  <defs>
+    <radialGradient id={`${uid}-body`} cx={`${lightX}%`} cy="28%" r="85%">
+      <stop offset="0%" stop-color={palette.glow}></stop>
+      <stop offset="38%" stop-color={palette.from}></stop>
+      <stop offset="100%" stop-color={palette.to}></stop>
+    </radialGradient>
+    <filter id={`${uid}-soft`} x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"></feGaussianBlur>
+    </filter>
+    <filter id={`${uid}-grain`} x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={seed} result="noise"></feTurbulence>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"></feColorMatrix>
+      <feComponentTransfer in="mono" result="faint"><feFuncA type="linear" slope="0.22"></feFuncA></feComponentTransfer>
+      <feComposite in="faint" in2="SourceGraphic" operator="in" result="grain"></feComposite>
+      <feBlend in="SourceGraphic" in2="grain" mode="multiply"></feBlend>
+    </filter>
+  </defs>
+
+  <path d={shadow} fill={palette.to} opacity="0.32" filter={`url(#${uid}-soft)`} class="sigil__shadow"></path>
+  <g class="sigil__body">
+    <path d={main} fill={`url(#${uid}-body)`} filter={`url(#${uid}-grain)`}></path>
+    <path d={highlight} fill={palette.glow} opacity="0.55" filter={`url(#${uid}-soft)`}></path>
+  </g>
+  <g class="sigil__orbit">
+    <g transform={`rotate(${orbitTilt} 200 205)`}>
+    <ellipse cx="200" cy="205" rx={orbitRx} ry={orbitRy} fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.45"></ellipse>
+    <circle cx={moon.x} cy={moon.y} r="5" fill="currentColor" opacity="0.8"></circle>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .sigil {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color: var(--fg);
+  }
+  .sigil__body,
+  .sigil__orbit,
+  .sigil__shadow {
+    transform-box: view-box;
+    transform-origin: 50% 51%;
+  }
+  .sigil--animate .sigil__body {
+    animation: sigil-breathe 9s var(--ease-in-out) infinite alternate;
+    animation-delay: var(--sigil-delay);
+  }
+  .sigil--animate .sigil__orbit {
+    animation: sigil-orbit 40s linear infinite;
+    animation-delay: var(--sigil-delay);
+  }
+  .sigil--animate .sigil__shadow {
+    animation: sigil-breathe 9s var(--ease-in-out) infinite alternate-reverse;
+    animation-delay: var(--sigil-delay);
+  }
+  @keyframes sigil-breathe {
+    from { transform: scale(0.97) rotate(-2deg); }
+    to { transform: scale(1.03) rotate(3deg); }
+  }
+  @keyframes sigil-orbit {
+    to { rotate: 360deg; }
+  }
+</style>

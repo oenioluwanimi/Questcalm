@@ -1,0 +1,321 @@
+---
+import { getImage, Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ClosingCta from '@/components/sections/shared/ClosingCta.astro';
+import Portrait from '@/components/ui/Portrait.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Button from '@/components/ui/Button.astro';
+import { therapist } from '@/data/therapist';
+import { breadcrumbSchema, therapistSchema } from '@/lib/utils/schema';
+import { absoluteUrl, pad2 } from '@/lib/utils/format';
+
+const siteUrl = (Astro.site ?? new URL('https://questcalm.example')).toString();
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Meet the therapist', href: '/meet-the-therapist' },
+];
+const shareImage = await getImage({ src: therapist.portrait, width: 1080, format: 'jpg' });
+const imageUrl = absoluteUrl(shareImage.src, siteUrl);
+
+const focus = [
+  { title: 'Addiction recovery', href: '/services/addiction-recovery', body: 'Compassionate support to understand what drives addiction and to build a life that sustains recovery.' },
+  { title: 'Trauma therapy', href: '/services/trauma-therapy', body: 'Gentle, paced work that puts safety first, helping painful experiences loosen their hold on the present.' },
+  { title: 'Grief counselling', href: '/services/grief-counselling', body: 'A steady companion through loss, with room for every feeling and time to find meaning again.' },
+  { title: 'Mental health support', href: '/services/mental-health-support', body: 'Support for anxiety, low mood, stress and the moments when life simply feels like too much.' },
+];
+---
+
+<BaseLayout
+  title="Meet Mojisola Adebimpe Oladele — Lead Counselor"
+  description="Mojisola Adebimpe Oladele is a Certified Professional Counselor/Therapist, Lead Counselor at Quest Calm Therapy and ANEPCO member, specialising in addiction, trauma and grief."
+  type="profile"
+  image={shareImage.src}
+  imageAlt={therapist.portraitAlt}
+  surface="dark"
+  schema={[therapistSchema(siteUrl, imageUrl), breadcrumbSchema(siteUrl, crumbs)]}
+>
+  <section class="profile-hero" data-theme="dark" aria-labelledby="profile-title">
+    <div class="profile-hero__glow" aria-hidden="true"></div>
+    <div class="container profile-hero__grid">
+      <div class="profile-hero__crumbs" data-reveal="fade"><Breadcrumbs crumbs={crumbs} /></div>
+
+      <h1 class="profile-hero__name" id="profile-title">
+        <span class="profile-hero__line" data-reveal="lines" data-reveal-immediate>Mojisola</span>
+        <span class="profile-hero__line profile-hero__line--italic" data-reveal="lines" data-reveal-immediate data-delay="0.12">Adebimpe</span>
+        <span class="profile-hero__line" data-reveal="lines" data-reveal-immediate data-delay="0.24">Oladele</span>
+      </h1>
+
+      <div class="profile-hero__portrait">
+        <Portrait eager sizes="(max-width: 768px) 86vw, 38vw" aspect="4 / 5" />
+      </div>
+
+      <dl class="profile-hero__facts" data-reveal-stagger>
+        <div><dt>Role</dt><dd>{therapist.role}, {therapist.organisation}</dd></div>
+        <div><dt>Credential</dt><dd>{therapist.credential}</dd></div>
+        <div><dt>Membership</dt><dd>{therapist.membership.name} ({therapist.membership.abbreviation})</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section profile-intro" data-theme="light" aria-labelledby="profile-about">
+    <div class="container grid">
+      <p class="eyebrow profile-intro__eyebrow" data-reveal="fade">Profile</p>
+      <h2 id="profile-about" class="profile-intro__statement">
+        <span data-scrub-text>Helping individuals of all ages achieve emotional wellbeing through self-discovery and personal growth.</span>
+      </h2>
+      <div class="profile-intro__copy">
+        <p class="lead" data-reveal="rise">{therapist.summary}</p>
+        <p class="muted" data-reveal="rise" data-delay="0.1">{therapist.practice}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section focus" data-theme="linen" aria-labelledby="focus-title">
+    <div class="container">
+      <div class="focus__head">
+        <p class="eyebrow" data-reveal="fade">Areas of specialisation</p>
+        <h2 id="focus-title" data-reveal="lines">Where Mojisola <em>can help</em></h2>
+      </div>
+      <ol class="focus__list" role="list">
+        {focus.map((f, i) => (
+          <li class="focus__item" data-reveal="rise">
+            <a href={f.href} class="focus__link" data-cursor="Read">
+              <span class="numeral focus__num">{pad2(i + 1)}</span>
+              <h3 class="focus__title">{f.title}</h3>
+              <p class="focus__body">{f.body}</p>
+              <span class="focus__more">Explore service <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section beyond" data-theme="dark" aria-labelledby="beyond-title">
+    <div class="container grid">
+      <div class="beyond__head">
+        <p class="eyebrow" data-reveal="fade">Beyond the counselling room</p>
+        <h2 id="beyond-title" data-reveal="lines">Strengthening the people who <em>support others</em></h2>
+      </div>
+      <div class="beyond__items">
+        <article class="beyond__item" data-reveal="rise">
+          <h3>Training church counsellors</h3>
+          <p>Mojisola has experience training church counsellors — equipping pastors, ministers and lay counsellors with the listening skills, understanding and safe practice to care for their congregations well.</p>
+          <Button href="/services/church-counsellor-training" variant="text">Counsellor training</Button>
+        </article>
+        <article class="beyond__item" data-reveal="rise" data-delay="0.1">
+          <h3>Stress management &amp; resilience workshops</h3>
+          <p>She leads workshops on stress management and resilience, helping groups understand pressure, protect their wellbeing and grow stronger together.</p>
+          <Button href="/services/stress-resilience-workshops" variant="text">Workshops</Button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section member" data-theme="light" aria-labelledby="member-title">
+    <div class="container member__inner">
+      <div class="member__seal" data-reveal="fade">
+        <Image
+          src={therapist.membership.logo}
+          alt={therapist.membership.logoAlt}
+          width={192}
+          densities={[1, 1.5]}
+          format="webp"
+          quality={92}
+          class="member__logo"
+        />
+      </div>
+      <div class="member__copy">
+        <p class="eyebrow" data-reveal="fade">Professional membership</p>
+        <h2 id="member-title" data-reveal="lines">A member of the {therapist.membership.name}</h2>
+        <p class="muted" data-reveal="rise">
+          As a {therapist.credential} and ANEPCO member, Mojisola brings professional standards and a deep commitment to ethical, compassionate care to every conversation.
+        </p>
+        <p class="member__note">
+          This membership is held personally by Mojisola. The ANEPCO logo is shown to identify that membership and does not indicate accreditation or endorsement of Quest Calm Therapy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta>
+    <Fragment slot="title">Begin a conversation <em>with Mojisola</em>.</Fragment>
+  </ClosingCta>
+</BaseLayout>
+
+<style>
+  .profile-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    padding-top: clamp(7rem, 6rem + 5vw, 10rem);
+    padding-bottom: var(--space-2xl);
+  }
+  .profile-hero__glow {
+    position: absolute;
+    inset: auto -20% -40% 30%;
+    height: 90%;
+    background: radial-gradient(closest-side, rgb(201 155 145 / 0.2), transparent);
+    pointer-events: none;
+  }
+  .profile-hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+  .profile-hero__crumbs { grid-column: 1 / -1; margin-bottom: var(--space-l); }
+  .profile-hero__name {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+    align-self: end;
+    z-index: 2;
+    font-size: clamp(3.4rem, 1rem + 9.6vw, 11rem);
+    font-weight: 260;
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    padding-bottom: var(--space-l);
+    pointer-events: none;
+  }
+  .profile-hero__line { display: block; }
+  .profile-hero__line--italic {
+    font-style: italic;
+    color: var(--accent);
+    padding-left: 12%;
+  }
+  .profile-hero__portrait {
+    grid-column: 8 / -1;
+    grid-row: 2 / span 2;
+    z-index: 1;
+  }
+  .profile-hero__facts {
+    grid-column: 1 / span 6;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-self: end;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+  .profile-hero__facts dt {
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 0.4rem;
+  }
+  .profile-hero__facts dd { margin: 0; font-size: 0.95rem; color: var(--fg-muted); }
+
+  .profile-intro__eyebrow { grid-column: 1 / -1; margin-bottom: var(--space-m); }
+  .profile-intro__statement {
+    grid-column: 1 / span 10;
+    font-size: clamp(2rem, 1.1rem + 3.4vw, 4.6rem);
+    font-weight: 290;
+    line-height: 1.06;
+  }
+  .profile-intro__copy {
+    grid-column: 6 / span 6;
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-xl);
+  }
+
+  .focus__head { margin-bottom: var(--space-xl); }
+  .focus__head h2 { margin-top: var(--space-s); font-size: var(--fs-h1); }
+  .focus__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  .focus__item { border-bottom: 1px solid var(--line); }
+  .focus__item:nth-child(odd) { border-right: 1px solid var(--line); }
+  .focus__link {
+    position: relative;
+    display: grid;
+    gap: 0.8rem;
+    padding: clamp(1.75rem, 3vw, 3rem);
+    height: 100%;
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .focus__link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--c-ivory);
+    clip-path: circle(0% at 0% 0%);
+    transition: clip-path 900ms var(--ease-out);
+  }
+  .focus__link:hover::before { clip-path: circle(150% at 0% 0%); }
+  .focus__num { font-size: 1.1rem; }
+  .focus__title { font-size: var(--fs-h3); }
+  .focus__body { color: var(--fg-muted); max-width: 28rem; }
+  .focus__more {
+    margin-top: 0.5rem;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .focus__more span { display: inline-block; transition: transform var(--dur-base) var(--ease-out); }
+  .focus__link:hover .focus__more span { transform: translateX(6px); }
+
+  .beyond__head {
+    grid-column: 1 / span 6;
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+  }
+  .beyond__head h2 { font-size: var(--fs-h2); }
+  .beyond__items {
+    grid-column: 8 / -1;
+    display: grid;
+    gap: var(--space-xl);
+    padding-top: var(--space-l);
+  }
+  .beyond__item {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .beyond__item h3 { font-size: var(--fs-h3); }
+  .beyond__item p { color: var(--fg-muted); }
+
+  .member__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  /* The real logo sits still, on its own white disc, ringed by a quiet halo. */
+  .member__seal {
+    justify-self: center;
+    width: 12rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.25rem rgb(255 255 255 / 0.45), 0 0 0 calc(1.25rem + 1px) var(--line), var(--shadow-soft);
+  }
+  .member__logo { width: 100%; height: auto; display: block; }
+  .member__note { font-size: 0.85rem; color: var(--fg-muted); max-width: 36rem; }
+  .member__copy { display: grid; gap: var(--space-m); max-width: 44rem; }
+  .member__copy h2 { font-size: var(--fs-h2); }
+
+  @media (max-width: 63.99rem) {
+    .profile-hero__name { grid-column: 1 / -1; grid-row: 2; font-size: clamp(3.2rem, 16vw, 7rem); }
+    .profile-hero__portrait { grid-column: 3 / -1; grid-row: 3; margin-top: -2rem; }
+    .profile-hero__facts { grid-column: 1 / -1; grid-row: 4; margin-top: var(--space-l); grid-template-columns: 1fr; gap: 1rem; }
+    .profile-intro__statement, .profile-intro__copy, .beyond__head, .beyond__items { grid-column: 1 / -1; }
+    .focus__list { grid-template-columns: 1fr; }
+    .focus__item:nth-child(odd) { border-right: 0; }
+    .member__inner { grid-template-columns: 1fr; justify-items: start; }
+    .member__seal { width: 9.5rem; justify-self: start; margin: 1.25rem; }
+  }
+</style>

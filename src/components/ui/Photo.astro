@@ -1,0 +1,107 @@
+---
+/**
+ * Editorial photograph. Wraps <Picture> (AVIF/WebP, responsive widths) in a
+ * shaped frame that reserves its aspect ratio — no layout shift — with an
+ * optional mask reveal and a very gentle parallax drift inside the frame.
+ */
+import { Picture } from 'astro:assets';
+import { photos, type PhotoKey } from '@/data/photos';
+
+interface Props {
+  photo: PhotoKey;
+  /** CSS aspect-ratio of the frame, e.g. "4 / 5". */
+  aspect?: string;
+  /** Frame silhouette, echoing the site's arch and organic motifs. */
+  shape?: 'soft' | 'arch' | 'pill' | 'rect';
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  /** Mask-reveal on scroll (uses the shared clip reveal). */
+  reveal?: boolean;
+  /** Parallax strength for the image inside its frame (0 disables). */
+  drift?: number;
+  /** Override the stored focal point. */
+  focus?: string;
+  /** Visible caption under the image. */
+  caption?: string;
+  class?: string;
+}
+
+const {
+  photo,
+  aspect = '4 / 5',
+  shape = 'soft',
+  sizes = '(max-width: 768px) 92vw, 45vw',
+  widths = [480, 800, 1200, 1600],
+  eager = false,
+  reveal = true,
+  drift = 0,
+  focus,
+  caption,
+  class: className,
+} = Astro.props;
+
+const p = photos[photo];
+---
+
+<figure class:list={['photo', `photo--${shape}`, className]} style={`--photo-aspect:${aspect};--photo-focus:${focus ?? p.focus}`}>
+  <div class="photo__frame" data-reveal={reveal ? 'clip' : undefined}>
+    <div class:list={['photo__drift', { 'photo__drift--on': drift > 0 }]} data-parallax={drift > 0 ? String(drift) : undefined}>
+      <Picture
+        src={p.src}
+        alt={p.alt}
+        formats={['avif', 'webp']}
+        widths={widths.filter((w) => w <= p.src.width)}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        decoding="async"
+        class="photo__img"
+      />
+    </div>
+  </div>
+  {caption && <figcaption class="photo__caption">{caption}</figcaption>}
+  <slot />
+</figure>
+
+<style>
+  .photo {
+    position: relative;
+    margin: 0;
+  }
+  .photo__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--photo-aspect);
+    background: var(--c-linen);
+    isolation: isolate;
+  }
+  .photo--soft .photo__frame { border-radius: var(--radius-m); }
+  .photo--arch .photo__frame { border-radius: 999px 999px var(--radius-s) var(--radius-s); }
+  .photo--pill .photo__frame { border-radius: 999px; }
+  .photo--rect .photo__frame { border-radius: 0; }
+
+  .photo__drift {
+    position: absolute;
+    inset: 0;
+  }
+  /* Extra bleed so the drift never reveals the frame edge. */
+  .photo__drift--on { inset: -7% 0; }
+
+  .photo__drift :global(picture),
+  .photo__drift :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .photo__drift :global(img) {
+    object-fit: cover;
+    object-position: var(--photo-focus);
+  }
+
+  .photo__caption {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+</style>

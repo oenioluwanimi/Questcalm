@@ -1,0 +1,87 @@
+---
+/**
+ * The opening "stage": a sticky 3D canvas shared by the hero and the
+ * overwhelm chapter. Scrolling through the stage calms the living form.
+ */
+import HeroScene from '@/components/islands/HeroScene';
+---
+
+<div class="stage" id="stage" data-theme="night">
+  <div class="stage__sticky" aria-hidden="true">
+    <div class="stage__glow" data-stage-glow></div>
+    <div class="stage__orb"></div>
+    <HeroScene client:idle stageSelector="#stage" />
+    <div class="stage__vignette"></div>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    background: var(--c-night);
+    color: var(--fg);
+  }
+  .stage__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    margin-bottom: -100vh;
+    margin-bottom: -100lvh;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* Atmospheric light: a warm dusk glow drifting behind the form. */
+  .stage__glow {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(40% 45% at 68% 48%, rgb(176 112 79 / 0.30), transparent 70%),
+      radial-gradient(35% 40% at 20% 85%, rgb(52 72 60 / 0.55), transparent 70%),
+      radial-gradient(30% 30% at 85% 10%, rgb(201 155 145 / 0.12), transparent 70%);
+    animation: glow-drift 22s var(--ease-in-out) infinite alternate;
+  }
+  @keyframes glow-drift {
+    to { transform: translate3d(-3%, 2%, 0) scale(1.06); }
+  }
+  /* CSS fallback orb — visible until (or unless) WebGL takes over. */
+  .stage__orb {
+    position: absolute;
+    top: 50%;
+    left: 68%;
+    width: min(46vw, 38rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 47% 53% 44% 56% / 52% 45% 55% 48%;
+    background: radial-gradient(circle at 32% 28%, #e6b9a6, #8a5f63 45%, #1d1a22 85%);
+    box-shadow: 0 0 120px 20px rgb(176 112 79 / 0.25);
+    animation: orb-morph 14s var(--ease-in-out) infinite alternate;
+    transition: opacity 1.2s var(--ease-out);
+  }
+  @keyframes orb-morph {
+    to { border-radius: 55% 45% 52% 48% / 46% 55% 45% 54%; transform: rotate(20deg) scale(1.03); }
+  }
+  .stage__sticky :global(.hero-scene) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.6s var(--ease-out);
+  }
+  .stage__sticky :global(.hero-scene.is-ready) { opacity: 1; }
+  .stage__sticky:has(:global(.hero-scene.is-ready)) .stage__orb { opacity: 0; }
+  .stage__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(16 26 21 / 0.75));
+  }
+  @media (max-width: 47.99rem) {
+    .stage__orb { left: 64%; top: 26%; width: 62vw; }
+    /* On phones the copy sits over the form: a low scrim keeps it legible. */
+    .stage__vignette {
+      background:
+        linear-gradient(to top, rgb(16 26 21 / 0.92) 22%, rgb(16 26 21 / 0.35) 55%, transparent 75%),
+        radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(16 26 21 / 0.75));
+    }
+  }
+</style>

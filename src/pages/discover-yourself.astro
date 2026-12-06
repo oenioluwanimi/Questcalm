@@ -1,0 +1,209 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/shared/PageHero.astro';
+import ClosingCta from '@/components/sections/shared/ClosingCta.astro';
+import Photo from '@/components/ui/Photo.astro';
+import TemperamentJourney from '@/components/islands/TemperamentJourney.tsx';
+import { profiles, temperamentIds, temperamentReview, externalTest, type TemperamentId } from '@/data/temperament';
+import { breadcrumbSchema } from '@/lib/utils/schema';
+import { site } from '@/config/site';
+
+const siteUrl = (Astro.site ?? new URL('https://questcalm.example')).toString();
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Discover yourself', href: '/discover-yourself' },
+];
+const isDraft = temperamentReview === 'pending';
+
+// Resolve every recommended resource now, so a typo fails the build instead of shipping a broken link.
+const insights = new Map((await getCollection('insights', ({ data }) => !data.draft)).map((i) => [i.id, i.data.title]));
+const services = new Map((await getCollection('services')).map((s) => [s.id, s.data.title]));
+const resolve = (map: Map<string, string>, slug: string, base: string) => {
+  const title = map.get(slug);
+  if (!title) throw new Error(`temperament.ts references unknown ${base} "${slug}"`);
+  return { href: `/${base}/${slug}`, title };
+};
+const resources = Object.fromEntries(
+  temperamentIds.map((id) => [
+    id,
+    {
+      insights: profiles[id].insights.map((slug) => resolve(insights, slug, 'insights')),
+      services: profiles[id].services.map((slug) => resolve(services, slug, 'services')),
+    },
+  ]),
+) as Record<TemperamentId, { insights: { href: string; title: string }[]; services: { href: string; title: string }[] }>;
+
+const notes = [
+  {
+    title: 'For reflection, not diagnosis',
+    body: 'This is an educational tool for self-understanding. It is not a clinical or validated psychological assessment, and it cannot tell you anything about your mental health.',
+  },
+  {
+    title: 'Private by design',
+    body: 'Your answers are scored in your own browser and kept only while this page is open. Nothing is saved, sent, tracked or linked to you. No account or email is needed.',
+  },
+  {
+    title: 'More than four types',
+    body: 'The four temperaments are an ancient idea, not modern psychological science. People are far richer than any four categories; most recognise themselves in several.',
+  },
+];
+---
+
+<BaseLayout
+  title="Discover Yourself — A Temperament Reflection"
+  description="A gentle, private reflection on the four classical temperaments: explore how you tend to feel, connect and communicate. Educational only; nothing you choose is stored."
+  noindex={isDraft}
+  schema={[
+    breadcrumbSchema(siteUrl, crumbs),
+    {
+      '@type': 'WebPage',
+      name: 'Discover Yourself',
+      url: new URL('/discover-yourself', siteUrl).toString(),
+      description: 'An educational temperament reflection for personal growth. Not a diagnostic or clinically validated assessment.',
+    },
+  ]}
+>
+  <PageHero
+    eyebrow="Personality & temperament"
+    crumbs={crumbs}
+    lede="A quiet, unhurried reflection on how you tend to feel, connect and communicate, drawing on the four classical temperaments. Take your time; there are no right answers."
+  >
+    <Fragment slot="title">Discover <em>yourself</em></Fragment>
+  </PageHero>
+
+  <section class="section discover" data-theme="linen" aria-label="Temperament reflection">
+    <div class="container discover__grid">
+      <div class="discover__aside">
+        <Photo
+          photo="reflectionPark"
+          aspect="4 / 5"
+          shape="arch"
+          class="discover__photo"
+          sizes="(max-width: 1023px) 70vw, 30vw"
+          widths={[480, 800, 1100]}
+        />
+        {isDraft && (
+          <p class="discover__draft" role="note">
+            <strong>Preview.</strong> This reflection is awaiting professional review by our lead counsellor before it is published.
+            In the meantime you may prefer the independent{' '}
+            <a href={externalTest.url} rel="noopener external" target="_blank">
+              {externalTest.title}<span class="sr-only"> (opens in a new tab)</span>
+            </a>{' '}
+            by {externalTest.publisher}.
+          </p>
+        )}
+      </div>
+      <div class="discover__stage">
+        <TemperamentJourney client:visible resources={resources} contactHref={site.cta.href} />
+        <noscript>
+          <p class="discover__noscript">
+            This interactive reflection needs JavaScript. You can still read about each temperament below, or try the independent{' '}
+            <a href={externalTest.url} rel="noopener external">{externalTest.title}</a>.
+          </p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-tj" data-theme="light" aria-labelledby="about-tj-title">
+    <div class="container">
+      <div class="about-tj__head">
+        <p class="eyebrow" data-reveal="fade">About this reflection</p>
+        <h2 id="about-tj-title" data-reveal="lines">Understanding, <em>gently</em></h2>
+      </div>
+      <ul class="about-tj__notes" role="list" data-reveal-stagger>
+        {notes.map((n, i) => (
+          <li>
+            <span class="numeral">0{i + 1}</span>
+            <h3>{n.title}</h3>
+            <p>{n.body}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="about-tj__temperaments">
+        <h3 class="about-tj__sub">The four temperaments at a glance</h3>
+        <dl>
+          {temperamentIds.map((id) => (
+            <div>
+              <dt>{profiles[id].name}</dt>
+              <dd>{profiles[id].essence}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <p class="about-tj__source">
+        The questions, scoring and descriptions on this page were written independently by Quest Calm and are not taken from any
+        published test. For a different take, the{' '}
+        <a href={externalTest.url} rel="noopener external" target="_blank">
+          {externalTest.title}<span class="sr-only"> (opens in a new tab)</span>
+        </a>{' '}
+        by {externalTest.publisher} ({externalTest.licence}) is an independent external resource; Quest Calm is not affiliated with it.
+        If anything you notice here feels heavy or unsettling, please reach out to someone you trust or a professional.
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta eyebrow="Insight is a beginning" secondary={{ label: 'Explore our services', href: '/services' }}>
+    <Fragment slot="title">Turn self-understanding into <em>growth</em>.</Fragment>
+  </ClosingCta>
+</BaseLayout>
+
+<style>
+  .discover__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    align-items: start;
+  }
+  .discover__aside {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: 7rem;
+    display: grid;
+    gap: var(--space-m);
+  }
+  .discover__stage { grid-column: 6 / -1; }
+  .discover__draft {
+    font-size: 0.86rem;
+    color: var(--fg-muted);
+    padding: 1rem 1.15rem;
+    border-left: 2px solid var(--accent);
+    background: rgb(250 247 241 / 0.6);
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  }
+  .discover__draft strong { color: var(--fg); }
+  .discover__draft a,
+  .discover__noscript a,
+  .about-tj__source a { color: var(--fg); text-underline-offset: 0.2em; text-decoration-color: var(--accent); }
+  .discover__noscript { margin-top: var(--space-m); color: var(--fg-muted); }
+
+  .about-tj__head { display: grid; gap: var(--space-s); margin-bottom: var(--space-xl); }
+  .about-tj__head h2 { font-size: var(--fs-h2); }
+  .about-tj__notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-l);
+  }
+  .about-tj__notes li { display: grid; gap: 0.6rem; align-content: start; padding-top: var(--space-s); border-top: 1px solid var(--line); }
+  .about-tj__notes h3 { font-size: var(--fs-h4); }
+  .about-tj__notes p { color: var(--fg-muted); }
+  .about-tj__temperaments { margin-top: var(--space-xl); }
+  .about-tj__sub { font-size: var(--fs-h4); font-weight: 380; margin-bottom: var(--space-m); }
+  .about-tj__temperaments dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-m); }
+  .about-tj__temperaments dt { font-family: var(--font-display); font-size: var(--fs-h4); font-style: italic; }
+  .about-tj__temperaments dd { margin: 0.3rem 0 0; color: var(--fg-muted); font-size: var(--fs-small); }
+  .about-tj__source { margin-top: var(--space-xl); max-width: 46rem; font-size: 0.88rem; color: var(--fg-muted); }
+
+  @media (max-width: 63.99rem) {
+    .discover__aside { grid-column: 1 / -1; position: static; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); align-items: end; }
+    .discover__stage { grid-column: 1 / -1; margin-top: var(--space-l); }
+    .about-tj__notes { grid-template-columns: 1fr; }
+    .about-tj__temperaments dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 40rem) {
+    .discover__aside { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-s); }
+  }
+</style>

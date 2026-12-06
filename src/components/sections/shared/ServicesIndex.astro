@@ -1,0 +1,447 @@
+---
+/**
+ * Services as an editorial index rather than a card grid.
+ *
+ * - `areas` (homepage): the five areas of practice. Hovering a row floats an
+ *   arched photograph beside the pointer; each row lists its services.
+ * - `full` (services page): every service grouped by area, with a gentle
+ *   category filter. Hovering floats the service's generative sigil.
+ *
+ * Everything renders as plain, crawlable HTML; the filter and the floating
+ * preview are progressive enhancements.
+ */
+import { getCollection } from 'astro:content';
+import Sigil from '@/components/ui/Sigil.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { serviceCategories } from '@/data/serviceCategories';
+import { pad2 } from '@/lib/utils/format';
+
+interface Props {
+  mode?: 'areas' | 'full';
+  heading?: string;
+  intro?: string;
+  headingLevel?: 'h1' | 'h2';
+  showIntro?: boolean;
+}
+const {
+  mode = 'areas',
+  heading = 'Support for the seasons that <em>weigh on us</em>',
+  intro = 'Every person’s path to healing is different. Quest Calm offers individual, couples and family counselling across five areas of practice, alongside workshops, talks and training for communities and churches.',
+  headingLevel = 'h2',
+  showIntro = true,
+} = Astro.props;
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const groups = serviceCategories
+  .map((category) => ({ category, items: services.filter((s) => s.data.category === category.id) }))
+  .filter((g) => g.items.length > 0);
+const Heading = headingLevel;
+const indexOf = (id: string) => services.findIndex((s) => s.id === id);
+---
+
+<section class:list={['section', 'services', `services--${mode}`]} data-theme="light" aria-labelledby="services-title" data-services>
+  <div class="container">
+    {showIntro && (
+      <div class="services__head grid">
+        <p class="eyebrow services__eyebrow" data-reveal="fade">Services</p>
+        <Heading class="services__title" id="services-title" data-reveal="lines" set:html={heading} />
+        <p class="services__intro muted" data-reveal="rise">{intro}</p>
+      </div>
+    )}
+    {!showIntro && <h2 class="sr-only" id="services-title">All services</h2>}
+
+    {mode === 'areas' ? (
+      <ol class="services__list" role="list">
+        {groups.map(({ category, items }, i) => (
+          <li class="services__item" data-reveal="rise">
+            <div class="services__row services__row--area" data-index={i}>
+              <span class="services__num numeral">{pad2(i + 1)}</span>
+              <h3 class="services__name">
+                <a href={`/services#${category.id}`} class="services__cover" data-cursor="Explore">{category.label}</a>
+              </h3>
+              <div class="services__detail">
+                <p class="services__summary">{category.description}</p>
+                <ul class="services__tags" role="list" aria-label={`${category.label} services`}>
+                  {items.map((s) => <li><a href={`/services/${s.id}`}>{s.data.shortTitle}</a></li>)}
+                </ul>
+              </div>
+              <span class="services__mini services__mini--photo" aria-hidden="true">
+                <Photo photo={category.photo} aspect="4 / 5" shape="arch" sizes="5rem" widths={[160, 240]} reveal={false} />
+              </span>
+              <svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <>
+        <div class="services__filter chip-group" role="group" aria-label="Filter services by area" data-services-filter hidden>
+          <button type="button" class="chip" aria-pressed="true" data-filter="all">All <span class="chip__count">{services.length}</span></button>
+          {groups.map(({ category, items }) => (
+            <button type="button" class="chip" aria-pressed="false" data-filter={category.id}>
+              {category.label} <span class="chip__count">{items.length}</span>
+            </button>
+          ))}
+        </div>
+        <p class="sr-only" aria-live="polite" data-services-status></p>
+
+        {groups.map(({ category, items }) => (
+          <div class="services__group" id={category.id} data-group={category.id}>
+            <div class="services__group-head">
+              <h3 class="services__group-title">{category.label}</h3>
+              <p class="services__group-desc">{category.description}</p>
+            </div>
+            <ol class="services__list" role="list">
+              {items.map((s) => (
+                <li class="services__item" data-reveal="rise">
+                  <a href={`/services/${s.id}`} class="services__row" data-index={indexOf(s.id)} data-cursor="Explore">
+                    <span class="services__num numeral">{pad2(indexOf(s.id) + 1)}</span>
+                    <span class="services__name">{s.data.shortTitle}</span>
+                    <span class="services__summary">{s.data.summary}</span>
+                    <span class="services__format">{s.data.format}</span>
+                    <span class="services__mini" aria-hidden="true"><Sigil seed={s.data.seed} tone={s.data.tone} animate={false} /></span>
+                    <svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </>
+    )}
+  </div>
+
+  <div class:list={['services__float', { 'services__float--photo': mode === 'areas' }]} aria-hidden="true" data-services-float>
+    {mode === 'areas'
+      ? groups.map(({ category }) => (
+          <div class="services__float-art">
+            <Photo photo={category.photo} aspect="4 / 5" shape="arch" sizes="20rem" widths={[400, 640]} reveal={false} />
+          </div>
+        ))
+      : services.map((s) => (
+          <div class="services__float-art"><Sigil seed={s.data.seed} tone={s.data.tone} /></div>
+        ))}
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '@/lib/motion/gsap';
+  import { hasFinePointer, prefersReducedMotion } from '@/lib/motion/env';
+
+  document.querySelectorAll<HTMLElement>('[data-services]').forEach((section) => {
+    initFilter(section);
+    initFloat(section);
+  });
+
+  /** Category filter (services page). Groups stay in the HTML; we only hide them. */
+  function initFilter(section: HTMLElement) {
+    const bar = section.querySelector<HTMLElement>('[data-services-filter]');
+    if (!bar) return;
+    bar.hidden = false;
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const groups = [...section.querySelectorAll<HTMLElement>('[data-group]')];
+    const status = section.querySelector<HTMLElement>('[data-services-status]');
+    const reduce = prefersReducedMotion();
+
+    const apply = (filter: string, announce = true) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+      const shown: HTMLElement[] = [];
+      groups.forEach((g) => {
+        const visible = filter === 'all' || g.dataset.group === filter;
+        g.hidden = !visible;
+        if (visible) shown.push(g);
+      });
+      if (!reduce) {
+        gsap.fromTo(shown, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.06 });
+        // Rows inside newly shown groups may not have revealed yet.
+        gsap.set(shown.flatMap((g) => [...g.querySelectorAll('[data-reveal]')]), { autoAlpha: 1, y: 0 });
+      }
+      if (announce && status) {
+        const count = shown.reduce((n, g) => n + g.querySelectorAll('.services__item').length, 0);
+        status.textContent = `Showing ${count} service${count === 1 ? '' : 's'}.`;
+      }
+      ScrollTrigger.refresh();
+    };
+
+    chips.forEach((chip) => chip.addEventListener('click', () => apply(chip.dataset.filter ?? 'all')));
+
+    const fromHash = (announce: boolean) => {
+      const id = location.hash.slice(1);
+      if (groups.some((g) => g.dataset.group === id)) apply(id, announce);
+    };
+    fromHash(false);
+    window.addEventListener('hashchange', () => fromHash(true));
+  }
+
+  /** Floating preview that follows the pointer on desktop. */
+  function initFloat(section: HTMLElement) {
+    const float = section.querySelector<HTMLElement>('[data-services-float]');
+    if (!float || !hasFinePointer() || prefersReducedMotion()) return;
+
+    const arts = [...float.children] as HTMLElement[];
+    const xTo = gsap.quickTo(float, 'x', { duration: 0.9, ease: 'power3.out' });
+    const yTo = gsap.quickTo(float, 'y', { duration: 0.9, ease: 'power3.out' });
+    const rotTo = gsap.quickTo(float, 'rotation', { duration: 1.2, ease: 'power3.out' });
+    const isPhoto = float.classList.contains('services__float--photo');
+    let lastX = 0;
+    let active = -1;
+
+    const show = (index: number) => {
+      if (index === active) return;
+      arts.forEach((art, i) => {
+        gsap.to(art, {
+          autoAlpha: i === index ? 1 : 0,
+          scale: i === index ? 1 : isPhoto ? 0.92 : 0.7,
+          filter: i === index ? 'blur(0px)' : `blur(${isPhoto ? 6 : 12}px)`,
+          duration: 0.8,
+          ease: 'expo.out',
+        });
+      });
+      active = index;
+    };
+
+    section.addEventListener('pointermove', (e) => {
+      const r = section.getBoundingClientRect();
+      xTo(e.clientX - r.left);
+      yTo(e.clientY - r.top);
+      // Photographs tilt only slightly — they should feel held, not tossed.
+      rotTo(gsap.utils.clamp(isPhoto ? -4 : -14, isPhoto ? 4 : 14, (e.clientX - lastX) * (isPhoto ? 0.2 : 0.6)));
+      lastX = e.clientX;
+    });
+
+    section.querySelectorAll<HTMLElement>('.services__row').forEach((row) => {
+      row.addEventListener('pointerenter', () => {
+        float.classList.add('is-active');
+        show(Number(row.dataset.index));
+      });
+    });
+    section.querySelectorAll('.services__list').forEach((list) =>
+      list.addEventListener('pointerleave', () => {
+        float.classList.remove('is-active');
+        show(-1);
+      }),
+    );
+  }
+</script>
+
+<style>
+  .services { overflow: clip; }
+  .services__head {
+    row-gap: var(--space-s);
+    margin-bottom: var(--space-xl);
+  }
+  .services__eyebrow { grid-column: 1 / -1; }
+  .services__title {
+    grid-column: 1 / span 8;
+    font-size: var(--fs-h1);
+  }
+  .services__intro {
+    grid-column: 9 / -1;
+    align-self: end;
+    max-width: 26rem;
+  }
+
+  .services__list {
+    border-top: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+  }
+  .services__item { border-bottom: 1px solid var(--line); }
+  .services__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1.25fr) minmax(0, 1fr) 10rem 2.5rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: clamp(1.4rem, 1rem + 1.6vw, 2.6rem);
+    text-decoration: none;
+    isolation: isolate;
+  }
+  /* A wash of linen rises under the hovered row. */
+  .services__row::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--gutter) * -1);
+    z-index: -1;
+    background: var(--c-linen);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 700ms var(--ease-out);
+  }
+  .services__row:hover::before,
+  .services__row:focus-visible::before,
+  .services__row:focus-within::before {
+    transform: scaleY(1);
+  }
+  .services__num { font-size: 1.1rem; }
+  .services__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem);
+    font-weight: 320;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    transition: transform 700ms var(--ease-out), color 500ms;
+  }
+  .services__row:hover .services__name {
+    transform: translateX(0.6rem);
+    font-style: italic;
+    color: var(--accent);
+  }
+  .services__summary {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    max-width: 26rem;
+  }
+  .services__format {
+    font-size: var(--fs-label);
+    font-weight: 560;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    justify-self: end;
+    text-align: right;
+  }
+  .services__mini { display: none; }
+  .services__arrow {
+    width: 1.75rem;
+    justify-self: end;
+    transition: transform 600ms var(--ease-out);
+  }
+  .services__row:hover .services__arrow { transform: translateX(6px) rotate(-45deg); }
+
+  /* — Areas (homepage) ------------------------------------------------- */
+  .services__row--area {
+    grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1fr) 2.5rem;
+    align-items: start;
+  }
+  .services__row--area .services__num { padding-top: 0.9rem; }
+  .services__row--area .services__arrow { margin-top: 0.9rem; }
+  .services__row--area .services__name { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.3rem); }
+  .services__cover { text-decoration: none; color: inherit; }
+  /* The area title's link covers the whole row; service links sit above it. */
+  .services__cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .services__cover:focus-visible { outline: none; }
+  .services__row--area:has(.services__cover:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .services__detail {
+    display: grid;
+    gap: 1rem;
+    padding-top: 0.6rem;
+  }
+  .services__tags {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .services__tags a {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--fg);
+    text-decoration: none;
+    background: var(--bg);
+    transition: border-color var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+  }
+  .services__tags a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* — Full (services page) -------------------------------------------- */
+  .services__filter { margin-bottom: var(--space-xl); }
+
+  .services__group + .services__group { margin-top: var(--space-xl); }
+  .services__group[hidden] { display: none; }
+  .services__group { scroll-margin-top: 7rem; }
+  .services__group-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: var(--space-m);
+  }
+  .services__group-title {
+    font-size: var(--fs-label);
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .services__group-desc {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    max-width: 30rem;
+    justify-self: end;
+  }
+
+  /* — Floating preview ------------------------------------------------- */
+  .services__float {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(14rem, 20vw, 20rem);
+    aspect-ratio: 1;
+    margin: calc(clamp(14rem, 20vw, 20rem) / -2) 0 0 calc(clamp(14rem, 20vw, 20rem) / -2);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out);
+    mix-blend-mode: multiply;
+  }
+  .services__float--photo {
+    width: clamp(12rem, 16vw, 16rem);
+    aspect-ratio: 4 / 5;
+    margin: calc(clamp(12rem, 16vw, 16rem) * -0.625) 0 0 calc(clamp(12rem, 16vw, 16rem) / -2);
+    mix-blend-mode: normal;
+    filter: drop-shadow(0 30px 40px rgb(16 26 21 / 0.25));
+  }
+  .services__float.is-active { opacity: 1; }
+  .services__float-art {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (max-width: 63.99rem) {
+    .services__title, .services__intro { grid-column: 1 / -1; }
+    .services__row {
+      grid-template-columns: 2.5rem minmax(0, 1fr) 4.5rem;
+      grid-template-areas:
+        'num name mini'
+        '. summary mini'
+        '. format format';
+      row-gap: 0.6rem;
+      align-items: start;
+    }
+    .services__row--area {
+      grid-template-columns: 2.5rem minmax(0, 1fr) 4.5rem;
+      grid-template-areas:
+        'num name mini'
+        '. detail mini';
+    }
+    .services__num { grid-area: num; padding-top: 0.5rem; }
+    .services__name { grid-area: name; }
+    .services__summary { grid-area: summary; }
+    .services__detail { grid-area: detail; }
+    .services__detail .services__summary { grid-area: auto; }
+    .services__format { grid-area: format; justify-self: start; text-align: left; }
+    .services__mini { display: block; grid-area: mini; }
+    .services__mini--photo { width: 4.5rem; }
+    .services__arrow, .services__float { display: none; }
+    .services__group-head { grid-template-columns: 1fr; }
+    .services__group-desc { justify-self: start; }
+  }
+</style>

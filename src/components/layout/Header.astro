@@ -1,0 +1,353 @@
+---
+/**
+ * Site header. Adapts its colour to the section beneath it, tucks away while
+ * reading, and opens a full-screen menu on small screens.
+ */
+import { site } from '@/config/site';
+import Logo from '@/components/ui/Logo.astro';
+import Button from '@/components/ui/Button.astro';
+import { pad2 } from '@/lib/utils/format';
+
+interface Props {
+  /** Theme of the first section, so the header starts in the right colour. */
+  surface?: 'light' | 'dark' | 'night' | 'linen';
+}
+const { surface = 'light' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="header" data-header data-surface={surface}>
+  <div class="header__bar container">
+    <a href="/" class="header__logo" aria-label={`${site.name} — home`}>
+      <Logo />
+    </a>
+
+    <nav class="header__nav" aria-label="Primary">
+      <ul role="list">
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href} class="header__link" aria-current={isActive(item.href) ? 'page' : undefined}>
+              <span data-text={item.label}>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <Button href={site.cta.href} variant="solid" class="header__cta" arrow={false}>{site.cta.label}</Button>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="sr-only" data-menu-label>Open menu</span>
+        <span class="header__toggle-lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="mobile-menu" data-menu data-theme="night" hidden>
+    <div class="menu__inner container">
+      <nav aria-label="Mobile">
+        <ol class="menu__list" role="list">
+          {[{ label: 'Home', href: '/' }, ...site.nav, { label: 'Contact', href: '/contact' }].map((item, i) => (
+            <li class="menu__item">
+              <a href={item.href} class="menu__link" aria-current={item.href === path ? 'page' : undefined}>
+                <span class="menu__num numeral">{pad2(i + 1)}</span>
+                <span class="menu__label">{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div class="menu__foot">
+        <p>Compassionate counselling for healing and calm.</p>
+        <Button href={site.cta.href} variant="solid">{site.cta.label}</Button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { gsap } from '@/lib/motion/gsap';
+  import { lockScroll } from '@/lib/motion/lenis';
+  import { prefersReducedMotion } from '@/lib/motion/env';
+
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+
+  if (header && toggle && menu && label) {
+    let open = false;
+    const items = menu.querySelectorAll('.menu__item');
+    const foot = menu.querySelector('.menu__foot');
+
+    const setOpen = (next: boolean) => {
+      open = next;
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close menu' : 'Open menu';
+      header.classList.toggle('menu-open', open);
+      lockScroll(open);
+      const reduce = prefersReducedMotion();
+
+      if (open) {
+        menu.hidden = false;
+        // The menu blooms from the toggle button like a widening pool of light.
+        const r = toggle.getBoundingClientRect();
+        const origin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+        gsap.timeline()
+          .fromTo(menu, { clipPath: `circle(0% at ${origin})` }, { clipPath: `circle(150% at ${origin})`, duration: reduce ? 0 : 1.1, ease: 'expo.inOut' })
+          .fromTo(items, { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, stagger: 0.06, duration: reduce ? 0 : 0.9 }, reduce ? 0 : 0.35)
+          .fromTo(foot, { autoAlpha: 0 }, { autoAlpha: 1, duration: reduce ? 0 : 0.6 }, '<0.2');
+        (menu.querySelector('a') as HTMLElement | null)?.focus({ preventScroll: true });
+      } else {
+        gsap.to(menu, {
+          clipPath: 'circle(0% at calc(100% - 3rem) 2.5rem)',
+          duration: reduce ? 0 : 0.8,
+          ease: 'expo.inOut',
+          onComplete: () => {
+            menu.hidden = true;
+          },
+        });
+      }
+    };
+
+    toggle.addEventListener('click', () => setOpen(!open));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && open) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    // Keep keyboard focus inside the open menu.
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusables = [...menu.querySelectorAll<HTMLElement>('a, button'), toggle];
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && open && setOpen(false));
+  }
+</script>
+
+<style>
+  .header {
+    --header-fg: var(--c-night);
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-header);
+    color: var(--header-fg);
+    transition:
+      transform 700ms var(--ease-out),
+      color 500ms var(--ease-out);
+  }
+  .header[data-surface='dark'],
+  .header[data-surface='night'],
+  .header.menu-open {
+    --header-fg: var(--c-ivory);
+  }
+  .header.is-hidden {
+    transform: translateY(-110%);
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    background: color-mix(in srgb, var(--c-ivory) 70%, transparent);
+    border-bottom: 1px solid rgb(24 35 29 / 0.08);
+    transition: opacity 500ms var(--ease-out), background-color 500ms;
+  }
+  .header[data-surface='dark']::before,
+  .header[data-surface='night']::before {
+    background: color-mix(in srgb, var(--c-night) 62%, transparent);
+    border-bottom-color: rgb(244 239 229 / 0.08);
+  }
+  .header.is-scrolled:not(.menu-open)::before {
+    opacity: 1;
+  }
+
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    height: 5rem;
+  }
+  .header__logo {
+    text-decoration: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  .header__nav ul {
+    display: flex;
+    gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  }
+  .header__link {
+    position: relative;
+    display: inline-block;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    overflow: hidden;
+    padding-block: 0.25rem;
+  }
+  /* Label rolls to an italic serif twin on hover. */
+  .header__link span {
+    display: inline-block;
+    transition: transform 600ms var(--ease-out);
+  }
+  .header__link span::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05em;
+    font-weight: 380;
+    white-space: nowrap;
+  }
+  .header__link:hover span {
+    transform: translateY(-100%);
+  }
+  .header__link[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.15rem;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    translate: -50% 0;
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 2;
+  }
+  .header :global(.header__cta) {
+    --btn-bg: var(--header-fg);
+    --btn-fg: color-mix(in srgb, var(--header-fg) 0%, var(--c-ivory));
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: 0.86rem;
+    background: var(--header-fg);
+    color: var(--c-ivory);
+  }
+  .header[data-surface='dark'] :global(.header__cta),
+  .header[data-surface='night'] :global(.header__cta) {
+    color: var(--c-night);
+  }
+
+  .header__toggle {
+    display: none;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+    place-items: center;
+  }
+  .header__toggle-lines {
+    position: relative;
+    width: 1.1rem;
+    height: 0.5rem;
+  }
+  .header__toggle-lines i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.2px;
+    background: currentColor;
+    transition: transform 600ms var(--ease-out), top 600ms var(--ease-out);
+  }
+  .header__toggle-lines i:first-child { top: 0; }
+  .header__toggle-lines i:last-child { top: 100%; }
+  .header.menu-open .header__toggle-lines i:first-child { top: 50%; transform: rotate(45deg); }
+  .header.menu-open .header__toggle-lines i:last-child { top: 50%; transform: rotate(-45deg); }
+
+  /* — Mobile menu ------------------------------------------------------ */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--c-night);
+    color: var(--fg);
+    overflow-y: auto;
+  }
+  .menu::after {
+    content: '';
+    position: absolute;
+    width: 80vmax;
+    height: 80vmax;
+    right: -30vmax;
+    bottom: -40vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(176 112 79 / 0.32), transparent 65%);
+    pointer-events: none;
+  }
+  .menu__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    padding-top: 7rem;
+    padding-bottom: 2.5rem;
+    gap: 3rem;
+  }
+  .menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.35rem;
+    text-decoration: none;
+  }
+  .menu__num {
+    font-size: 0.95rem;
+    width: 1.75rem;
+  }
+  .menu__label {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 11vw, 4rem);
+    font-weight: 320;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .menu__link[aria-current='page'] .menu__label {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .menu__foot {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 63.99rem) {
+    .header__nav,
+    .header :global(.header__cta) {
+      display: none;
+    }
+    .header__toggle {
+      display: grid;
+    }
+  }
+</style>

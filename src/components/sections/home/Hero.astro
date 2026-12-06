@@ -1,0 +1,209 @@
+---
+/**
+ * Hero — the first breath. Oversized editorial type wraps around the living
+ * form; the copy is real HTML, fully indexable and readable without JS.
+ */
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/config/site';
+import { therapist } from '@/data/therapist';
+---
+
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="container hero__inner">
+    <p class="hero__eyebrow eyebrow" data-hero-fade>Counselling &amp; therapy</p>
+
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__line" data-hero-line><span>Find your way</span></span>
+      <span class="hero__line hero__line--indent" data-hero-line><span>back to <em>calm</em>.</span></span>
+    </h1>
+
+    <div class="hero__aside" data-hero-fade>
+      <p class="hero__lede">
+        Compassionate, confidential counselling for anxiety, low mood, addiction, trauma, grief and the everyday weight of life.
+      </p>
+      <div class="hero__actions">
+        <Button href={site.cta.href} variant="solid" cursor="Begin">{site.cta.label}</Button>
+        <Button href="/a-moment-of-calm" variant="text">Take a moment to breathe</Button>
+      </div>
+    </div>
+
+    <p class="hero__credit" data-hero-fade>
+      <span>Led by {therapist.name}</span>
+      <span class="hero__credit-sep" aria-hidden="true"></span>
+      <span>{therapist.credential}</span>
+    </p>
+
+    <a href="#overwhelm" class="hero__scroll" data-hero-fade>
+      <span class="hero__scroll-line" aria-hidden="true"></span>
+      <span>Scroll, and let the noise settle</span>
+    </a>
+  </div>
+</section>
+
+<script>
+  import { gsap } from '@/lib/motion/gsap';
+  import { prefersReducedMotion } from '@/lib/motion/env';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero && !prefersReducedMotion()) {
+    const lines = hero.querySelectorAll('[data-hero-line] > span');
+    const fades = hero.querySelectorAll('[data-hero-fade]');
+
+    // Opening choreography: type surfaces slowly, like breath returning.
+    gsap.set(lines, { yPercent: 110 });
+    gsap.set(fades, { autoAlpha: 0, y: 20 });
+    document.fonts.ready.then(() => {
+      gsap.timeline({ delay: 0.25 })
+        .to(lines, { yPercent: 0, duration: 1.8, stagger: 0.16, ease: 'expo.out' })
+        .to(fades, { autoAlpha: 1, y: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out' }, 0.7);
+    });
+
+    // As the visitor leaves, the hero type recedes upward and dissolves.
+    gsap.to(hero.querySelector('.hero__inner'), {
+      yPercent: -18,
+      autoAlpha: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 15%', scrub: true },
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: var(--z-content);
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    color: var(--fg);
+  }
+  .hero__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: clamp(1rem, 2vw, 2rem);
+    padding-top: clamp(7rem, 6rem + 4vw, 9rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    width: 100%;
+  }
+  .hero__eyebrow { grid-column: 1 / -1; grid-row: 1; }
+
+  .hero__title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: end;
+    font-size: var(--fs-mega);
+    font-weight: 270;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .hero__line {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.06em;
+  }
+  .hero__line > span { display: inline-block; text-shadow: 0 4px 40px rgb(16 26 21 / 0.35); }
+  .hero__line--indent { padding-left: 14%; }
+  .hero__title em {
+    font-weight: 260;
+    color: var(--c-rose);
+    background: linear-gradient(100deg, #e6b9a6 10%, #c99b91 45%, #94a58c 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.05em;
+  }
+
+  .hero__aside {
+    grid-column: 1 / span 6;
+    grid-row: 3;
+    display: grid;
+    gap: 1.5rem;
+    align-content: end;
+    padding-bottom: var(--space-l);
+  }
+  .hero__lede {
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    color: var(--fg-muted);
+    max-width: 30rem;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    align-items: center;
+  }
+
+  .hero__credit {
+    grid-column: 8 / -1;
+    grid-row: 3;
+    align-self: end;
+    justify-content: flex-end;
+    text-align: right;
+    padding-bottom: var(--space-l);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: var(--fg-faint);
+  }
+  .hero__credit-sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero__scroll {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    justify-self: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    font-size: var(--fs-label);
+    font-weight: 560;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    text-decoration: none;
+  }
+  .hero__scroll-line {
+    position: relative;
+    width: 3rem;
+    height: 1px;
+    overflow: hidden;
+    background: var(--line);
+  }
+  .hero__scroll-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--fg);
+    animation: scroll-cue 2.8s var(--ease-in-out) infinite;
+  }
+  @keyframes scroll-cue {
+    0% { transform: translateX(-100%); }
+    60%, 100% { transform: translateX(100%); }
+  }
+
+  @media (max-width: 63.99rem) {
+    .hero__aside { grid-column: 1 / -1; grid-row: 3; padding-bottom: var(--space-m); }
+    .hero__credit { grid-column: 1 / -1; grid-row: 4; padding-bottom: var(--space-m); justify-content: flex-start; text-align: left; }
+    .hero__scroll { grid-row: 5; }
+  }
+  @media (max-width: 47.99rem) {
+    .hero__title { font-size: clamp(3.3rem, 15.5vw, 6rem); margin-bottom: var(--space-m); }
+    .hero__line--indent { padding-left: 0; }
+    .hero__lede { font-size: 1.08rem; }
+  }
+</style>

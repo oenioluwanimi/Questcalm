@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/shared/PageHero.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { photos, photoLicence, photoEdits, type Photo as PhotoData, type PhotoKey } from '@/data/photos';
+import { breadcrumbSchema } from '@/lib/utils/schema';
+
+const siteUrl = (Astro.site ?? new URL('https://questcalm.example')).toString();
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Photography credits', href: '/photo-credits' },
+];
+const entries = (Object.keys(photos) as PhotoKey[]).map((key): PhotoData & { key: PhotoKey } => ({ key, ...photos[key] }));
+---
+
+<BaseLayout
+  title="Photography Credits"
+  description="Credits and licensing for the photography used on the Quest Calm Therapy website."
+  schema={[breadcrumbSchema(siteUrl, crumbs)]}
+>
+  <PageHero
+    eyebrow="Photography"
+    crumbs={crumbs}
+    lede={`With thanks to the photographers whose work helps this website feel human. Every image is used under the ${photoLicence.name}.`}
+  >
+    <Fragment slot="title">Photography <em>credits</em></Fragment>
+  </PageHero>
+
+  <section class="section credits" data-theme="light" aria-label="Image credits">
+    <div class="container">
+      <div class="credits__notice">
+        <p>
+          <strong>About the people pictured.</strong> Apart from the portrait of our lead counsellor, Mojisola Adebimpe Oladele, the photographs on this website are illustrative. The people shown are models or members of the public photographed by the credited photographers. They are not Quest Calm clients or staff, and no image depicts a real counselling session.
+        </p>
+      </div>
+
+      <ul class="credits__grid" role="list">
+        {entries.map((p) => (
+          <li class="credits__item">
+            <Photo photo={p.key} aspect="1 / 1" sizes="(max-width: 640px) 44vw, 14rem" widths={[240, 400]} reveal={false} />
+            <p class="credits__by">
+              <a href={p.sourceUrl} rel="noopener" target="_blank">Photo<span class="sr-only">: {p.alt} (opens in a new tab)</span></a>
+              by <a href={p.profile} rel="noopener" target="_blank">{p.photographer}<span class="sr-only"> (opens in a new tab)</span></a>
+            </p>
+            {p.location && <p class="credits__loc">{p.location}</p>}
+          </li>
+        ))}
+      </ul>
+
+      <p class="credits__license">
+        Photographs sourced from Pexels and used under the <a href={photoLicence.url} rel="noopener" target="_blank">{photoLicence.name}</a>. Neither Pexels nor the photographers or people pictured endorse Quest Calm Therapy.
+        <br />Edits made for this website: {photoEdits}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .credits__notice {
+    max-width: 48rem;
+    padding: 1.4rem 1.6rem;
+    border-left: 2px solid var(--accent);
+    background: var(--c-linen);
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+    color: var(--fg-muted);
+    margin-bottom: var(--space-xl);
+  }
+  .credits__notice strong { color: var(--fg); }
+  .credits__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-l) clamp(1rem, 2vw, 1.75rem);
+  }
+  .credits__item { display: grid; gap: 0.6rem; align-content: start; }
+  .credits__by { font-size: 0.86rem; color: var(--fg-muted); }
+  .credits__by a { color: var(--fg); text-underline-offset: 0.2em; }
+  .credits__loc { font-size: 0.78rem; color: var(--fg-faint); }
+  .credits__license { margin-top: var(--space-xl); font-size: 0.88rem; color: var(--fg-muted); }
+</style>

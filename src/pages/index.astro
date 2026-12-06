@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Stage from '@/components/sections/home/Stage.astro';
+import Hero from '@/components/sections/home/Hero.astro';
+import Overwhelm from '@/components/sections/home/Overwhelm.astro';
+import Intro from '@/components/sections/home/Intro.astro';
+import TherapistFeature from '@/components/sections/home/TherapistFeature.astro';
+import ServicesIndex from '@/components/sections/shared/ServicesIndex.astro';
+import SupportFinder from '@/components/sections/shared/SupportFinder.astro';
+import PhotoBand from '@/components/sections/shared/PhotoBand.astro';
+import Approach from '@/components/sections/shared/Approach.astro';
+import Expectations from '@/components/sections/shared/Expectations.astro';
+import MomentOfCalm from '@/components/sections/shared/MomentOfCalm.astro';
+import Faq from '@/components/sections/shared/Faq.astro';
+import ClosingCta from '@/components/sections/shared/ClosingCta.astro';
+import Marquee from '@/components/ui/Marquee.astro';
+import { faqs } from '@/data/faq';
+import { faqSchema } from '@/lib/utils/schema';
+import { site } from '@/config/site';
+---
+
+<BaseLayout
+  title="Quest Calm Therapy — Counselling for Healing, Recovery & Calm"
+  description={site.description}
+  surface="night"
+  schema={[faqSchema(faqs)]}
+>
+  <Stage>
+    <Hero />
+    <Overwhelm />
+  </Stage>
+  <Intro />
+  <SupportFinder />
+  <Marquee words={['Compassion', 'Confidentiality', 'Self-discovery', 'Restoration', 'Growth', 'Hope']} />
+  <ServicesIndex />
+  <TherapistFeature />
+  <Approach />
+  <PhotoBand
+    photo="pathWalk"
+    eyebrow="The journey"
+    statement="Healing is rarely a straight line. It is a path walked one gentle step at a time — and you <em>don’t have to walk it alone.</em>"
+  />
+  <Expectations />
+  <MomentOfCalm />
+  <Faq items={faqs} />
+  <ClosingCta />
+</BaseLayout>

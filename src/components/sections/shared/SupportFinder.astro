@@ -1,0 +1,322 @@
+---
+/**
+ * "What brings you here?" — a compassionate service-discovery moment.
+ * Visitors choose the phrase that resonates; a photograph, a short
+ * reflection and relevant support appear beside it.
+ *
+ * Accessible tabs pattern (arrow keys, Home/End). Without JavaScript every
+ * path renders in full, one after another, so nothing is hidden from search
+ * engines or assistive technology.
+ */
+import { getCollection } from 'astro:content';
+import Photo from '@/components/ui/Photo.astro';
+import { supportPaths } from '@/data/support';
+
+interface Props {
+  theme?: 'light' | 'linen';
+}
+const { theme = 'linen' } = Astro.props;
+
+const services = await getCollection('services');
+const insights = await getCollection('insights', ({ data }) => !data.draft);
+const serviceBySlug = new Map(services.map((s) => [s.id, s]));
+const insightBySlug = new Map(insights.map((i) => [i.id, i]));
+
+const paths = supportPaths.map((p) => ({
+  ...p,
+  serviceEntries: p.services.map((slug) => {
+    const s = serviceBySlug.get(slug);
+    if (!s) throw new Error(`support.ts references unknown service "${slug}"`);
+    return s;
+  }),
+  insightEntry: p.insight ? insightBySlug.get(p.insight) : undefined,
+}));
+---
+
+<section class="section finder" data-theme={theme} aria-labelledby="finder-title" data-finder>
+  <div class="container finder__grid">
+    <div class="finder__intro">
+      <p class="eyebrow" data-reveal="fade">How can we support you?</p>
+      <h2 id="finder-title" class="finder__title" data-reveal="lines">What brings you <em>here?</em></h2>
+      <p class="finder__lede muted" data-reveal="rise">
+        Choose whatever feels closest to where you are today. This isn’t an assessment — just a gentle place to start. Many people recognise themselves in more than one.
+      </p>
+
+      <div class="finder__tabs" role="tablist" aria-label="What brings you here?" aria-orientation="vertical" data-finder-tabs hidden>
+        {paths.map((p, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`finder-tab-${p.id}`}
+            aria-controls={`finder-panel-${p.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="finder__tab"
+          >
+            <span class="finder__tab-mark" aria-hidden="true"></span>
+            <span class="finder__tab-label">{p.feeling}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="finder__stage">
+      {paths.map((p, i) => (
+        <div
+          class="finder__panel"
+          id={`finder-panel-${p.id}`}
+          role="tabpanel"
+          aria-labelledby={`finder-tab-${p.id}`}
+          data-finder-panel
+          data-active={i === 0 ? 'true' : undefined}
+        >
+          <Photo photo={p.photo} aspect="5 / 4" shape="soft" class="finder__photo" sizes="(max-width: 768px) 92vw, 40vw" widths={[480, 800, 1100]} reveal={false} />
+          <div class="finder__card">
+            <h3 class="finder__panel-title">{p.feeling}</h3>
+            <p class="finder__reflection">{p.reflection}</p>
+            <p class="finder__label">Support that may help</p>
+            <ul class="finder__links" role="list">
+              {p.serviceEntries.map((s) => (
+                <li>
+                  <a href={`/services/${s.id}`}>
+                    <span>{s.data.shortTitle}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {p.insightEntry && (
+              <a class="finder__read" href={`/insights/${p.insightEntry.id}`}>
+                Read: <em>{p.insightEntry.data.title}</em>
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from '@/lib/motion/gsap';
+  import { prefersReducedMotion } from '@/lib/motion/env';
+
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((section) => {
+    const tablist = section.querySelector<HTMLElement>('[data-finder-tabs]');
+    const tabs = [...section.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...section.querySelectorAll<HTMLElement>('[data-finder-panel]')];
+    if (!tablist || tabs.length === 0) return;
+
+    section.classList.add('is-enhanced');
+    tablist.hidden = false;
+    const reduce = prefersReducedMotion();
+    let current = 0;
+
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== 0;
+      panel.tabIndex = 0;
+    });
+
+    const select = (index: number, focus = false) => {
+      if (index === current) {
+        if (focus) tabs[index].focus();
+        return;
+      }
+      const prev = panels[current];
+      const next = panels[index];
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      if (focus) tabs[index].focus();
+      current = index;
+
+      prev.hidden = true;
+      next.hidden = false;
+      if (reduce) return;
+      // A soft, consistent cross-dissolve: the image settles, the words follow.
+      const photo = next.querySelector('.finder__photo');
+      const card = next.querySelector('.finder__card');
+      gsap.fromTo(photo, { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: 'power2.out' });
+      gsap.fromTo(card, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.12, ease: 'power2.out' });
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        let target = -1;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') target = i === last ? 0 : i + 1;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') target = i === 0 ? last : i - 1;
+        else if (e.key === 'Home') target = 0;
+        else if (e.key === 'End') target = last;
+        if (target < 0) return;
+        e.preventDefault();
+        select(target, true);
+      });
+    });
+  });
+</script>
+
+<style>
+  .finder__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    align-items: start;
+  }
+  .finder__intro {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+    position: sticky;
+    top: 7rem;
+  }
+  .finder__title { font-size: var(--fs-h1); line-height: 0.98; }
+  .finder__lede { max-width: 26rem; }
+
+  .finder__tabs {
+    display: grid;
+    margin-top: var(--space-s);
+    border-top: 1px solid var(--line);
+  }
+  .finder__tabs[hidden] { display: none; }
+  .finder__tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.95rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    color: var(--fg-muted);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 340;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--dur-base) var(--ease-out);
+  }
+  .finder__tab-mark {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    transition: background-color var(--dur-base), transform var(--dur-base) var(--ease-out);
+  }
+  .finder__tab-label { transition: transform 600ms var(--ease-out); }
+  .finder__tab:hover { color: var(--fg); }
+  .finder__tab[aria-selected='true'] {
+    color: var(--fg);
+    font-style: italic;
+  }
+  .finder__tab[aria-selected='true'] .finder__tab-mark {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.25);
+  }
+  .finder__tab[aria-selected='true'] .finder__tab-label { transform: translateX(0.35rem); }
+
+  .finder__stage { grid-column: 7 / -1; display: grid; gap: var(--space-xl); }
+  .finder__panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .finder__panel[hidden] { display: none; }
+  .finder__panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--radius-m); }
+  :global(.finder__photo) { grid-column: 1 / -1; grid-row: 1; }
+  /* The words overlap only the photograph's lower edge, like a note laid on it. */
+  .finder__card {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin-top: -5rem;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2.25rem);
+    background: var(--c-paper);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-soft);
+  }
+  .finder__panel-title { font-size: var(--fs-h4); font-weight: 380; }
+  .is-enhanced .finder__panel-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .finder__reflection { color: var(--fg-muted); line-height: 1.6; }
+  .finder__label {
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-top: 0.25rem;
+  }
+  .finder__links { border-top: 1px solid var(--line); }
+  .finder__links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--dur-fast);
+  }
+  .finder__links svg { width: 1.1rem; flex: none; transition: transform var(--dur-base) var(--ease-out); }
+  .finder__links a:hover { color: var(--accent); }
+  .finder__links a:hover svg { transform: translateX(4px); }
+  .finder__read {
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+  .finder__read em { font-family: var(--font-display); color: var(--fg); }
+
+  @media (max-width: 63.99rem) {
+    .finder__intro { grid-column: 1 / -1; position: static; }
+    .finder__stage { grid-column: 1 / -1; margin-top: var(--space-l); }
+    .finder__tabs {
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 0.5rem;
+      overflow-x: auto;
+      border: 0;
+      padding-bottom: 0.5rem;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .finder__tab {
+      width: auto;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 1rem;
+      scroll-snap-align: start;
+    }
+    .finder__tab-mark { display: none; }
+    .finder__tab[aria-selected='true'] {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    .finder__tab[aria-selected='true'] .finder__tab-label { transform: none; }
+    :global(.finder__photo) { grid-column: 1 / -1; }
+    .finder__card { grid-column: 1 / -1; margin: -3rem var(--space-s) 0; }
+  }
+</style>

@@ -1,0 +1,219 @@
+---
+/**
+ * Footer — the "horizon" at the end of every journey: a closing invitation,
+ * full navigation, configurable contact details and a crisis notice.
+ */
+import { site } from '@/config/site';
+import Logo from '@/components/ui/Logo.astro';
+import Button from '@/components/ui/Button.astro';
+import { serviceCategories } from '@/data/serviceCategories';
+
+const year = new Date().getFullYear();
+const { contact } = site;
+const hasContact = Boolean(contact.email || contact.phone || contact.whatsapp);
+---
+
+<footer class="footer" data-theme="night">
+  <div class="footer__horizon" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer__invite grid">
+      <p class="footer__statement" data-reveal="lines">
+        When you are ready, <em>we are here</em> — gently, and without judgement.
+      </p>
+      <div class="footer__cta">
+        <Button href={site.cta.href} variant="solid" cursor="Begin">{site.cta.label}</Button>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__col footer__brand">
+        <a href="/" aria-label={`${site.name} — home`} class="footer__logo"><Logo /></a>
+        <p class="muted">{site.tagline}. Led by Certified Professional Counselor Mojisola Adebimpe Oladele.</p>
+      </div>
+
+      <nav class="footer__col" aria-labelledby="footer-explore">
+        <h2 class="footer__heading" id="footer-explore">Explore</h2>
+        <ul role="list">
+          <li><a href="/">Home</a></li>
+          {site.nav.map((item) => <li><a href={item.href}>{item.label === 'Breathe' ? 'A Moment of Calm' : item.label === 'Therapist' ? 'Meet the therapist' : item.label === 'Discover' ? 'Discover yourself' : item.label}</a></li>)}
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-labelledby="footer-services">
+        <h2 class="footer__heading" id="footer-services">Services</h2>
+        <ul role="list">
+          {serviceCategories.map((c) => <li><a href={`/services#${c.id}`}>{c.label}</a></li>)}
+          <li><a href="/services">All services</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Get in touch</h2>
+        {hasContact ? (
+          <ul role="list">
+            {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+            {contact.phone && <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>}
+            {contact.whatsapp && <li><a href={`https://wa.me/${contact.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a></li>}
+            {contact.hours && <li class="muted">{contact.hours}</li>}
+          </ul>
+        ) : (
+          <ul role="list">
+            <li><a href="/contact">Send an enquiry</a></li>
+          </ul>
+        )}
+        {site.social.length > 0 && (
+          <ul role="list" class="footer__social">
+            {site.social.map((s) => <li><a href={s.href} rel="noopener me" target="_blank">{s.label}</a></li>)}
+          </ul>
+        )}
+      </div>
+    </div>
+
+    <aside class="footer__crisis" aria-label="Urgent help">
+      <p>
+        <strong>In crisis?</strong> Quest Calm Therapy is not an emergency service. If you or someone else is in immediate danger, please contact your local emergency services or go to the nearest hospital.
+      </p>
+    </aside>
+
+    <div class="footer__base">
+      <p>© {year} {site.name}. All rights reserved. <span class="footer__illus">Photography is illustrative and features models.</span></p>
+      <ul role="list">
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/photo-credits">Photo credits</a></li>
+        <li><a href="/sitemap-index.xml">Sitemap</a></li>
+      </ul>
+    </div>
+
+    <p class="footer__word" aria-hidden="true">Quest <em>Calm</em></p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    padding-top: var(--space-2xl);
+  }
+  /* A low sunrise glowing along the top edge — the end of the night. */
+  .footer__horizon {
+    position: absolute;
+    left: 50%;
+    top: -60vw;
+    width: 140vw;
+    height: 80vw;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(201 155 145 / 0.16), rgb(176 112 79 / 0.05) 60%, transparent);
+    pointer-events: none;
+  }
+  .footer .container {
+    position: relative;
+  }
+  .footer__invite {
+    align-items: end;
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--line);
+  }
+  .footer__statement {
+    grid-column: 1 / span 8;
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  }
+  .footer__statement em { color: var(--accent); }
+  .footer__cta {
+    grid-column: 10 / -1;
+    justify-self: end;
+  }
+
+  .footer__cols {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: var(--space-l);
+    padding-block: var(--space-xl);
+  }
+  .footer__brand p {
+    margin-top: 1.25rem;
+    max-width: 22rem;
+    font-size: var(--fs-small);
+  }
+  .footer__logo { text-decoration: none; }
+  .footer__heading {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-bottom: 1.1rem;
+  }
+  .footer__col ul {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .footer__col a {
+    text-decoration: none;
+    color: var(--fg-muted);
+    transition: color var(--dur-fast);
+    font-size: 0.95rem;
+  }
+  .footer__col a:hover { color: var(--fg); }
+  .footer__social { margin-top: 1.25rem; }
+
+  .footer__crisis {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    font-size: var(--fs-small);
+    color: var(--fg-muted);
+    max-width: 52rem;
+  }
+  .footer__crisis strong { color: var(--fg); }
+
+  .footer__base {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-block: var(--space-l) 0;
+    font-size: 0.82rem;
+    color: var(--fg-faint);
+  }
+  .footer__base ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .footer__illus { display: block; margin-top: 0.3rem; }
+  .footer__base a { color: inherit; text-decoration: none; }
+  .footer__base a:hover { color: var(--fg); }
+
+  .footer__word {
+    margin-top: var(--space-l);
+    margin-bottom: -0.2em;
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 19vw, 21rem);
+    font-weight: 280;
+    line-height: 0.8;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+    text-align: center;
+    background: linear-gradient(180deg, rgb(241 235 223 / 0.16), rgb(241 235 223 / 0.02) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+  }
+
+  @media (max-width: 63.99rem) {
+    .footer__cols { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+    .footer__statement { grid-column: 1 / -1; }
+    .footer__cta { grid-column: 1 / -1; justify-self: start; margin-top: var(--space-m); }
+  }
+  @media (max-width: 30rem) {
+    .footer__cols { grid-template-columns: 1fr; }
+  }
+</style>

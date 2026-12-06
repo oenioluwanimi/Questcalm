@@ -1,0 +1,109 @@
+---
+/**
+ * Invitation to the breathing sanctuary. Explanatory copy is static HTML;
+ * only the trigger and dialog hydrate, and only when scrolled into view.
+ */
+import BreathingSanctuary from '@/components/islands/BreathingSanctuary';
+
+interface Props {
+  headingLevel?: 'h1' | 'h2';
+}
+const { headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<section class="section moment" data-theme="night" aria-labelledby="moment-title">
+  <div class="container moment__grid">
+    <div class="moment__copy">
+      <p class="eyebrow" data-reveal="fade">A small sanctuary</p>
+      <Heading id="moment-title" class="moment__title" data-reveal="lines">A moment<br /> of <em>calm</em></Heading>
+      <p class="lead muted" data-reveal="rise">
+        When everything feels like too much, a few slow breaths can help you find your footing. Step into a quiet space and let the form guide your rhythm.
+      </p>
+      <ul class="moment__facts" role="list" data-reveal-stagger>
+        <li><span class="numeral">3</span> gentle rhythms</li>
+        <li><span class="numeral">1–5</span> minutes</li>
+        <li><span class="numeral">♪</span> sound optional, always off by default</li>
+      </ul>
+      <p class="moment__note" data-reveal="fade">
+        A relaxation aid for everyday stress — not a replacement for professional care.
+      </p>
+    </div>
+    <div class="moment__trigger" data-reveal="fade">
+      <div class="moment__ripples" aria-hidden="true">
+        {[1, 2, 3, 4].map((i) => <span style={`--i:${i}`}></span>)}
+      </div>
+      <BreathingSanctuary client:visible trigger="orb" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .moment {
+    overflow: hidden;
+    padding-block: var(--space-3xl);
+  }
+  .moment__ripples {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    pointer-events: none;
+  }
+  .moment__ripples span {
+    position: absolute;
+    width: calc(var(--i) * 14rem + 10rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1px solid rgb(241 235 223 / calc(0.1 - var(--i) * 0.018));
+    animation: ripple 10s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--i) * -0.8s);
+  }
+  @keyframes ripple {
+    0%, 100% { transform: scale(0.94); }
+    50% { transform: scale(1.04); }
+  }
+  .moment__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    align-items: center;
+  }
+  .moment__copy {
+    grid-column: 1 / span 6;
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+  .moment__title {
+    font-size: var(--fs-display);
+    font-weight: 280;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+  .moment__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    font-size: var(--fs-small);
+    color: var(--fg-muted);
+  }
+  .moment__facts .numeral { font-size: 1.2rem; margin-right: 0.3rem; }
+  .moment__note {
+    font-size: 0.82rem;
+    color: var(--fg-faint);
+  }
+  .moment__trigger {
+    position: relative;
+    grid-column: 8 / -1;
+    justify-self: center;
+  }
+  @media (max-width: 47.99rem) {
+    .moment__copy, .moment__trigger { grid-column: 1 / -1; }
+    .moment__trigger { margin-top: var(--space-xl); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .moment__ripples span { animation: none; }
+  }
+</style>

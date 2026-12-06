@@ -1,0 +1,93 @@
+---
+/**
+ * Closing invitation — a rising "dawn" arc behind an oversized line of type.
+ */
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/config/site';
+
+interface Props {
+  eyebrow?: string;
+  secondary?: { label: string; href: string };
+}
+const { eyebrow = 'Your next step', secondary = { label: 'Take a moment to breathe', href: '/a-moment-of-calm' } } = Astro.props;
+---
+
+<section class="closing" data-theme="linen" aria-labelledby="closing-title">
+  <div class="closing__sun" aria-hidden="true" data-closing-sun></div>
+  <div class="container closing__inner">
+    <p class="eyebrow eyebrow--plain" data-reveal="fade">{eyebrow}</p>
+    <h2 class="closing__title" id="closing-title" data-reveal="lines">
+      <slot name="title">Take the first <em>gentle</em> step.</slot>
+    </h2>
+    <p class="closing__body lead" data-reveal="rise">
+      <slot>Reaching out can be the hardest part. A short, confidential enquiry is all it takes to begin a conversation.</slot>
+    </p>
+    <div class="closing__actions" data-reveal="rise" data-delay="0.15">
+      <Button href={site.cta.href} variant="solid" cursor="Begin">{site.cta.label}</Button>
+      <Button href={secondary.href} variant="text">{secondary.label}</Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from '@/lib/motion/gsap';
+  import { prefersReducedMotion } from '@/lib/motion/env';
+
+  document.querySelectorAll<HTMLElement>('[data-closing-sun]').forEach((sun) => {
+    if (prefersReducedMotion()) return;
+    gsap.fromTo(
+      sun,
+      { yPercent: 30, scale: 0.85 },
+      { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: sun.parentElement, start: 'top bottom', end: 'bottom bottom', scrub: true } },
+    );
+  });
+</script>
+
+<style>
+  .closing {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    padding-block: var(--space-3xl) var(--space-2xl);
+    text-align: center;
+  }
+  .closing__sun {
+    position: absolute;
+    left: 50%;
+    bottom: -62vw;
+    width: 110vw;
+    aspect-ratio: 1;
+    margin-left: -55vw;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, rgb(240 210 176 / 0.95), rgb(224 163 131 / 0.55) 55%, rgb(201 155 145 / 0.15) 80%, transparent);
+    filter: blur(8px);
+    pointer-events: none;
+  }
+  .closing__inner {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-m);
+  }
+  .closing__title {
+    font-size: var(--fs-display);
+    font-weight: 290;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    max-width: 14ch;
+  }
+  .closing__body {
+    color: var(--fg-muted);
+    max-width: 34rem;
+  }
+  .closing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--space-s);
+  }
+</style>

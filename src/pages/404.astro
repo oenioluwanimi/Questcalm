@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import Sigil from '@/components/ui/Sigil.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for could not be found." noindex surface="night">
+  <section class="lost" data-theme="night" aria-labelledby="lost-title">
+    <div class="lost__art" aria-hidden="true"><Sigil seed={404} tone="dusk" /></div>
+    <div class="container lost__inner">
+      <p class="eyebrow eyebrow--plain">Error 404</p>
+      <h1 id="lost-title" class="lost__title">You’ve wandered somewhere <em>quiet</em>.</h1>
+      <p class="lead muted">The page you were looking for isn’t here. Take a breath — the way back is just below.</p>
+      <div class="lost__actions">
+        <Button href="/" variant="solid">Return home</Button>
+        <Button href="/a-moment-of-calm" variant="text">Take a moment to breathe</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    padding-block: 8rem 4rem;
+  }
+  .lost__art {
+    position: absolute;
+    right: -8vw;
+    top: 50%;
+    width: min(60vw, 46rem);
+    translate: 0 -50%;
+    opacity: 0.55;
+    color: var(--fg);
+  }
+  .lost__inner { position: relative; display: grid; gap: var(--space-m); justify-items: start; }
+  .lost__title { font-size: var(--fs-display); font-weight: 280; max-width: 12ch; line-height: 0.95; letter-spacing: -0.04em; }
+  .lost__actions { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; margin-top: var(--space-s); }
+</style>

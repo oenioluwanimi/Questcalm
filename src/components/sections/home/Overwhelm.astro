@@ -1,0 +1,197 @@
+---
+/**
+ * Chapter one: overwhelm → stillness.
+ * The weight people carry drifts restlessly around the living form. As the
+ * visitor scrolls, the words slow, gather and dissolve, leaving one quiet line.
+ */
+import { overwhelmWords } from '@/data/home';
+import { createRng } from '@/lib/utils/organic';
+
+// Scatter words deterministically around the edges, keeping the centre clear.
+const rand = createRng(2024);
+const words = overwhelmWords.map((text, i) => {
+  const angle = (i / overwhelmWords.length) * Math.PI * 2 + rand() * 0.4;
+  const radius = 0.34 + rand() * 0.12;
+  return {
+    text,
+    x: Math.min(86, Math.max(14, 50 + Math.cos(angle) * radius * 100 * 1.05)),
+    y: Math.min(88, Math.max(27, 56 + Math.sin(angle) * radius * 100 * 0.85)),
+    size: 0.9 + rand() * 1.1,
+    italic: i % 3 === 0,
+  };
+});
+---
+
+<section class="overwhelm" id="overwhelm" aria-labelledby="overwhelm-title" data-overwhelm>
+  <div class="overwhelm__sticky">
+    <h2 class="overwhelm__title" id="overwhelm-title" data-ow-title>
+      Sometimes, life gets <em>loud</em>.
+    </h2>
+
+    <ul class="overwhelm__words" role="list" aria-label="Feelings many people carry">
+      {words.map((w) => (
+        <li class:list={['overwhelm__word', { 'is-italic': w.italic }]} style={`--x:${w.x.toFixed(1)}%;--y:${w.y.toFixed(1)}%;--s:${w.size.toFixed(2)}`} data-ow-word>
+          <span data-ow-jitter>{w.text}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="overwhelm__resolve" data-ow-resolve>
+      <p class="overwhelm__statement">
+        <span data-ow-line>Healing begins when</span>
+        <span data-ow-line>someone <em>truly listens</em>.</span>
+      </p>
+      <p class="overwhelm__sub" data-ow-sub>You don’t have to carry it alone.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from '@/lib/motion/gsap';
+  import { prefersReducedMotion, lerp } from '@/lib/motion/env';
+
+  const section = document.querySelector<HTMLElement>('[data-overwhelm]');
+  if (section && !prefersReducedMotion()) {
+    const words = section.querySelectorAll<HTMLElement>('[data-ow-word]');
+    const jitters = section.querySelectorAll<HTMLElement>('[data-ow-jitter]');
+    const title = section.querySelector('[data-ow-title]');
+    const lines = section.querySelectorAll('[data-ow-line]');
+    const sub = section.querySelector('[data-ow-sub]');
+
+    // Restless drift — each word wanders on its own loop.
+    const restless = gsap.timeline();
+    jitters.forEach((el) => {
+      restless.add(
+        gsap.to(el, {
+          x: () => gsap.utils.random(-28, 28),
+          y: () => gsap.utils.random(-18, 18),
+          rotation: () => gsap.utils.random(-4, 4),
+          duration: () => gsap.utils.random(1.6, 3.2),
+          ease: 'sine.inOut',
+          repeat: -1,
+          repeatRefresh: true,
+          yoyo: true,
+        }),
+        0,
+      );
+    });
+
+    gsap.set(lines, { yPercent: 100, autoAlpha: 0 });
+    gsap.set(sub, { autoAlpha: 0, y: 16 });
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1,
+        onUpdate: (self) => restless.timeScale(lerp(1, 0.08, self.progress)),
+      },
+    });
+
+    tl.to(title, { autoAlpha: 0, y: -40, filter: 'blur(8px)', duration: 0.3 }, 0.12)
+      .to(words, {
+        left: '50%',
+        top: '50%',
+        scale: 0.4,
+        autoAlpha: 0,
+        filter: 'blur(10px)',
+        duration: 0.5,
+        stagger: { each: 0.02, from: 'random' },
+        ease: 'power2.inOut',
+      }, 0.1)
+      .to(lines, { yPercent: 0, autoAlpha: 1, duration: 0.3, stagger: 0.08, ease: 'expo.out' }, 0.58)
+      .to(sub, { autoAlpha: 1, y: 0, duration: 0.2 }, 0.75)
+      .to({}, { duration: 0.15 });
+  }
+</script>
+
+<style>
+  .overwhelm {
+    position: relative;
+    z-index: var(--z-content);
+    height: 280vh;
+    color: var(--fg);
+  }
+  .overwhelm__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .overwhelm__title {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: 90vw;
+    text-align: center;
+    font-size: var(--fs-h2);
+    font-weight: 300;
+  }
+  .overwhelm__words {
+    position: absolute;
+    inset: 0;
+  }
+  .overwhelm__word {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    font-family: var(--font-display);
+    font-size: calc(var(--s) * clamp(1rem, 0.7rem + 1vw, 1.6rem));
+    font-weight: 350;
+    white-space: nowrap;
+    color: var(--fg-muted);
+    opacity: 0.85;
+  }
+  .overwhelm__word.is-italic {
+    font-style: italic;
+    color: var(--c-rose);
+  }
+  .overwhelm__word span { display: inline-block; }
+
+  .overwhelm__resolve {
+    position: relative;
+    text-align: center;
+    padding-inline: var(--gutter);
+  }
+  .overwhelm__statement {
+    font-family: var(--font-display);
+    font-size: var(--fs-h1);
+    font-weight: 280;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  }
+  .overwhelm__statement span {
+    display: block;
+  }
+  .overwhelm__statement,
+  .overwhelm__sub {
+    text-shadow: 0 2px 30px rgb(16 26 21 / 0.55), 0 0 2px rgb(16 26 21 / 0.35);
+  }
+  .overwhelm__statement em { color: var(--c-sage-soft); }
+  .overwhelm__sub {
+    margin-top: var(--space-m);
+    font-size: var(--fs-lead);
+    color: var(--fg-muted);
+  }
+
+  /* Reduced motion: present the chapter as a calm, static composition. */
+  @media (prefers-reduced-motion: reduce) {
+    .overwhelm { height: auto; }
+    .overwhelm__sticky { position: relative; height: auto; min-height: 100svh; padding-block: 8rem; }
+    .overwhelm__words { display: none; }
+    .overwhelm__title { position: static; translate: none; margin-bottom: 2rem; }
+    .overwhelm__sticky { display: flex; flex-direction: column; justify-content: center; }
+  }
+  @media (max-width: 47.99rem) {
+    .overwhelm { height: 240vh; }
+    .overwhelm__word { font-size: calc(var(--s) * 0.92rem); }
+  }
+</style>

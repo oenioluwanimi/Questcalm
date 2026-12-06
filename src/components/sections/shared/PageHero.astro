@@ -1,0 +1,136 @@
+---
+/**
+ * Opening composition for inner pages: an oversized editorial headline with
+ * an offset lede, optional breadcrumbs and an optional artwork slot.
+ * Pass the headline through the `title` slot to use <em> emphasis.
+ */
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import type { Crumb } from '@/lib/utils/schema';
+import { blobPath } from '@/lib/utils/organic';
+
+interface Props {
+  eyebrow: string;
+  lede?: string;
+  crumbs?: Crumb[];
+  theme?: 'light' | 'dark' | 'night' | 'linen';
+}
+
+const { eyebrow, lede, crumbs, theme = 'light' } = Astro.props;
+const hasArt = Astro.slots.has('art');
+// Line-art contours fill the open side of heroes that have no artwork.
+const seed = eyebrow.length * 7;
+const contours = [0, 1, 2, 3, 4].map((i) =>
+  blobPath({ seed: seed + i, points: 9, irregularity: 0.16 - i * 0.025, cx: 300, cy: 300, radius: 120 + i * 38 }),
+);
+---
+
+<section class:list={['page-hero', { 'page-hero--art': hasArt }]} data-theme={theme}>
+  <div class="page-hero__glow" aria-hidden="true"></div>
+  {!hasArt && (
+    <svg class="page-hero__contours" viewBox="0 0 600 600" aria-hidden="true" data-parallax="0.3">
+      {contours.map((d, i) => <path d={d} style={`--i:${i}`}></path>)}
+    </svg>
+  )}
+  <div class="container page-hero__inner">
+    {crumbs && <div class="page-hero__crumbs" data-reveal="fade"><Breadcrumbs crumbs={crumbs} /></div>}
+    <p class="eyebrow" data-reveal="fade">{eyebrow}</p>
+    <h1 class="page-hero__title" data-reveal="lines" data-reveal-immediate><slot name="title" /></h1>
+    {lede && <p class="page-hero__lede lead" data-reveal="rise" data-delay="0.35">{lede}</p>}
+    <slot />
+    {hasArt && <div class="page-hero__art" data-parallax="0.2"><slot name="art" /></div>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    padding-top: clamp(8rem, 7rem + 8vw, 14rem);
+    padding-bottom: var(--space-2xl);
+  }
+  .page-hero__glow {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    right: -25vmax;
+    top: -35vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(201 155 145 / 0.22), rgb(148 165 140 / 0.12) 45%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-hero__contours {
+    position: absolute;
+    right: -6vw;
+    top: 50%;
+    width: min(52vw, 44rem);
+    margin-top: -18rem;
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 0.7;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .page-hero__contours path {
+    transform-origin: 50% 50%;
+    transform-box: view-box;
+    animation: contour-drift calc(40s + var(--i) * 12s) linear infinite;
+    animation-direction: alternate;
+  }
+  @keyframes contour-drift {
+    to { transform: rotate(calc(40deg + var(--i) * -18deg)) scale(1.03); }
+  }
+  .page-hero__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: var(--space-m);
+  }
+  .page-hero__inner > * { grid-column: 1 / -1; }
+  .page-hero__crumbs { margin-bottom: var(--space-s); }
+  .page-hero__title {
+    grid-column: 1 / span 11;
+    font-size: var(--fs-display);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin-top: var(--space-xs);
+  }
+  .page-hero--art .page-hero__inner > :not(.page-hero__art) { grid-column: 1 / span 8; }
+  .page-hero__lede {
+    grid-column: 6 / span 6;
+    margin-top: var(--space-l);
+    color: var(--fg-muted);
+  }
+  .page-hero--art .page-hero__lede { grid-column: 1 / span 6; }
+  .page-hero--art .page-hero__inner > .page-hero__art {
+    grid-column: 9 / -1;
+    grid-row: 2 / span 4;
+    align-self: center;
+    width: 100%;
+    max-width: 30rem;
+    justify-self: end;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page-hero__contours path { animation: none; }
+  }
+  @media (max-width: 47.99rem) {
+    .page-hero__contours { width: 90vw; right: -40vw; top: 20%; opacity: 0.14; }
+    .page-hero--art .page-hero__inner > :not(.page-hero__art),
+    .page-hero__title,
+    .page-hero__lede,
+    .page-hero--art .page-hero__title,
+    .page-hero--art .page-hero__lede {
+      grid-column: 1 / -1;
+    }
+    .page-hero--art .page-hero__inner > .page-hero__art {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      max-width: 18rem;
+      justify-self: center;
+      margin-top: var(--space-l);
+    }
+  }
+</style>

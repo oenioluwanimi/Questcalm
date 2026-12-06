@@ -1,0 +1,126 @@
+---
+/**
+ * Chapter two: dawn. An ivory horizon rises over the night and flattens as
+ * the visitor arrives — the moment the page moves from overwhelm into clarity.
+ */
+import Button from '@/components/ui/Button.astro';
+import Sigil from '@/components/ui/Sigil.astro';
+import Photo from '@/components/ui/Photo.astro';
+---
+
+<section class="section intro" data-theme="light" aria-labelledby="intro-title" data-intro>
+  <svg class="intro__horizon" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20 C 25 0, 75 0, 100 20 Z" data-intro-horizon></path>
+  </svg>
+
+  <div class="container grid intro__grid">
+    <p class="eyebrow intro__eyebrow" data-reveal="fade">Welcome to Quest Calm</p>
+    <h2 class="intro__title" id="intro-title">
+      <span class="sr-only">About Quest Calm Therapy. </span>
+      <span data-scrub-text>
+        A quiet, confidential space where you are met with compassion — and gently helped to rediscover the steadiness that already lives within you.
+      </span>
+    </h2>
+
+    <div class="intro__art">
+      <div class="intro__sigil" data-parallax="0.35" aria-hidden="true"><Sigil seed={9} tone="sage" /></div>
+      <Photo photo="womenConversationSofa" aspect="5 / 6" class="intro__photo" drift={0.08} sizes="(max-width: 768px) 80vw, 34vw" />
+      <div class="intro__inset" data-parallax="0.18">
+        <Photo photo="headwrapWindow" aspect="3 / 4" shape="arch" sizes="(max-width: 768px) 36vw, 15vw" widths={[320, 480, 720]} />
+      </div>
+    </div>
+
+    <div class="intro__copy">
+      <p class="lead" data-reveal="rise">
+        Quest Calm Therapy is a professional counselling practice supporting individuals, couples and families through anxiety, low mood, addiction, trauma, grief and the pressures of everyday life.
+      </p>
+      <p class="muted" data-reveal="rise" data-delay="0.1">
+        We believe healing is a journey of self-discovery and personal growth. Whatever brought you here, you will be heard without judgement and supported at a pace that feels right for you.
+      </p>
+      <div data-reveal="rise" data-delay="0.2">
+        <Button href="/about" variant="text">Discover our philosophy</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from '@/lib/motion/gsap';
+  import { prefersReducedMotion } from '@/lib/motion/env';
+
+  const section = document.querySelector<HTMLElement>('[data-intro]');
+  const horizon = section?.querySelector('[data-intro-horizon]');
+  if (section && horizon && !prefersReducedMotion()) {
+    gsap.fromTo(
+      horizon,
+      { attr: { d: 'M0 20 C 25 0, 75 0, 100 20 Z' } },
+      {
+        attr: { d: 'M0 20 C 25 20, 75 20, 100 20 Z' },
+        ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 25%', scrub: true },
+      },
+    );
+  }
+</script>
+
+<style>
+  .intro {
+    padding-top: var(--space-xl);
+    z-index: 2;
+  }
+  .intro__horizon {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% - 1px);
+    width: 100%;
+    height: clamp(5rem, 14vw, 16rem);
+    fill: var(--c-ivory);
+  }
+  .intro__grid { row-gap: var(--space-l); }
+  .intro__eyebrow { grid-column: 1 / -1; }
+  .intro__title {
+    grid-column: 1 / span 11;
+    font-size: clamp(1.9rem, 1.1rem + 3.2vw, 4.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  /* An editorial pairing: a listening conversation, a quiet moment of
+     reflection laid over it, and the practice's sigil as a soft echo. */
+  .intro__art {
+    grid-column: 1 / span 5;
+    position: relative;
+    margin-top: var(--space-l);
+    padding: 0 18% 14% 0;
+  }
+  .intro__sigil {
+    position: absolute;
+    top: -12%;
+    left: -10%;
+    width: 42%;
+    opacity: 0.55;
+  }
+  :global(.intro__photo) { position: relative; z-index: 1; }
+  .intro__inset {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 42%;
+    z-index: 2;
+  }
+  .intro__inset :global(.photo__frame) {
+    outline: 0.6rem solid var(--bg);
+    box-shadow: var(--shadow-soft);
+  }
+  .intro__copy {
+    grid-column: 7 / span 5;
+    display: grid;
+    gap: var(--space-m);
+    align-content: center;
+    margin-top: var(--space-l);
+  }
+  @media (max-width: 47.99rem) {
+    .intro__art { order: 3; padding: 0 14% 12% 0; margin-top: var(--space-m); }
+    .intro__sigil { left: auto; right: -6%; top: -8%; width: 34%; }
+  }
+</style>

@@ -1,0 +1,299 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Sigil from '@/components/ui/Sigil.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { getImage } from 'astro:assets';
+import { getPhoto, type PhotoKey } from '@/data/photos';
+import InsightCard from '@/components/ui/InsightCard.astro';
+import ClosingCta from '@/components/sections/shared/ClosingCta.astro';
+import { getPublishedInsights } from '@/lib/utils/insights';
+import { articleSchema, breadcrumbSchema } from '@/lib/utils/schema';
+import { formatDate, readingTime } from '@/lib/utils/format';
+
+export const getStaticPaths = (async () => {
+  /** Same topic first, then shared services, then most recent. */
+  function relatedInsights(entry: CollectionEntry<'insights'>, all: CollectionEntry<'insights'>[]) {
+    const score = (o: CollectionEntry<'insights'>) =>
+      (o.data.category === entry.data.category ? 2 : 0) +
+      (o.data.relatedServices.some((s) => entry.data.relatedServices.includes(s)) ? 1 : 0);
+    return all
+      .filter((o) => o.id !== entry.id)
+      .map((o, i) => ({ o, s: score(o), i }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .slice(0, 3)
+      .map(({ o }) => o);
+  }
+
+  const insights = await getPublishedInsights();
+  return insights.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, others: relatedInsights(entry, insights) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: CollectionEntry<'insights'>;
+  others: CollectionEntry<'insights'>[];
+}
+
+const { entry, others } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const siteUrl = (Astro.site ?? new URL('https://questcalm.example')).toString();
+const path = `/insights/${entry.id}`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Insights', href: '/insights' },
+  { label: data.title, href: path },
+];
+const services = (await getCollection('services')).filter((s) => data.relatedServices.includes(s.id));
+const cover = getPhoto(data.cover);
+const ogImage = await getImage({ src: cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const pending = data.review === 'pending';
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  type="article"
+  image={ogImage.src}
+  imageAlt={cover.alt}
+  publishedTime={data.publishedAt}
+  modifiedTime={data.updatedAt}
+  schema={[
+    articleSchema(siteUrl, {
+      title: data.title,
+      description: data.description,
+      path,
+      published: data.publishedAt,
+      modified: data.updatedAt,
+      image: new URL(ogImage.src, siteUrl).toString(),
+      section: data.category,
+      citations: data.sources.map((src) => src.url),
+    }),
+    breadcrumbSchema(siteUrl, crumbs),
+  ]}
+>
+  <div class="progress" aria-hidden="true" data-progress></div>
+
+  <article class="article" data-theme="light">
+    <header class="article__head container">
+      <div data-reveal="fade"><Breadcrumbs crumbs={crumbs} /></div>
+      <p class="article__meta" data-reveal="fade">
+        <span>{data.category}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime(entry.body)} min read</span>
+      </p>
+      <h1 class="article__title" data-reveal="lines" data-reveal-immediate>{data.title}</h1>
+      <p class="article__lede lead" data-reveal="rise" data-delay="0.3">{data.description}</p>
+    </header>
+
+    <div class="article__cover container">
+      <Photo photo={data.cover as PhotoKey} aspect="21 / 9" eager drift={0.06} sizes="(max-width: 768px) 92vw, 90vw" widths={[640, 1000, 1400, 1800]} />
+      <span class="article__seal" aria-hidden="true"><Sigil seed={data.seed} tone={data.tone} /></span>
+    </div>
+
+    <div class="article__body container">
+      <aside class="article__aside">
+        <p class="article__by">Written by <strong>{data.author}</strong></p>
+        {pending && (
+          <div class="article__review" role="note">
+            <p class="article__review-title">Awaiting professional review</p>
+            <p>Prepared for general education. This article has not yet been reviewed by Quest Calm’s lead counsellor.</p>
+          </div>
+        )}
+        {services.length > 0 && (
+          <div class="article__services">
+            <p class="eyebrow eyebrow--plain">Related support</p>
+            <ul role="list">
+              {services.map((s) => <li><a href={`/services/${s.id}`}>{s.data.shortTitle}</a></li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+      <div class="prose article__prose">
+        <Content />
+        {data.sources.length > 0 && (
+          <section class="article__sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Sources &amp; further reading</h2>
+            <ul role="list">
+              {data.sources.map((src) => (
+                <li>
+                  <a href={src.url} rel="noopener" target="_blank">{src.title}<span class="sr-only"> (opens in a new tab)</span></a>
+                  <span>{src.publisher}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+  </article>
+
+  {others.length > 0 && (
+    <section class="section more" data-theme="linen" aria-labelledby="more-title">
+      <div class="container">
+        <h2 id="more-title" class="more__title">Keep reading</h2>
+        <div class="more__grid">
+          {others.map((o) => <InsightCard entry={o} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <ClosingCta />
+</BaseLayout>
+
+<script>
+  import { gsap } from '@/lib/motion/gsap';
+
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const article = document.querySelector<HTMLElement>('.article__prose');
+  if (bar && article) {
+    gsap.fromTo(
+      bar,
+      { scaleX: 0 },
+      { scaleX: 1, ease: 'none', scrollTrigger: { trigger: article, start: 'top 60%', end: 'bottom 60%', scrub: 0.3 } },
+    );
+  }
+</script>
+
+<style>
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: calc(var(--z-header) + 1);
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .article {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .article__head {
+    position: relative;
+    display: grid;
+    gap: var(--space-m);
+    padding-top: clamp(8rem, 7rem + 6vw, 12rem);
+    padding-bottom: var(--space-xl);
+  }
+  .article__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    margin-top: var(--space-m);
+  }
+  .article__title {
+    font-size: var(--fs-h1);
+    font-weight: 300;
+    max-width: 16ch;
+    position: relative;
+    z-index: 1;
+  }
+  .article__lede { color: var(--fg-muted); position: relative; z-index: 1; }
+  .article__cover {
+    position: relative;
+    margin-bottom: var(--space-xl);
+  }
+  .article__seal {
+    position: absolute;
+    right: calc(var(--gutter) + 1.5rem);
+    bottom: -2.2rem;
+    width: clamp(4.5rem, 7vw, 6.5rem);
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: var(--shadow-soft);
+  }
+  .article__review {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1rem 1.1rem;
+    border-left: 2px solid var(--accent);
+    background: var(--c-linen);
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .article__review-title {
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+  .article__sources {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--line);
+  }
+  .article__sources h2 {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-top: 0;
+  }
+  .article__sources ul { padding: 0; display: grid; gap: 0.6rem; }
+  .article__sources li { display: grid; gap: 0.1rem; font-size: 0.92rem; }
+  .article__sources li::marker { content: none; }
+  .article__sources li span { color: var(--fg-muted); font-size: 0.82rem; }
+  .article__body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    padding-bottom: var(--space-2xl);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-xl);
+  }
+  .article__aside {
+    grid-column: 1 / span 3;
+    display: grid;
+    gap: var(--space-l);
+    align-content: start;
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+    font-size: 0.92rem;
+    color: var(--fg-muted);
+  }
+  .article__services ul { display: grid; gap: 0.4rem; margin-top: 0.75rem; }
+  .article__services a { color: var(--fg); }
+  .article__prose {
+    grid-column: 5 / span 7;
+    font-size: 1.1rem;
+  }
+  .more__title {
+    font-size: var(--fs-h2);
+    margin-bottom: var(--space-l);
+  }
+  .more__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  @media (max-width: 63.99rem) {
+    .article__aside { grid-column: 1 / -1; position: static; margin-bottom: var(--space-l); }
+    .article__prose { grid-column: 1 / -1; }
+    .more__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 47.99rem) {
+    .article__cover :global(.photo__frame) { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 40rem) {
+    .more__grid { grid-template-columns: 1fr; }
+  }
+</style>

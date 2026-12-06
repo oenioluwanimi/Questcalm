@@ -1,0 +1,237 @@
+---
+/**
+ * The Quest Calm approach. A sticky organic form sits beside four movements;
+ * as the visitor reads on, its restless outline steadily resolves into a
+ * calm, balanced circle and its ripples settle into even rings.
+ */
+import { approachSteps } from '@/data/home';
+import { blobPath } from '@/lib/utils/organic';
+import { pad2 } from '@/lib/utils/format';
+
+interface Props {
+  eyebrow?: string;
+}
+const { eyebrow = 'Our approach' } = Astro.props;
+
+const SEED = 5;
+const initial = blobPath({ seed: SEED, points: 10, irregularity: 0.34, cx: 250, cy: 250, radius: 150 });
+const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, points: 10, irregularity: 0.5, cx: 250, cy: 250, radius }));
+---
+
+<section class="section approach" data-theme="light" aria-labelledby="approach-title" data-approach>
+  <div class="container">
+    <div class="approach__head">
+      <p class="eyebrow" data-reveal="fade">{eyebrow}</p>
+      <h2 id="approach-title" data-reveal="lines">From overwhelm<br /> to <em>steady ground</em></h2>
+    </div>
+
+    <div class="approach__body">
+      <div class="approach__visual" aria-hidden="true">
+        <div class="approach__sticky">
+          <svg viewBox="0 0 500 500" class="approach__svg">
+            <defs>
+              <radialGradient id="approach-fill" cx="35%" cy="30%" r="80%">
+                <stop offset="0%" stop-color="#f6e7d8"></stop>
+                <stop offset="45%" stop-color="#c99b91" data-approach-stop-a></stop>
+                <stop offset="100%" stop-color="#6b4c55" data-approach-stop-b></stop>
+              </radialGradient>
+            </defs>
+            {rings.map((d) => <path d={d} class="approach__ring" data-approach-ring></path>)}
+            <path d={initial} fill="url(#approach-fill)" data-approach-blob></path>
+          </svg>
+          <p class="approach__counter"><span data-approach-count>01</span> / {pad2(approachSteps.length)}</p>
+        </div>
+      </div>
+
+      <ol class="approach__steps" role="list">
+        {approachSteps.map((step, i) => (
+          <li class="approach__step" data-approach-step>
+            <p class="approach__kicker"><span class="numeral">{pad2(i + 1)}</span> {step.kicker}</p>
+            <h3 class="approach__title">{step.title}</h3>
+            <p class="approach__text">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '@/lib/motion/gsap';
+  import { blobPath } from '@/lib/utils/organic';
+  import { prefersReducedMotion, lerp } from '@/lib/motion/env';
+  import { pad2 } from '@/lib/utils/format';
+
+  const SEED = 5;
+
+  document.querySelectorAll<HTMLElement>('[data-approach]').forEach((section) => {
+    const blob = section.querySelector<SVGPathElement>('[data-approach-blob]');
+    const rings = [...section.querySelectorAll<SVGPathElement>('[data-approach-ring]')];
+    const count = section.querySelector<HTMLElement>('[data-approach-count]');
+    const steps = [...section.querySelectorAll<HTMLElement>('[data-approach-step]')];
+    const stopA = section.querySelector('[data-approach-stop-a]');
+    const stopB = section.querySelector('[data-approach-stop-b]');
+    if (!blob) return;
+
+    const reduce = prefersReducedMotion();
+    let progress = 0;
+    let eased = 0;
+    let time = 0;
+    let visible = false;
+    let raf = 0;
+
+    const colorA = gsap.utils.interpolate('#c99b91', '#c3ccb7');
+    const colorB = gsap.utils.interpolate('#6b4c55', '#4f6a59');
+
+    const draw = () => {
+      const irregularity = lerp(0.34, 0.015, eased);
+      blob.setAttribute('d', blobPath({ seed: SEED, points: 10, irregularity, time, cx: 250, cy: 250, radius: lerp(150, 140, eased) }));
+      rings.forEach((ring, i) => {
+        ring.setAttribute(
+          'd',
+          blobPath({ seed: SEED + i + 1, points: 10, irregularity: lerp(0.5, 0.0, eased), time: time * 0.8, cx: 250, cy: 250, radius: [190, 222, 248][i] }),
+        );
+        ring.style.opacity = String(lerp(0.25, 0.5, eased) - i * 0.08);
+      });
+      stopA?.setAttribute('stop-color', colorA(eased));
+      stopB?.setAttribute('stop-color', colorB(eased));
+    };
+
+    const loop = () => {
+      eased += (progress - eased) * 0.06;
+      time += reduce ? 0 : 0.008 * lerp(1, 0.3, eased);
+      draw();
+      if (visible) raf = requestAnimationFrame(loop);
+    };
+
+    ScrollTrigger.create({
+      trigger: section.querySelector('.approach__body'),
+      start: 'top 70%',
+      end: 'bottom 60%',
+      onUpdate: (self) => {
+        progress = self.progress;
+        if (reduce) {
+          eased = progress;
+          draw();
+        }
+      },
+      onToggle: (self) => {
+        visible = self.isActive || visible;
+      },
+    });
+
+    // Drive the RAF loop only while the section is on screen.
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible && !reduce) raf = requestAnimationFrame(loop);
+    }).observe(section);
+
+    steps.forEach((step, i) => {
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 60%',
+        end: 'bottom 60%',
+        onToggle: (self) => {
+          step.classList.toggle('is-active', self.isActive);
+          if (self.isActive && count) count.textContent = pad2(i + 1);
+        },
+      });
+    });
+  });
+</script>
+
+<style>
+  .approach__head {
+    max-width: 52rem;
+    margin-bottom: var(--space-xl);
+  }
+  .approach__head h2 {
+    margin-top: var(--space-s);
+    font-size: var(--fs-h1);
+  }
+  .approach__body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+  .approach__visual { grid-column: 1 / span 6; }
+  .approach__sticky {
+    position: sticky;
+    top: calc(50vh - min(19vw, 17rem));
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+  .approach__svg {
+    width: min(38vw, 34rem);
+    height: auto;
+    overflow: visible;
+  }
+  .approach__ring {
+    fill: none;
+    stroke: var(--c-moss);
+    stroke-width: 0.8;
+    opacity: 0.25;
+  }
+  .approach__counter {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--fg-muted);
+  }
+  .approach__steps { grid-column: 8 / -1; }
+  .approach__step {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    opacity: 0.32;
+    transition: opacity 800ms var(--ease-out);
+  }
+  .approach__step.is-active { opacity: 1; }
+  .approach__step:last-child { min-height: 50vh; }
+  .approach__kicker {
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .approach__kicker .numeral {
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    margin-right: 0.4rem;
+    text-transform: none;
+  }
+  .approach__title {
+    font-size: var(--fs-h2);
+    line-height: 1.04;
+    font-weight: 310;
+  }
+  .approach__text {
+    color: var(--fg-muted);
+    max-width: 30rem;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+  }
+  @media (max-width: 47.99rem) {
+    .approach__visual {
+      grid-column: 1 / -1;
+      position: sticky;
+      top: 4.5rem;
+      z-index: 0;
+      height: 0;
+      overflow: visible;
+    }
+    .approach__sticky { position: relative; top: 0; opacity: 0.22; }
+    .approach__svg { width: 80vw; }
+    .approach__counter { display: none; }
+    .approach__steps { grid-column: 1 / -1; position: relative; z-index: 1; }
+    .approach__step { min-height: 0; padding-block: var(--space-l); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .approach__step { opacity: 1; }
+  }
+</style>

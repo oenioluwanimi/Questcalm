@@ -1,0 +1,200 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/shared/PageHero.astro';
+import ClosingCta from '@/components/sections/shared/ClosingCta.astro';
+import InsightCard from '@/components/ui/InsightCard.astro';
+import { getPublishedInsights } from '@/lib/utils/insights';
+import { insightCategories } from '@/data/insightCategories';
+import { breadcrumbSchema } from '@/lib/utils/schema';
+
+const siteUrl = (Astro.site ?? new URL('https://questcalm.example')).toString();
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Insights', href: '/insights' },
+];
+const insights = await getPublishedInsights();
+const featured = insights.find((i) => i.data.featured) ?? insights[0];
+const rest = insights.filter((i) => i !== featured);
+const categories = insightCategories
+  .map((name) => ({ name, count: rest.filter((i) => i.data.category === name).length }))
+  .filter((c) => c.count > 0);
+/** The closing invitation fills whatever remains of the last row (3 columns). */
+const tailSpan = 3 - (rest.length % 3);
+---
+
+<BaseLayout
+  title="Insights — Mental Health Articles & Resources"
+  description="Gentle, practical articles from Quest Calm Therapy on anxiety, depression, stress, grief, recovery, resilience, personal growth and starting therapy."
+  schema={[
+    breadcrumbSchema(siteUrl, crumbs),
+    {
+      '@type': 'CollectionPage',
+      name: 'Insights',
+      url: new URL('/insights', siteUrl).toString(),
+      hasPart: insights.map((i) => ({ '@type': 'Article', headline: i.data.title, url: new URL(`/insights/${i.id}`, siteUrl).toString() })),
+    },
+  ]}
+>
+  <PageHero
+    eyebrow="Resources & insights"
+    crumbs={crumbs}
+    lede="Reflections and practical guidance for difficult seasons — written to help you understand what you’re feeling, care for the people you love, and know when it might help to talk."
+  >
+    <Fragment slot="title">Notes for a <em>calmer</em> mind</Fragment>
+  </PageHero>
+
+  <section class="section insights" data-theme="light" aria-label="Articles">
+    <div class="container">
+      {featured && (
+        <div class="insights__featured">
+          <p class="eyebrow insights__label" data-reveal="fade">Start here</p>
+          <div data-reveal="rise">
+            <InsightCard entry={featured} featured headingLevel="h2" />
+          </div>
+        </div>
+      )}
+
+      <div class="insights__bar">
+        <h2 class="insights__heading" data-reveal="lines">The <em>library</em></h2>
+        <div class="chip-group" role="group" aria-label="Filter articles by topic" data-insights-filter hidden>
+          <button type="button" class="chip" aria-pressed="true" data-filter="all">All <span class="chip__count">{rest.length}</span></button>
+          {categories.map((c) => (
+            <button type="button" class="chip" aria-pressed="false" data-filter={c.name}>
+              {c.name} <span class="chip__count">{c.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-insights-status></p>
+
+      <div class="insights__grid" data-insights-grid>
+        {rest.map((entry) => (
+          <div class="insights__cell" data-reveal="rise" data-category={entry.data.category}>
+            <InsightCard entry={entry} headingLevel="h3" />
+          </div>
+        ))}
+        <aside class="insights__invite" data-theme="dark" style={`--span:${tailSpan}`} aria-label="Talk to someone" data-reveal="rise">
+          <p class="eyebrow">When reading isn’t enough</p>
+          <p class="insights__invite-text">Sometimes the most helpful next step is a <em>conversation</em>.</p>
+          <div class="insights__invite-links">
+            <a href="/contact">Send a confidential enquiry <span aria-hidden="true">→</span></a>
+            <a href="/a-moment-of-calm">Take a moment to breathe <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+
+      <p class="insights__note">
+        Articles offer general information for education and reflection. They are not a substitute for personalised professional advice, diagnosis or treatment.
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<script>
+  import { gsap, ScrollTrigger } from '@/lib/motion/gsap';
+  import { prefersReducedMotion } from '@/lib/motion/env';
+
+  const bar = document.querySelector<HTMLElement>('[data-insights-filter]');
+  const grid = document.querySelector<HTMLElement>('[data-insights-grid]');
+  const status = document.querySelector<HTMLElement>('[data-insights-status]');
+  if (bar && grid) {
+    bar.hidden = false;
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cells = [...grid.querySelectorAll<HTMLElement>('[data-category]')];
+    const reduce = prefersReducedMotion();
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter ?? 'all';
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        const shown = cells.filter((cell) => {
+          const visible = filter === 'all' || cell.dataset.category === filter;
+          cell.hidden = !visible;
+          return visible;
+        });
+        grid.classList.toggle('is-filtered', filter !== 'all');
+        if (!reduce) gsap.fromTo(shown, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.05 });
+        else gsap.set(shown, { autoAlpha: 1 });
+        if (status) status.textContent = `Showing ${shown.length} article${shown.length === 1 ? '' : 's'}${filter === 'all' ? '' : ` in ${filter}`}.`;
+        ScrollTrigger.refresh();
+      }),
+    );
+  }
+</script>
+
+<style>
+  .insights__featured {
+    padding-bottom: var(--space-2xl);
+    margin-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--line);
+  }
+  .insights__label { margin-bottom: var(--space-m); }
+  .insights__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-m);
+    margin-bottom: var(--space-xl);
+  }
+  .insights__heading { font-size: var(--fs-h2); }
+  .insights__bar .chip-group { max-width: 46rem; justify-content: flex-end; }
+  .insights__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xl) clamp(1.25rem, 3vw, 3rem);
+  }
+  /* A gentle editorial stagger — removed while filtering so results sit evenly. */
+  .insights__grid:not(.is-filtered) > :nth-child(3n + 2) { margin-top: var(--space-xl); }
+  .insights__cell[hidden] { display: none; }
+  .insights__invite {
+    grid-column: span var(--span);
+    align-self: start;
+    display: grid;
+    gap: var(--space-m);
+    align-content: center;
+    min-height: 100%;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border-radius: var(--radius-m);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .insights__grid:not(.is-filtered) > .insights__invite:nth-child(3n + 2) { margin-top: 0; }
+  .insights__grid.is-filtered .insights__invite { display: none; }
+  .insights__invite-text {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: 300;
+    line-height: 1.15;
+    max-width: 20ch;
+  }
+  .insights__invite-text em { color: var(--accent); }
+  .insights__invite-links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+  .insights__invite-links a {
+    color: var(--fg);
+    text-decoration: none;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .insights__invite-links a span { display: inline-block; transition: transform var(--dur-base) var(--ease-out); }
+  .insights__invite-links a:hover span { transform: translateX(5px); }
+  .insights__note {
+    margin-top: var(--space-2xl);
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    max-width: 40rem;
+  }
+  @media (max-width: 63.99rem) {
+    .insights__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .insights__grid:not(.is-filtered) > :nth-child(n) { margin-top: 0; }
+    .insights__bar .chip-group { justify-content: flex-start; }
+    .insights__invite { grid-column: 1 / -1; }
+  }
+  @media (max-width: 40rem) {
+    .insights__grid { grid-template-columns: 1fr; }
+  }
+</style>

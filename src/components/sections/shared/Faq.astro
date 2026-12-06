@@ -1,0 +1,109 @@
+---
+/**
+ * FAQ accordion built on native <details> (works without JS), enhanced with
+ * smooth height animation by src/lib/motion/accordion.ts.
+ */
+import type { FaqItem } from '@/data/faq';
+import { pad2 } from '@/lib/utils/format';
+
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+  id?: string;
+}
+const { items, heading = 'Questions, gently answered', id = 'faq' } = Astro.props;
+---
+
+<section class="section faq" id={id} aria-labelledby={`${id}-title`} data-theme="light">
+  <div class="container grid">
+    <div class="faq__intro">
+      <p class="eyebrow" data-reveal="fade">Common questions</p>
+      <h2 id={`${id}-title`} data-reveal="lines">{heading}</h2>
+      <p class="muted faq__note" data-reveal="rise">
+        Can’t find what you’re looking for? <a href="/contact">Send a short enquiry</a> and we’ll be glad to help.
+      </p>
+    </div>
+    <div class="faq__list" data-reveal-stagger>
+      {items.map((item, i) => (
+        <details class="faq__item" data-accordion>
+          <summary class="faq__q">
+            <span class="numeral faq__num">{pad2(i + 1)}</span>
+            <span class="faq__text">{item.question}</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__a" data-accordion-panel>
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__intro {
+    grid-column: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    top: 7rem;
+  }
+  .faq__intro h2 { margin-top: var(--space-s); }
+  .faq__note { margin-top: var(--space-m); max-width: 22rem; }
+  .faq__note a { color: var(--fg); }
+  .faq__list {
+    grid-column: 6 / -1;
+    border-top: 1px solid var(--line);
+  }
+  .faq__item { border-bottom: 1px solid var(--line); }
+  .faq__q {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr 2rem;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.6rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__num { font-size: 1rem; }
+  .faq__text {
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    font-weight: 380;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  }
+  .faq__q:hover .faq__text { transform: translateX(6px); }
+  .faq__icon {
+    position: relative;
+    width: 1.1rem;
+    height: 1.1rem;
+    justify-self: end;
+    align-self: center;
+  }
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .faq__icon::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+  .faq__item[open] .faq__text { color: var(--accent); }
+  .faq__a { overflow: hidden; }
+  .faq__a p {
+    padding: 0 3rem 1.8rem 3.5rem;
+    color: var(--fg-muted);
+    max-width: 44rem;
+  }
+  @media (max-width: 63.99rem) {
+    .faq__intro { grid-column: 1 / -1; position: static; margin-bottom: var(--space-l); }
+    .faq__list { grid-column: 1 / -1; }
+    .faq__a p { padding-left: 0; padding-right: 0; }
+    .faq__q { grid-template-columns: 2rem 1fr 1.5rem; }
+  }
+</style>
