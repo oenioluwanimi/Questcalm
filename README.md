@@ -1,4 +1,4 @@
-# Quest Calm Therapy — website
+# Quest Calm Therapy website
 
 Immersive, accessible, SEO-first website for Quest Calm Therapy, a counselling and therapy practice led by Certified Professional Counselor **Mojisola Adebimpe Oladele** (Lead Counselor, ANEPCO member).
 
@@ -31,7 +31,7 @@ npm run shots        # Playwright screenshots (desktop/tablet/mobile) → screen
 
 `node scripts/generate-og.mjs` regenerates the social share image at `public/og/quest-calm.jpg`.
 
-## Configuration — required before launch
+## Configuration required before launch
 
 ### 1. Environment (`.env`, see `.env.example`)
 
@@ -76,13 +76,14 @@ src/
   components/
     seo/Seo.astro           Title/meta/canonical/OG/Twitter + JSON-LD @graph
     layout/                 Header (adaptive theme, mobile menu), Footer, Cursor
-    ui/                     Button, Logo, Sigil (generative SVG art), Portrait, Photo, InsightCard, Marquee…
-    sections/home/          Stage, Hero, Overwhelm, Intro, TherapistFeature
+    ui/                     Button, Logo, MindMark (signature head SVG), Sigil (generative thread marks), Portrait, Photo, InsightCard
+    sections/home/          MindStage (sticky canvas, chapter rail, progress), Hero, Chapters, Intro, TherapistFeature
     sections/shared/        PageHero, ServicesIndex (areas | full), SupportFinder, PhotoBand, Approach, Expectations, MomentOfCalm, Faq, ClosingCta
-    islands/                React: HeroScene, BreathingSanctuary, EnquiryForm
+    islands/                React: MindScene, BreathingSanctuary, EnquiryForm, TemperamentJourney
   lib/
     motion/                 GSAP setup, Lenis, declarative reveals, header, cursor, magnetic, accordion
-    three/                  Shaders, capability detection, organic form renderer
+    three/                  Mind form engine and shaders, organic form (breathing page), capability detection
+    mind/geometry.ts        Shared, seeded geometry for the mind form and its SVG fallback
     breath/                 Breathing patterns + opt-in tone
     utils/                  Organic shape maths, schema builders, formatting
   pages/                    Routes (home, about, therapist, services, insights, contact, breathe, privacy, photo-credits, 404, robots.txt)
@@ -92,8 +93,10 @@ src/
 ## Design system
 
 - **Tokens** live in `src/styles/tokens.css`: palette, fluid type scale, spacing, motion and z-index. Sections choose a theme with `data-theme="light|dark|night|linen"`, and the header recolours itself to match.
-- **Type:** Fraunces (soft, optical-size axes) for display text, Instrument Sans for body text.
-- **Generative art:** `Sigil.astro` draws each service and article its own seeded organic form at build time. It is pure SVG, with no image requests.
+- **Palette:** deep eucalyptus `#193C39` and night `#0F1F1D` for immersive sections; warm ivory `#F7F4ED` and a cool mist `#E9ECE6` for reading; muted sage `#819B8C`; champagne `#C5AF96` as the single warm accent on dark grounds, deepening to bronze `#7A5F45` on light grounds so text keeps at least 4.5:1 contrast; charcoal `#25302E` for body text. Measured ratios are noted beside each token. Older names (`--c-clay`, `--c-rose`, `--c-linen`…) remain as aliases of the new colours.
+- **Type:** Newsreader (variable, optical size) for headlines, Hanken Grotesk for body text and labels.
+- **Shape:** square or near-square edges (2px), hairline rules and numbered labels. Pills and heavily rounded cards have been removed.
+- **Signature:** the mind form (see below), its build-time SVG `MindMark`, and `Sigil.astro`, which draws each service and article a small knot of strands from the same flow field. All pure SVG at build time, with no image requests.
 
 ## Motion system
 
@@ -111,13 +114,21 @@ Safeguards:
 - Initial hidden states only apply once the `js` class is present, so content stays fully readable without JavaScript.
 - A fallback timeout reveals everything if the motion script never boots.
 - `prefers-reduced-motion` disables smooth scrolling, parallax, scrubbing and shader motion.
-- WebGL pauses when offscreen or when the tab is hidden, scales its pixel density to the device, and falls back to a CSS orb.
+- WebGL pauses when offscreen or when the tab is hidden, scales its pixel density to the device, and falls back to the SVG MindMark.
+
+### The signature mind form (homepage)
+
+- One continuous scroll narrative in four chapters, told by the same strands of particles: **Complexity** (strands traced through a flow field), **Awareness** (gathered into a woven sphere), **Understanding** (an abstract head in profile drawn as contour lines, with filaments and travelling signals inside) and **Integration** (helical strands on a slowly breathing torus). The last chapter's copy is careful not to promise an end to difficulty.
+- `MindStage.astro` measures where each chapter sits and broadcasts progress (0 to 3) as a `qc:mind` event; the chapter rail and the WebGL form both follow it. Scrolling is never hijacked.
+- The engine (`src/lib/three/mindForm.ts`) blends positions in the vertex shader with a per-particle stagger, so transitions read as a murmuration rather than a crossfade. The pointer parts the strands softly (mouse only).
+- Adaptive quality: strand count chosen per device, then pixel ratio and finally particle count are reduced if measured frame times are slow.
+- Reduced motion: no animation; the form renders a still frame of the nearest chapter. Without WebGL the build-time `MindMark` SVG is shown. The copy never depends on either.
 
 ## Photography
 
 - The photos are in `src/assets/photos/`. They are normalised to at most 2000px on the long side and compressed with mozjpeg. Astro serves them as responsive AVIF/WebP with explicit dimensions, so they cause no layout shift.
 - `src/data/photos.ts` is the **attribution and licensing record**. Each photo has its alt text, focal point (`focus`), photographer, profile, original source URL and location. The file also holds the licence (`photoLicence`, the Pexels License) and the edits applied (`photoEdits`). `/photo-credits` is generated from it.
-- **Grading.** Photos were graded with one shared, light-touch sharp script so the set reads as one campaign: a warm balance, saturation and exposure evened out, and light sharpening. Faces and skin are never retouched.
+- **Grading.** Photos were graded from the original Pexels files with one shared, light-touch script so the set reads as one campaign: a gentle split tone towards the palette (slightly cooler shadows, warmer highlights, a softened black point), saturation and exposure evened out, and light sharpening. Faces and skin are never retouched.
 - To add a photo:
   1. Download it from Pexels (or another source whose licence allows commercial use) and confirm "Free to use" on its photo page.
   2. Apply the same light grade, keep it to at most 2000px, give it a descriptive filename, and save it to `src/assets/photos/`.

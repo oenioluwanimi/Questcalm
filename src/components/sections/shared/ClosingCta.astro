@@ -1,47 +1,39 @@
 ---
 /**
- * Closing invitation — a rising "dawn" arc behind an oversized line of type.
+ * Closing invitation: one clear next step, set against eucalyptus, with the
+ * signature head drawn faintly behind it as a reminder of where we began.
  */
 import Button from '@/components/ui/Button.astro';
+import MindMark from '@/components/ui/MindMark.astro';
 import { site } from '@/config/site';
 
 interface Props {
   eyebrow?: string;
   secondary?: { label: string; href: string };
 }
-const { eyebrow = 'Your next step', secondary = { label: 'Take a moment to breathe', href: '/a-moment-of-calm' } } = Astro.props;
+const { eyebrow = 'Next step', secondary = { label: 'Take a moment to breathe', href: '/a-moment-of-calm' } } = Astro.props;
 ---
 
-<section class="closing" data-theme="linen" aria-labelledby="closing-title">
-  <div class="closing__sun" aria-hidden="true" data-closing-sun></div>
+<section class="closing" data-theme="dark" aria-labelledby="closing-title">
+  <div class="closing__mark" aria-hidden="true" data-parallax="0.15">
+    <MindMark lines={40} facing="left" />
+  </div>
   <div class="container closing__inner">
-    <p class="eyebrow eyebrow--plain" data-reveal="fade">{eyebrow}</p>
+    <p class="eyebrow closing__eyebrow" data-reveal="fade">{eyebrow}</p>
     <h2 class="closing__title" id="closing-title" data-reveal="lines">
-      <slot name="title">Take the first <em>gentle</em> step.</slot>
+      <slot name="title">Begin with one <em>conversation.</em></slot>
     </h2>
-    <p class="closing__body lead" data-reveal="rise">
-      <slot>Reaching out can be the hardest part. A short, confidential enquiry is all it takes to begin a conversation.</slot>
-    </p>
-    <div class="closing__actions" data-reveal="rise" data-delay="0.15">
-      <Button href={site.cta.href} variant="solid" cursor="Begin">{site.cta.label}</Button>
-      <Button href={secondary.href} variant="text">{secondary.label}</Button>
+    <div class="closing__side">
+      <p class="closing__body lead" data-reveal="rise">
+        <slot>A short, confidential enquiry is enough to start. You do not need to explain everything in a form.</slot>
+      </p>
+      <div class="closing__actions" data-reveal="rise" data-delay="0.15">
+        <Button href={site.cta.href} variant="solid" cursor="Book">{site.cta.label}</Button>
+        <Button href={secondary.href} variant="text">{secondary.label}</Button>
+      </div>
     </div>
   </div>
 </section>
-
-<script>
-  import { gsap } from '@/lib/motion/gsap';
-  import { prefersReducedMotion } from '@/lib/motion/env';
-
-  document.querySelectorAll<HTMLElement>('[data-closing-sun]').forEach((sun) => {
-    if (prefersReducedMotion()) return;
-    gsap.fromTo(
-      sun,
-      { yPercent: 30, scale: 0.85 },
-      { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: sun.parentElement, start: 'top bottom', end: 'bottom bottom', scrub: true } },
-    );
-  });
-</script>
 
 <style>
   .closing {
@@ -49,45 +41,65 @@ const { eyebrow = 'Your next step', secondary = { label: 'Take a moment to breat
     overflow: hidden;
     background: var(--bg);
     color: var(--fg);
-    padding-block: var(--space-3xl) var(--space-2xl);
-    text-align: center;
+    padding-block: var(--space-2xl);
   }
-  .closing__sun {
+  .closing::before {
+    content: '';
     position: absolute;
-    left: 50%;
-    bottom: -62vw;
-    width: 110vw;
-    aspect-ratio: 1;
-    margin-left: -55vw;
-    border-radius: 50%;
-    background:
-      radial-gradient(closest-side, rgb(240 210 176 / 0.95), rgb(224 163 131 / 0.55) 55%, rgb(201 155 145 / 0.15) 80%, transparent);
-    filter: blur(8px);
+    inset: 0;
+    background: radial-gradient(50% 70% at 82% 50%, rgb(197 175 150 / 0.1), transparent 70%);
+    pointer-events: none;
+  }
+  .closing__mark {
+    position: absolute;
+    right: -2vw;
+    top: 50%;
+    width: min(40vw, 34rem);
+    translate: 0 -50%;
+    color: var(--c-sage-light);
+    opacity: 0.22;
     pointer-events: none;
   }
   .closing__inner {
     position: relative;
     display: grid;
-    justify-items: center;
-    gap: var(--space-m);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: var(--space-m);
+    align-items: end;
+  }
+  .closing__eyebrow {
+    grid-column: 1 / -1;
   }
   .closing__title {
+    grid-column: 1 / span 7;
     font-size: var(--fs-display);
-    font-weight: 290;
+    font-weight: 300;
     line-height: 0.95;
-    letter-spacing: -0.04em;
-    max-width: 14ch;
+    letter-spacing: -0.035em;
+  }
+  .closing__side {
+    grid-column: 8 / span 4;
+    display: grid;
+    gap: var(--space-m);
+    padding-bottom: 0.6rem;
   }
   .closing__body {
     color: var(--fg-muted);
-    max-width: 34rem;
   }
   .closing__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem 2rem;
+    gap: 1rem 2rem;
     align-items: center;
-    justify-content: center;
-    margin-top: var(--space-s);
+  }
+
+  @media (max-width: 63.99rem) {
+    .closing__title { grid-column: 1 / -1; }
+    .closing__side { grid-column: 1 / span 9; }
+  }
+  @media (max-width: 47.99rem) {
+    .closing__inner > * { grid-column: 1 / -1 !important; }
+    .closing__mark { width: 80vw; right: -30vw; opacity: 0.12; }
   }
 </style>

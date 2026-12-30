@@ -12,12 +12,12 @@ export const faqs: FaqItem[] = [
   {
     question: 'How do I know if counselling is right for me?',
     answer:
-      'You don’t need to be in crisis to benefit from counselling. If something is weighing on you — a loss, a habit you can’t break, painful memories, constant stress or a feeling that you’ve lost your way — talking with a professional counsellor can help you make sense of it and find a steadier path forward.',
+      'You don’t need to be in crisis to benefit from counselling. If something is weighing on you, such as a loss, a habit you can’t break, painful memories, constant stress or a feeling that you’ve lost your way, talking with a professional counsellor can help you make sense of it and find a steadier path forward.',
   },
   {
     question: 'Is what I share confidential?',
     answer:
-      'Yes. Confidentiality is at the heart of professional counselling. Your counsellor will explain how your information is protected, and the rare circumstances — such as a serious risk of harm — in which it may need to be shared, before your sessions begin.',
+      'Yes. Confidentiality is at the heart of professional counselling. Your counsellor will explain how your information is protected, and the rare circumstances in which it may need to be shared, such as a serious risk of harm, before your sessions begin.',
   },
   {
     question: 'What happens when I first get in touch?',
@@ -27,7 +27,7 @@ export const faqs: FaqItem[] = [
   {
     question: 'Who does Quest Calm work with?',
     answer:
-      'Quest Calm supports individuals of all ages, with particular experience in addiction recovery, trauma, grief and emotional wellbeing. Workshops on stress management and resilience, and training for church counsellors, are also available for groups and organisations.',
+      'Quest Calm supports people of all ages, couples and families, with particular experience in addiction recovery, trauma, grief and emotional wellbeing. Workshops on stress management and resilience, and training for church counsellors, are also available for groups and organisations.',
   },
   {
     question: 'Can I enquire on behalf of someone else?',

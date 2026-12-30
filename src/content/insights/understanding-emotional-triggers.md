@@ -18,11 +18,11 @@ seed: 197
 
 Have you ever reacted to something far more strongly than you expected? A small comment leaves you furious. A tone of voice makes you shrink. A particular place, smell or date brings a wave of sadness out of nowhere.
 
-These moments are often linked to emotional triggers — and understanding them can be a powerful step towards feeling more in control.
+These moments are often linked to emotional triggers, and understanding them can be a powerful step towards feeling more in control.
 
 ## What is an emotional trigger?
 
-An emotional trigger is anything that sparks a strong emotional reaction — often one that feels bigger than the present situation seems to call for. Triggers can be people, words, situations, sounds, memories, places or even physical sensations.
+An emotional trigger is anything that sparks a strong emotional reaction, often one that feels bigger than the present situation seems to call for. Triggers can be people, words, situations, sounds, memories, places or even physical sensations.
 
 Triggers usually connect to something meaningful in our past or our deepest needs: feeling respected, safe, loved, capable or in control. When one of these feels threatened, our emotions rise quickly to protect us.
 
@@ -30,7 +30,7 @@ Triggers usually connect to something meaningful in our past or our deepest need
 
 When we are triggered, the brain’s alarm system can react before our thinking mind has time to catch up. We may feel a rush of anger, fear or shame, a racing heart or the urge to fight, run or shut down.
 
-For people who have lived through frightening or traumatic experiences, triggers can be especially intense, sometimes bringing back vivid memories or feelings from the past. This is a natural response — and support is available.
+For people who have lived through frightening or traumatic experiences, triggers can be especially intense, sometimes bringing back vivid memories or feelings from the past. This is a natural response, and support is available.
 
 ## Learning to recognise your triggers
 
@@ -56,6 +56,6 @@ Recognising a trigger doesn’t make it disappear, but it can create a small pau
 
 ## When triggers affect daily life
 
-If triggers regularly disrupt your relationships, work or sense of safety — or are connected with painful past experiences — counselling can help you understand and gently work with them.
+If triggers regularly disrupt your relationships, work or sense of safety, or are connected with painful past experiences, counselling can help you understand and work with them.
 
 Quest Calm offers support for [anger and emotional regulation](/services/anger-emotional-regulation), [trauma therapy](/services/trauma-therapy) and [personal growth](/services/self-esteem-personal-growth).

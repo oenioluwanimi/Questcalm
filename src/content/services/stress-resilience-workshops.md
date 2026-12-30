@@ -5,7 +5,7 @@ order: 13
 category: community
 format: Workshops
 summary: Engaging, practical workshops that help groups understand stress and build lasting resilience together.
-lede: Stress is part of life — but it does not have to run it. These workshops give groups a shared language and practical tools for coping well under pressure.
+lede: Stress is part of life. It does not have to run it. These workshops give groups a shared language and practical tools for coping well under pressure.
 seoTitle: Stress Management & Resilience Workshops | Quest Calm Therapy
 seoDescription: Practical workshops on stress management and resilience for churches, organisations, schools and community groups, led by Quest Calm Therapy.
 whoFor:

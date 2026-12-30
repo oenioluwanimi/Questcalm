@@ -1,8 +1,10 @@
 ---
 /**
- * Hero — the first breath. Oversized editorial type wraps around the living
- * form; the copy is real HTML, fully indexable and readable without JS.
+ * Hero: what Quest Calm does, who it supports, why it can be trusted and
+ * how to book, all present at first paint. The mind form sits beside the
+ * copy (above it on phones); nothing here waits for an animation.
  */
+import { Image } from 'astro:assets';
 import Button from '@/components/ui/Button.astro';
 import { site } from '@/config/site';
 import { therapist } from '@/data/therapist';
@@ -10,33 +12,48 @@ import { therapist } from '@/data/therapist';
 
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="container hero__inner">
-    <p class="hero__eyebrow eyebrow" data-hero-fade>Counselling &amp; therapy</p>
+    <p class="hero__kicker" data-hero-fade>
+      <span class="hero__kicker-num">00</span>
+      <span>Counselling and therapy</span>
+    </p>
 
     <h1 class="hero__title" id="hero-title">
-      <span class="hero__line" data-hero-line><span>Find your way</span></span>
-      <span class="hero__line hero__line--indent" data-hero-line><span>back to <em>calm</em>.</span></span>
+      <span class="hero__line" data-hero-line><span>Understand what</span></span>
+      <span class="hero__line" data-hero-line><span>you feel. <em>Find</em></span></span>
+      <span class="hero__line" data-hero-line><span><em>steadier ground.</em></span></span>
     </h1>
 
-    <div class="hero__aside" data-hero-fade>
+    <div class="hero__body" data-hero-fade>
       <p class="hero__lede">
-        Compassionate, confidential counselling for anxiety, low mood, addiction, trauma, grief and the everyday weight of life.
+        Confidential counselling for people of all ages, couples and families living with anxiety, low mood, stress, trauma, grief, addiction or strain in their relationships.
       </p>
       <div class="hero__actions">
-        <Button href={site.cta.href} variant="solid" cursor="Begin">{site.cta.label}</Button>
-        <Button href="/a-moment-of-calm" variant="text">Take a moment to breathe</Button>
+        <Button href={site.cta.href} variant="solid" cursor="Book">{site.cta.label}</Button>
+        <Button href="/services" variant="text">Explore services</Button>
       </div>
     </div>
 
-    <p class="hero__credit" data-hero-fade>
-      <span>Led by {therapist.name}</span>
-      <span class="hero__credit-sep" aria-hidden="true"></span>
-      <span>{therapist.credential}</span>
-    </p>
+    <div class="hero__trust" data-hero-fade>
+      <Image
+        src={therapist.membership.logo}
+        alt=""
+        width={52}
+        densities={[1, 2]}
+        class="hero__seal"
+        loading="eager"
+      />
+      <p>
+        Led by <a href="/meet-the-therapist">{therapist.name}</a>, {therapist.credential}, and a member of the {therapist.membership.name} ({therapist.membership.abbreviation}).
+      </p>
+    </div>
 
-    <a href="#overwhelm" class="hero__scroll" data-hero-fade>
-      <span class="hero__scroll-line" aria-hidden="true"></span>
-      <span>Scroll, and let the noise settle</span>
-    </a>
+    <div class="hero__foot" data-hero-fade>
+      <a href="#chapters" class="hero__scroll">
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+        <span>How counselling helps</span>
+      </a>
+      <a href="/contact#urgent-help" class="hero__urgent">Need urgent help?</a>
+    </div>
   </div>
 </section>
 
@@ -49,21 +66,16 @@ import { therapist } from '@/data/therapist';
     const lines = hero.querySelectorAll('[data-hero-line] > span');
     const fades = hero.querySelectorAll('[data-hero-fade]');
 
-    // Opening choreography: type surfaces slowly, like breath returning.
-    gsap.set(lines, { yPercent: 110 });
-    gsap.set(fades, { autoAlpha: 0, y: 20 });
-    document.fonts.ready.then(() => {
-      gsap.timeline({ delay: 0.25 })
-        .to(lines, { yPercent: 0, duration: 1.8, stagger: 0.16, ease: 'expo.out' })
-        .to(fades, { autoAlpha: 1, y: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out' }, 0.7);
-    });
+    // A short arrival for the headline only; everything is already readable.
+    gsap.from(lines, { yPercent: 105, duration: 1.3, stagger: 0.09, ease: 'expo.out', delay: 0.1 });
+    gsap.from(fades, { y: 14, duration: 1.1, stagger: 0.06, ease: 'expo.out', delay: 0.35, clearProps: 'transform' });
 
-    // As the visitor leaves, the hero type recedes upward and dissolves.
+    // Leaving the hero, the copy steps back so the chapters can take over.
     gsap.to(hero.querySelector('.hero__inner'), {
-      yPercent: -18,
+      yPercent: -10,
       autoAlpha: 0,
       ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 15%', scrub: true },
+      scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom 10%', scrub: true },
     });
   }
 </script>
@@ -78,102 +90,116 @@ import { therapist } from '@/data/therapist';
     color: var(--fg);
   }
   .hero__inner {
-    position: relative;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto 1fr auto auto;
+    grid-template-rows: auto 1fr auto auto auto;
     column-gap: clamp(1rem, 2vw, 2rem);
-    padding-top: clamp(7rem, 6rem + 4vw, 9rem);
-    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: clamp(6.5rem, 4rem + 6vh, 8.5rem);
+    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
     width: 100%;
   }
-  .hero__eyebrow { grid-column: 1 / -1; grid-row: 1; }
 
-  .hero__title {
+  .hero__kicker {
     grid-column: 1 / -1;
-    grid-row: 2;
-    align-self: end;
-    font-size: var(--fs-mega);
-    font-weight: 270;
-    line-height: 0.88;
-    letter-spacing: -0.045em;
-    font-variation-settings: 'SOFT' 100, 'opsz' 144;
-    margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
-  }
-  .hero__line {
-    display: block;
-    overflow: clip;
-    padding-bottom: 0.06em;
-  }
-  .hero__line > span { display: inline-block; text-shadow: 0 4px 40px rgb(16 26 21 / 0.35); }
-  .hero__line--indent { padding-left: 14%; }
-  .hero__title em {
-    font-weight: 260;
-    color: var(--c-rose);
-    background: linear-gradient(100deg, #e6b9a6 10%, #c99b91 45%, #94a58c 95%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    padding-right: 0.05em;
-  }
-
-  .hero__aside {
-    grid-column: 1 / span 6;
-    grid-row: 3;
-    display: grid;
-    gap: 1.5rem;
-    align-content: end;
-    padding-bottom: var(--space-l);
-  }
-  .hero__lede {
-    font-size: var(--fs-lead);
-    line-height: 1.45;
-    color: var(--fg-muted);
-    max-width: 30rem;
-  }
-  .hero__actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem 2rem;
-    align-items: center;
-  }
-
-  .hero__credit {
-    grid-column: 8 / -1;
-    grid-row: 3;
-    align-self: end;
-    justify-content: flex-end;
-    text-align: right;
-    padding-bottom: var(--space-l);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.9rem;
-    font-size: 0.82rem;
-    letter-spacing: 0.02em;
-    color: var(--fg-faint);
-  }
-  .hero__credit-sep {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .hero__scroll {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    display: inline-flex;
-    align-items: center;
-    gap: 1rem;
-    justify-self: start;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-    width: 100%;
+    gap: 1.1rem;
+    align-items: baseline;
     font-size: var(--fs-label);
     font-weight: 560;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .hero__kicker-num {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__title {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+    align-self: end;
+    font-size: clamp(3rem, 0.6rem + 5.6vw + 2.6vh, 7.8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: clamp(1rem, 3vh, 2.5rem) 0 clamp(1.25rem, 3.5vh, 2.75rem);
+  }
+  .hero__line {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.07em;
+    margin-bottom: -0.07em;
+  }
+  .hero__line > span {
+    display: inline-block;
+  }
+  .hero__title em {
+    font-weight: 300;
+    color: var(--c-champagne);
+  }
+
+  .hero__body {
+    grid-column: 1 / span 5;
+    grid-row: 3;
+    display: grid;
+    gap: 1.6rem;
+  }
+  .hero__lede {
+    font-size: var(--fs-lead);
+    line-height: 1.48;
+    color: var(--fg-muted);
+    max-width: 31rem;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+  }
+
+  .hero__trust {
+    grid-column: 1 / span 5;
+    grid-row: 4;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: clamp(1.25rem, 3.5vh, 2.75rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--fg-faint);
+  }
+  .hero__trust a {
+    color: var(--fg);
+    text-decoration-color: var(--accent);
+  }
+  .hero__seal {
+    flex: none;
+    width: 52px;
+    height: auto;
+    border-radius: 50%;
+    background: var(--c-ivory);
+  }
+
+  .hero__foot {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: clamp(1rem, 3vh, 2.5rem);
+    font-size: var(--fs-label);
+    font-weight: 560;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
     color: var(--fg-muted);
     text-decoration: none;
   }
@@ -188,22 +214,40 @@ import { therapist } from '@/data/therapist';
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--fg);
-    animation: scroll-cue 2.8s var(--ease-in-out) infinite;
+    background: var(--c-champagne);
+    animation: scroll-cue 3.2s var(--ease-in-out) infinite;
   }
   @keyframes scroll-cue {
     0% { transform: translateX(-100%); }
     60%, 100% { transform: translateX(100%); }
   }
+  .hero__urgent {
+    color: var(--fg-muted);
+    text-decoration-color: var(--line-strong);
+  }
+  .hero__urgent:hover {
+    color: var(--fg);
+  }
 
   @media (max-width: 63.99rem) {
-    .hero__aside { grid-column: 1 / -1; grid-row: 3; padding-bottom: var(--space-m); }
-    .hero__credit { grid-column: 1 / -1; grid-row: 4; padding-bottom: var(--space-m); justify-content: flex-start; text-align: left; }
-    .hero__scroll { grid-row: 5; }
+    .hero__title { grid-column: 1 / span 10; }
+    .hero__body,
+    .hero__trust { grid-column: 1 / span 8; }
   }
+
   @media (max-width: 47.99rem) {
-    .hero__title { font-size: clamp(3.3rem, 15.5vw, 6rem); margin-bottom: var(--space-m); }
-    .hero__line--indent { padding-left: 0; }
-    .hero__lede { font-size: 1.08rem; }
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 38svh;
+    }
+    .hero__inner > * { grid-column: 1 / -1 !important; }
+    .hero__kicker { grid-row: 1; }
+    .hero__title {
+      font-size: clamp(2.7rem, 12.4vw, 4.6rem);
+      margin: 1rem 0 1.25rem;
+    }
+    .hero__lede { font-size: 1.06rem; }
+    .hero__trust { margin-top: 1.75rem; }
+    .hero__foot { margin-top: 1.5rem; }
   }
 </style>

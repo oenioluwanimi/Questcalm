@@ -85,9 +85,9 @@ perceptionmodifier.com was studied **only** to find gaps in the range of topics 
 
 - **Source and licence.** All 28 photographs are from **Pexels**. Each photo page was checked and shows "Free to use" under the [Pexels License](https://www.pexels.com/license/). The licence allows commercial use and editing, and does not require attribution, although every photographer is credited on `/photo-credits`.
 - **Licensing record.** For each photo, `src/data/photos.ts` records the original source URL, the photographer and their profile, the location where Pexels gives one, the alt text, and the edits made.
-- **Edits.** Every photo received the same scripted, light-touch treatment:
+- **Edits.** Every photo received the same scripted, light-touch treatment, re-applied from the original Pexels files for the new palette:
   - resized;
-  - a gentle warm colour balance;
+  - a gentle split tone towards the brand palette (slightly cooler shadows, slightly warmer highlights, a softened black point);
   - slightly less saturation on the most vivid images;
   - a small exposure lift on darker images;
   - light sharpening.
@@ -122,7 +122,28 @@ perceptionmodifier.com was studied **only** to find gaps in the range of topics 
 - [ ] **Permission.** Confirm that ANEPCO allows members to display its logo on a practice website, and whether it has usage guidelines.
 - [ ] **Better file.** The supplied image is small (about 320px). Ask ANEPCO for an official high-resolution or SVG file so the logo stays crisp on high-density screens. Do not upscale or redraw it.
 
-## 7. Already flagged in the README (unchanged)
+## 7. Redesign: new direction and copy to approve
+
+The site has a new creative direction: a deep eucalyptus and ivory palette, Newsreader and Hanken Grotesk typefaces, and a signature animation on the homepage.
+
+- [ ] **The signature animation.** One set of strands moves through four chapters as you scroll:
+  - **Complexity:** tangled threads.
+  - **Awareness:** the threads gather into a woven sphere.
+  - **Understanding:** an abstract head in profile, drawn as contour lines with connections inside.
+  - **Integration:** a balanced, slowly breathing ring.
+
+  The head is an artistic form, not a medical or anatomical image. Please confirm the metaphor feels right for the practice.
+- [ ] **New homepage copy.** The hero ("Understand what you feel. Find steadier ground.") and the four chapter texts are new writing (`src/data/home.ts`). The final chapter says, on purpose: "The aim is not a life without difficulty."
+- [ ] **Who the practice supports.** The homepage now lists the following. Please confirm each is accurate:
+  - "people of all ages, couples and families";
+  - "Adults, young people and older people";
+  - "Groups and churches: workshops, talks and counsellor training".
+- [ ] **Copy rewrite across the site.** Headings, buttons, services, articles, FAQs, metadata and footer were edited to remove dashes and stock phrases ("journey", "safe space", "you are not alone" and similar), in British English. The facts are unchanged, but some sentences now read differently. The service and article review in sections 1 and 2 still applies.
+- **Mojisola's portrait.** The photograph is unchanged. A soft "light wash" that earlier versions laid over it (a screen-blend overlay) has been removed, so her photograph now appears exactly as supplied. Only the frame around it changed: square edges, an offset hairline and a name caption.
+- **Urgent help.** The crisis notice now opens the footer on every page, and the hero links to it ("Need urgent help?"). The wording is unchanged.
+- **Fonts.** Newsreader and Hanken Grotesk are open source (SIL Open Font License) and self-hosted. No external font service is called.
+
+## 8. Already flagged in the README (unchanged)
 
 - [ ] Contact details, address and social links in `src/config/site.ts` (currently empty until confirmed)
 - [ ] The privacy policy template (`src/pages/privacy.astro`) needs review against NDPA 2023

@@ -22,7 +22,7 @@ const hasDirect = Boolean(contact.email || contact.phone || contact.whatsapp);
 ---
 
 <BaseLayout
-  title="Book a Consultation — Contact Quest Calm Therapy"
+  title="Book a Consultation | Contact Quest Calm Therapy"
   description="Send a short, confidential enquiry to Quest Calm Therapy to arrange an initial conversation about counselling, workshops or church counsellor training."
   schema={[breadcrumbSchema(siteUrl, crumbs), { '@type': 'ContactPage', name: 'Contact Quest Calm Therapy', url: new URL('/contact', siteUrl).toString() }]}
 >
@@ -34,7 +34,7 @@ const hasDirect = Boolean(contact.email || contact.phone || contact.whatsapp);
         <p class="eyebrow" data-reveal="fade">Book a consultation</p>
         <h1 id="contact-title" class="contact__title" data-reveal="lines" data-reveal-immediate>Begin with a <em>conversation</em></h1>
         <p class="lead muted" data-reveal="rise" data-delay="0.3">
-          Reaching out is a brave first step. Share a few details and Quest Calm will get back to you to arrange an initial conversation — no pressure, and no need to tell your whole story yet.
+          Reaching out is a brave first step. Share a few details and Quest Calm will get back to you to arrange an initial conversation. There is no pressure, and no need to tell your whole story yet.
         </p>
 
         <div class="contact__details" data-reveal="rise" data-delay="0.4">
@@ -58,7 +58,7 @@ const hasDirect = Boolean(contact.email || contact.phone || contact.whatsapp);
 
         <Photo photo="armchairSunlight" aspect="16 / 10" class="contact__photo" sizes="(max-width: 1024px) 92vw, 38vw" widths={[480, 800, 1100]} />
 
-        <aside class="contact__crisis" aria-label="Urgent help" data-reveal="rise" data-delay="0.5">
+        <aside class="contact__crisis" id="urgent-help" aria-label="Urgent help" data-reveal="rise" data-delay="0.5">
           <p><strong>Need urgent help?</strong></p>
           <p>Quest Calm Therapy is not an emergency service. If you or someone else is in immediate danger, please contact your local emergency services or go to the nearest hospital emergency department.</p>
         </aside>
@@ -94,7 +94,7 @@ const hasDirect = Boolean(contact.email || contact.phone || contact.whatsapp);
     left: -20vmax;
     bottom: -30vmax;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(148 165 140 / 0.25), transparent 65%);
+    background: radial-gradient(circle, rgb(129 155 140 / 0.25), transparent 65%);
     pointer-events: none;
   }
   .contact__grid {
@@ -133,10 +133,10 @@ const hasDirect = Boolean(contact.email || contact.phone || contact.whatsapp);
     padding: 1.25rem 1.4rem;
     border-radius: var(--radius-m);
     background: var(--c-forest);
-    color: #efe9dd;
+    color: var(--c-ivory);
     font-size: 0.92rem;
   }
-  .contact__crisis p:last-child { color: #b1baae; }
+  .contact__crisis p:last-child { color: var(--c-sage-light); }
   .contact__form {
     grid-column: 7 / -1;
     padding: clamp(1.5rem, 3vw, 3rem);

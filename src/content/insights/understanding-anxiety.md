@@ -18,7 +18,7 @@ seed: 149
 
 Everyone feels anxious sometimes. A job interview, an exam, a hospital appointment or a difficult conversation can all set our hearts racing. In these moments, anxiety is doing its job: preparing us to meet a challenge.
 
-But for some people, anxiety doesn’t switch off when the moment passes. It lingers, spreads and begins to shape everyday life. Anxiety disorders are among the most common mental health conditions in the world — and they are also very treatable.
+But for some people, anxiety doesn’t switch off when the moment passes. It lingers, spreads and begins to shape everyday life. Anxiety disorders are among the most common mental health conditions in the world, and they are also very treatable.
 
 ## How anxiety shows up
 
@@ -32,7 +32,7 @@ Because anxiety can feel so physical, many people first visit a doctor for sympt
 
 ## Why anxiety can be so persistent
 
-Anxiety often keeps itself going through a quiet cycle. When something feels threatening, we naturally avoid it. Avoidance brings short-term relief — but it also teaches the brain that the situation really was dangerous. Next time, the anxiety arrives sooner and stronger.
+Anxiety often keeps itself going through a quiet cycle. When something feels threatening, we naturally avoid it. Avoidance brings short term relief, but it also teaches the brain that the situation really was dangerous. Next time, the anxiety arrives sooner and stronger.
 
 Life circumstances matter too. Ongoing pressure, money worries, health concerns, past difficult experiences and big transitions can all keep the body on high alert.
 
@@ -40,13 +40,13 @@ Life circumstances matter too. Ongoing pressure, money worries, health concerns,
 
 Over time, anxiety can affect sleep, work, studies, relationships and confidence. Some people find their world becoming smaller as they avoid more situations. Others keep going outwardly while feeling exhausted inside.
 
-It can also be lonely. In many families and communities, worry is brushed aside with “just stop thinking about it” or “pray about it and move on.” Faith and encouragement can be a real source of strength — and it is also okay to need more support.
+It can also be lonely. In many families and communities, worry is brushed aside with “just stop thinking about it” or “pray about it and move on.” Faith and encouragement can be a real source of strength, and it is also okay to need more support.
 
 ## Small steps that can help
 
 - **Breathe slowly.** Lengthening your out-breath can help calm the body’s alarm system. Try [a moment of calm](/a-moment-of-calm) when you need it.
-- **Notice, don’t fight.** Naming what you feel — “this is anxiety” — can create a little distance from it.
-- **Take small brave steps.** Gently approaching what you have been avoiding, a little at a time, helps the brain relearn safety.
+- **Notice, don’t fight.** Naming what you feel (“this is anxiety”) can create a little distance from it.
+- **Take small brave steps.** Approaching what you have been avoiding, a little at a time, helps the brain relearn safety.
 - **Look after the basics.** Regular sleep, movement, meals and time outdoors all support a steadier nervous system.
 - **Limit what feeds worry.** Late-night scrolling, too much caffeine and constant news can make anxiety louder.
 - **Talk to someone.** Sharing worries with a trusted person often makes them feel more manageable.

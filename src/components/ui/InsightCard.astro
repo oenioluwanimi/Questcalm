@@ -62,7 +62,7 @@ const Heading = headingLevel;
     transition: transform 1.6s var(--ease-out);
   }
   .card__link:hover .card__art :global(.photo__img) { transform: scale(1.04); }
-  /* The article's sigil, sitting on the photograph like a small seal. */
+  /* The article's thread mark, sitting on the photograph like a small seal. */
   .card__sigil {
     position: absolute;
     right: 0.9rem;
@@ -71,10 +71,8 @@ const Heading = headingLevel;
     padding: 0.35rem;
     border-radius: 50%;
     background: var(--bg);
-    box-shadow: 0 8px 24px -12px rgb(16 26 21 / 0.4);
-    transition: transform 1.2s var(--ease-out);
+    box-shadow: 0 8px 24px -12px rgb(15 31 29 / 0.4);
   }
-  .card__link:hover .card__sigil { transform: rotate(18deg); }
   .card__body { display: grid; gap: 0.7rem; align-content: start; }
   .card__meta {
     display: flex;

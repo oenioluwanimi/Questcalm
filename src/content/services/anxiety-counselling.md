@@ -4,8 +4,8 @@ shortTitle: Anxiety & worry
 order: 2
 category: wellbeing
 format: Individual support
-summary: Gentle, practical support for worry that won’t switch off, racing thoughts and the physical weight of anxiety.
-lede: Anxiety can make the world feel loud and uncertain. Counselling offers a steady place to understand what your mind and body are telling you — and to find calmer ways of responding.
+summary: Practical, unhurried support for worry that won’t switch off, racing thoughts and the physical weight of anxiety.
+lede: Anxiety can make the world feel loud and uncertain. Counselling offers a steady place to understand what your mind and body are telling you, and to find calmer ways of responding.
 seoTitle: Anxiety Counselling & Support for Worry | Quest Calm Therapy
 seoDescription: Confidential anxiety counselling with Quest Calm Therapy. Support for persistent worry, panic, racing thoughts and the physical symptoms of anxiety.
 whoFor:
@@ -17,9 +17,9 @@ expect:
   - title: Making sense of anxiety
     body: Exploring when anxiety shows up, what tends to trigger it and how it affects your thoughts, body and daily life.
   - title: Calming the body
-    body: Simple, practical ways to settle your nervous system when anxiety rises — techniques you can use anywhere.
+    body: Simple, practical ways to settle your nervous system when anxiety rises, using techniques you can practise anywhere.
   - title: Loosening worry’s grip
-    body: Gently examining anxious thoughts and patterns of avoidance, and practising new ways of responding.
+    body: Examining anxious thoughts and patterns of avoidance, and practising new ways of responding.
   - title: Building confidence
     body: Taking small, supported steps towards the things that matter to you, at a pace that feels manageable.
 image: windowReading
@@ -29,7 +29,7 @@ seed: 71
 
 ## Understanding anxiety
 
-Anxiety is a natural human response to threat. It helps us stay alert and prepare for challenges. But when worry becomes constant, out of proportion to what is happening or hard to control, it can begin to shape every part of life — sleep, concentration, relationships, work and health.
+Anxiety is a natural human response to threat. It helps us stay alert and prepare for challenges. But when worry becomes constant, out of proportion to what is happening or hard to control, it can begin to shape every part of life: sleep, concentration, relationships, work and health.
 
 Anxiety often shows up in the body as well as the mind: a tight chest, a racing heart, headaches, stomach upsets, restlessness or exhaustion. Many people live with these signs for a long time before realising that support is available.
 

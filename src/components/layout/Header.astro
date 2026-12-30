@@ -19,7 +19,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
 <header class="header" data-header data-surface={surface}>
   <div class="header__bar container">
-    <a href="/" class="header__logo" aria-label={`${site.name} — home`}>
+    <a href="/" class="header__logo" aria-label={`${site.name}, home`}>
       <Logo />
     </a>
 
@@ -59,7 +59,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
         </ol>
       </nav>
       <div class="menu__foot">
-        <p>Compassionate counselling for healing and calm.</p>
+        <p>Confidential counselling and therapy, led by Mojisola Adebimpe Oladele.</p>
         <Button href={site.cta.href} variant="solid">{site.cta.label}</Button>
       </div>
     </div>
@@ -164,13 +164,13 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     backdrop-filter: blur(14px) saturate(1.1);
     -webkit-backdrop-filter: blur(14px) saturate(1.1);
     background: color-mix(in srgb, var(--c-ivory) 70%, transparent);
-    border-bottom: 1px solid rgb(24 35 29 / 0.08);
+    border-bottom: 1px solid rgb(37 48 46 / 0.08);
     transition: opacity 500ms var(--ease-out), background-color 500ms;
   }
   .header[data-surface='dark']::before,
   .header[data-surface='night']::before {
     background: color-mix(in srgb, var(--c-night) 62%, transparent);
-    border-bottom-color: rgb(244 239 229 / 0.08);
+    border-bottom-color: rgb(247 244 237 / 0.08);
   }
   .header.is-scrolled:not(.menu-open)::before {
     opacity: 1;
@@ -224,13 +224,12 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   .header__link[aria-current='page']::before {
     content: '';
     position: absolute;
-    left: 50%;
-    bottom: -0.15rem;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
     background: currentColor;
-    translate: -50% 0;
+    opacity: 0.7;
   }
 
   .header__actions {
@@ -241,24 +240,28 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     z-index: 2;
   }
   .header :global(.header__cta) {
-    --btn-bg: var(--header-fg);
-    --btn-fg: color-mix(in srgb, var(--header-fg) 0%, var(--c-ivory));
     min-height: 2.75rem;
     padding: 0 1.25rem;
     font-size: 0.86rem;
-    background: var(--header-fg);
+    background: var(--c-eucalyptus);
     color: var(--c-ivory);
   }
   .header[data-surface='dark'] :global(.header__cta),
-  .header[data-surface='night'] :global(.header__cta) {
+  .header[data-surface='night'] :global(.header__cta),
+  .header.menu-open :global(.header__cta) {
+    background: var(--c-champagne);
     color: var(--c-night);
+  }
+  .header[data-surface='dark'] :global(.header__cta)::before,
+  .header[data-surface='night'] :global(.header__cta)::before {
+    background: var(--c-champagne-light);
   }
 
   .header__toggle {
     display: none;
     width: 2.9rem;
     height: 2.9rem;
-    border-radius: 50%;
+    border-radius: var(--radius-s);
     border: 1px solid currentColor;
     border-color: color-mix(in srgb, currentColor 35%, transparent);
     place-items: center;
@@ -298,7 +301,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     right: -30vmax;
     bottom: -40vmax;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(176 112 79 / 0.32), transparent 65%);
+    background: radial-gradient(circle, rgb(25 60 57 / 0.9), transparent 65%);
     pointer-events: none;
   }
   .menu__inner {

@@ -19,7 +19,7 @@ expect:
   - title: Practical tools
     body: Learning simple ways to calm your body, manage demands and recover from difficult days.
   - title: Healthy boundaries
-    body: Exploring rest, limits and saying “no” — so that care for others doesn’t come at the cost of your own health.
+    body: Exploring rest, limits and saying “no”, so that care for others doesn’t come at the cost of your own health.
   - title: A sustainable rhythm
     body: Building habits and supports that help you stay steady through future busy or difficult seasons.
 image: blanketWindow
@@ -29,7 +29,7 @@ seed: 83
 
 ## When stress becomes too much
 
-Some stress is a normal part of life and can even help us rise to a challenge. But when pressure is intense or never seems to ease, it can affect sleep, appetite, concentration, mood and physical health — and it can leave us irritable, withdrawn or exhausted.
+Some stress is a normal part of life and can even help us rise to a challenge. But when pressure is intense or never seems to ease, it can affect sleep, appetite, concentration, mood and physical health, and it can leave us irritable, withdrawn or exhausted.
 
 Stress rarely comes from one place. Work, money, family responsibilities, health concerns, caring for others and major life changes can all add up until everyday life feels like too much.
 

@@ -5,7 +5,7 @@ order: 11
 category: relationships-growth
 format: Couples & families
 summary: A neutral, compassionate space for couples and families to communicate, resolve conflict and reconnect.
-lede: The relationships closest to us can bring our greatest joy — and our deepest pain. Counselling helps you understand one another again and find a way forward together.
+lede: The relationships closest to us can bring our greatest joy, and our deepest pain. Counselling helps you understand one another again and find a way forward together.
 seoTitle: Couples, Relationship & Family Counselling | Quest Calm Therapy
 seoDescription: Relationship, couples and family counselling with Quest Calm Therapy. Improve communication, resolve conflict and strengthen the bonds that matter.
 whoFor:
@@ -29,13 +29,13 @@ seed: 109
 
 ## When relationships are strained
 
-Every relationship goes through difficult seasons. Stress, life changes, unresolved hurts and different expectations can slowly build distance, until conversations become arguments — or stop altogether.
+Every relationship goes through difficult seasons. Stress, life changes, unresolved hurts and different expectations can slowly build distance, until conversations become arguments, or stop altogether.
 
 Relationship difficulties affect everyone involved, including children and extended family. Reaching out for support is not a sign of failure; it is a sign that the relationship matters.
 
 ## Couples counselling
 
-Couples counselling offers partners a neutral space to talk honestly, understand each other’s perspectives and learn healthier ways of communicating and resolving conflict. It can help couples reconnect, navigate a crisis or make thoughtful decisions about their future.
+Couples counselling offers partners a neutral space to talk honestly, understand each other’s perspectives and learn healthier ways of communicating and resolving conflict. It can help couples reconnect, work through a crisis or make thoughtful decisions about their future.
 
 ## Family counselling
 

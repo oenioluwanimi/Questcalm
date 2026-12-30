@@ -33,9 +33,9 @@ const env = import.meta.env;
 export const site = {
   name: 'Quest Calm Therapy',
   shortName: 'Quest Calm',
-  tagline: 'Counselling & therapy for healing and calm',
+  tagline: 'Counselling and therapy',
   description:
-    'Compassionate, confidential counselling for anxiety, depression, stress, trauma, grief, addiction and relationships — led by Certified Professional Counselor Mojisola Adebimpe Oladele.',
+    'Confidential counselling for anxiety, depression, stress, trauma, grief, addiction and relationships, led by Certified Professional Counselor Mojisola Adebimpe Oladele.',
   locale: 'en_GB',
   lang: 'en-GB',
 

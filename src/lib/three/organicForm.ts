@@ -44,12 +44,12 @@ interface PaletteStop {
 /** Each palette blends from its `restless` to its `serene` stop as calm rises. */
 const palettes: Record<PaletteName, { restless: PaletteStop; serene: PaletteStop }> = {
   journey: {
-    restless: { shadow: '#1a1620', body: '#76586a', light: '#e2c2bd', rim: '#c39aa6', halo: '#8a5f75' },
-    serene: { shadow: '#18271f', body: '#4f6a59', light: '#b8c7ab', rim: '#dfe8d2', halo: '#5f7a66' },
+    restless: { shadow: '#0f1f1d', body: '#2f5550', light: '#c5af96', rim: '#e4d6c4', halo: '#3d6b64' },
+    serene: { shadow: '#10211f', body: '#4f6f66', light: '#b7c5bd', rim: '#f7f4ed', halo: '#819b8c' },
   },
   sanctuary: {
-    restless: { shadow: '#223229', body: '#7f9479', light: '#e9e3d3', rim: '#c3ccb7', halo: '#5f7564' },
-    serene: { shadow: '#3a2f33', body: '#c99b91', light: '#f6e2d3', rim: '#f0c5ab', halo: '#c99b91' },
+    restless: { shadow: '#162a27', body: '#5f7d71', light: '#e9ece6', rim: '#b7c5bd', halo: '#4f6f66' },
+    serene: { shadow: '#2b2a24', body: '#a8937c', light: '#f7f0e4', rim: '#e4d6c4', halo: '#c5af96' },
   },
 };
 
@@ -162,7 +162,7 @@ export function createOrganicForm(options: OrganicFormOptions): OrganicForm {
         uTime: { value: 0 },
         uCalm: { value: 0 },
         uPixelRatio: { value: dpr },
-        uColor: { value: new Color('#f4e6d6') },
+        uColor: { value: new Color('#f1e8da') },
       },
       transparent: true,
       depthWrite: false,

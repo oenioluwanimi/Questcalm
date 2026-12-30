@@ -62,7 +62,7 @@ export const photoLicence = { name: 'Pexels License', url: 'https://www.pexels.c
 
 /** Applied uniformly to every photo (scripted with sharp) so the set reads as one campaign. */
 export const photoEdits =
-  'Resized to at most 2000px; a gentle, uniform warm colour balance; saturation reduced slightly on the most vivid images; a small exposure lift on darker images; light output sharpening. No retouching of faces or skin, no compositing.';
+  'Resized to at most 2000px; a gentle, uniform split tone towards the brand palette (slightly cooler shadows, slightly warmer highlights, a softened black point); saturation reduced slightly on the most vivid images; a small exposure lift on darker images; light output sharpening. No retouching of faces or skin, no compositing.';
 
 const pexels = (slug: string, id: number) => `https://www.pexels.com/photo/${slug}-${id}/`;
 const profile = (handle: string) => `https://www.pexels.com/@${handle}/`;

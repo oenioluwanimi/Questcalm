@@ -18,7 +18,7 @@ seed: 191
 
 Most of us have at least one pattern we wish we could change. Staying up far too late scrolling. Saying yes when we mean no. Snapping at the people we love. Reaching for food, spending or work whenever we feel uneasy.
 
-We promise ourselves *this time will be different* — and then find ourselves back in the same place, feeling frustrated and ashamed.
+We promise ourselves *this time will be different*, and then find ourselves back in the same place, feeling frustrated and ashamed.
 
 If that sounds familiar, you are not weak or broken. Patterns are hard to change for very understandable reasons.
 
@@ -26,7 +26,7 @@ If that sounds familiar, you are not weak or broken. Patterns are hard to change
 
 Unhealthy patterns rarely appear out of nowhere. Most began as a way of coping: soothing anxiety, numbing pain, avoiding conflict, feeling in control or finding a moment of relief.
 
-At some point, the pattern *worked*. That is why the brain keeps returning to it — even when the long-term cost becomes clear.
+At some point, the pattern *worked*. That is why the brain keeps returning to it, even when the long term cost becomes clear.
 
 Asking “What has this habit been doing for me?” is often more helpful than asking “What is wrong with me?”
 
@@ -34,10 +34,10 @@ Asking “What has this habit been doing for me?” is often more helpful than a
 
 Patterns often follow a cycle:
 
-1. **A trigger** — a feeling, situation, thought or time of day.
-2. **An urge** — a pull towards the familiar behaviour.
-3. **The behaviour** — which brings short-term relief.
-4. **The aftermath** — often guilt, regret or the problem returning.
+1. **A trigger:** a feeling, situation, thought or time of day.
+2. **An urge:** a pull towards the familiar behaviour.
+3. **The behaviour,** which brings short term relief.
+4. **The aftermath:** often guilt, regret or the problem returning.
 
 Simply noticing this cycle, without judgement, creates space for something new. You might keep a short note of when the pattern shows up and what you were feeling just before.
 

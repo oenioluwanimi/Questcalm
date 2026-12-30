@@ -186,7 +186,9 @@ export default function BreathingSanctuary({ triggerLabel = 'Begin a moment of c
     toneRef.current?.close();
   }, []);
 
-  const reduceMotion = typeof window !== 'undefined' && prefersReducedMotion();
+  // Read after mount so the server and first client render match.
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => setReduceMotion(prefersReducedMotion()), []);
   const breathing = status === 'running' || status === 'paused';
 
   return (
@@ -235,7 +237,7 @@ export default function BreathingSanctuary({ triggerLabel = 'Begin a moment of c
               Pause. <em>Breathe.</em>
             </h2>
             <p className="sanctuary__intro">
-              Find a comfortable position. Let your shoulders soften. Follow the form as it slowly expands and settles — there is nothing you need to get right.
+              Find a comfortable position. Let your shoulders soften. Follow the form as it slowly expands and settles. There is nothing you need to get right.
             </p>
 
             <fieldset className="sanctuary__choices">

@@ -182,7 +182,7 @@ export default function TemperamentJourney({ resources, contactHref }: Props) {
           </p>
           <ul className="tj__facts" role="list">
             <li><span className="tj__fact-num">20</span> statements</li>
-            <li><span className="tj__fact-num">3–4</span> minutes</li>
+            <li><span className="tj__fact-num">3 to 4</span> minutes</li>
             <li><span className="tj__fact-num">0</span> data stored</li>
           </ul>
           <div className="tj__actions">

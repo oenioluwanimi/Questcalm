@@ -1,7 +1,8 @@
 ---
 /**
- * Introduces Mojisola in an editorial spread: an arched portrait, her name set
- * monumentally across the composition, and a soft light that follows the pointer.
+ * Introduces Mojisola in an editorial spread: her original portrait in a
+ * hairline frame, her name set large across the composition, her credentials
+ * in plain view, and a soft light that follows the pointer.
  */
 import { Image } from 'astro:assets';
 import Portrait from '@/components/ui/Portrait.astro';
@@ -12,7 +13,7 @@ import { therapist } from '@/data/therapist';
 <section class="section feature" data-theme="dark" aria-labelledby="feature-title" data-feature>
   <div class="feature__light" aria-hidden="true"></div>
   <div class="container feature__grid">
-    <p class="eyebrow feature__eyebrow" data-reveal="fade">Meet your counsellor</p>
+    <p class="eyebrow feature__eyebrow" data-reveal="fade">Lead counsellor</p>
 
     <h2 class="feature__name" id="feature-title">
       <span class="feature__first" data-reveal="lines">{therapist.firstName}</span>
@@ -20,16 +21,16 @@ import { therapist } from '@/data/therapist';
     </h2>
 
     <div class="feature__portrait" data-parallax="0.12">
-      <Portrait sizes="(max-width: 768px) 88vw, 40vw" />
+      <Portrait sizes="(max-width: 768px) 88vw, 40vw" caption />
     </div>
 
     <div class="feature__copy">
       <p class="feature__role" data-reveal="fade">{therapist.role} · {therapist.credential}</p>
       <p class="lead" data-reveal="rise">
-        Mojisola helps individuals of all ages achieve emotional wellbeing through self-discovery and personal growth.
+        Mojisola works with people of all ages, helping them build emotional wellbeing through self-discovery and personal growth.
       </p>
       <p class="muted" data-reveal="rise" data-delay="0.1">
-        Alongside her counselling practice, she brings experience training church counsellors and leading workshops on stress management and resilience. Her areas of specialisation:
+        She also trains church counsellors and leads workshops on stress management and resilience. Her areas of specialisation:
       </p>
 
       <ul class="feature__specs" role="list" data-reveal-stagger>
@@ -78,7 +79,7 @@ import { therapist } from '@/data/therapist';
     height: 60rem;
     margin: -30rem 0 0 -30rem;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(224 163 131 / 0.13), transparent 60%);
+    background: radial-gradient(circle, rgb(197 175 150 / 0.12), transparent 60%);
     pointer-events: none;
     transform: translate(70vw, 30vh);
   }

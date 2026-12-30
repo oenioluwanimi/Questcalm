@@ -98,14 +98,18 @@ export function smoothClosedPath(pts: Point[], tension = 1): string {
 
 export const blobPath = (options: BlobOptions) => smoothClosedPath(blobPoints(options));
 
-/** Colour pairs for generative artwork, keyed by the content "tone". */
+/**
+ * Colour sets for the generative thread marks, keyed by the content "tone".
+ * `line` draws most strands, `accent` the lead threads, `ground` the disc.
+ * All are drawn from the brand palette in src/styles/tokens.css.
+ */
 export const tones = {
-  dusk: { from: '#c99b91', to: '#4a3a44', glow: '#e8c6b8' },
-  sage: { from: '#c3ccb7', to: '#4d6553', glow: '#e4e9da' },
-  clay: { from: '#e0a383', to: '#7a4630', glow: '#f1cdb6' },
-  moss: { from: '#9fb08f', to: '#24372c', glow: '#d3dcc6' },
-  dawn: { from: '#f0d2b0', to: '#b0704f', glow: '#fbe8d2' },
-  mist: { from: '#dfe2d6', to: '#6c7a72', glow: '#f2f3ec' },
+  dusk: { line: '#7a5f45', accent: '#b59a7c', ground: '#ece3d6' },
+  sage: { line: '#3e5e57', accent: '#819b8c', ground: '#e2e8e3' },
+  clay: { line: '#6e5640', accent: '#a8937c', ground: '#efe7db' },
+  moss: { line: '#193c39', accent: '#5d7f74', ground: '#dfe6e1' },
+  dawn: { line: '#80664c', accent: '#c5af96', ground: '#f3ece1' },
+  mist: { line: '#25302e', accent: '#819b8c', ground: '#e9ece6' },
 } as const;
 
 export type Tone = keyof typeof tones;

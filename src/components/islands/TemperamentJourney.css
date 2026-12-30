@@ -1,7 +1,8 @@
 /* Discover Yourself — temperament reflection. Built on the site tokens. */
 
 .tj {
-  --tj-fill: var(--c-clay);
+  /* One hue for the meters: eucalyptus reads at 10:1 on ivory. */
+  --tj-fill: var(--c-eucalyptus-2);
   --tj-track: var(--c-linen);
   position: relative;
   display: grid;
@@ -60,7 +61,7 @@
   gap: 0.7rem;
   min-height: 3rem;
   padding: 0.8rem 1.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-s);
   border: 1px solid transparent;
   font: inherit;
   font-size: var(--fs-label);
@@ -83,9 +84,9 @@
 .tj__btn:hover svg { transform: translateX(4px); }
 .tj__btn:hover .tj__flip { transform: scaleX(-1) translateX(4px); }
 .tj__flip { transform: scaleX(-1); }
-.tj__btn--primary { background: var(--fg); color: var(--c-paper); }
+.tj__btn--primary { background: var(--ink); color: var(--ink-fg); }
 .tj__btn--primary:hover { background: var(--accent); }
-.tj__btn--primary:disabled { opacity: 0.35; cursor: not-allowed; background: var(--fg); }
+.tj__btn--primary:disabled { opacity: 0.35; cursor: not-allowed; background: var(--ink); }
 .tj__btn--primary:disabled svg { transform: none; }
 .tj__btn--ghost { background: transparent; color: var(--fg); border-color: var(--line); }
 .tj__btn--ghost:hover { border-color: var(--fg); }
@@ -163,7 +164,7 @@
   min-height: 3.25rem;
   padding: 0.75rem 1.25rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-s);
   cursor: pointer;
   transition: border-color var(--dur-fast), background-color var(--dur-base) var(--ease-out), color var(--dur-fast);
 }
@@ -174,9 +175,9 @@
   opacity: 0;
   pointer-events: none;
 }
-.tj__option:hover { border-color: rgb(24 35 29 / 0.4); }
+.tj__option:hover { border-color: rgb(37 48 46 / 0.4); }
 .tj__option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.tj__option[data-selected] { background: var(--fg); border-color: var(--fg); color: var(--c-paper); }
+.tj__option[data-selected] { background: var(--ink); border-color: var(--ink); color: var(--ink-fg); }
 .tj__dots { display: inline-flex; gap: 0.3rem; flex: none; }
 .tj__dot {
   width: 0.45rem;
@@ -187,7 +188,7 @@
   transition: background-color var(--dur-fast), opacity var(--dur-fast), transform var(--dur-base) var(--ease-out);
 }
 .tj__dot[data-on] { background: currentColor; opacity: 0.75; }
-.tj__option[data-selected] .tj__dot[data-on] { background: var(--c-rose); border-color: var(--c-rose); opacity: 1; }
+.tj__option[data-selected] .tj__dot[data-on] { background: var(--c-champagne); border-color: var(--c-champagne); opacity: 1; }
 .tj__option:hover .tj__dot[data-on] { transform: scale(1.15); }
 .tj__option-label { font-size: 1rem; font-weight: 500; }
 
@@ -226,7 +227,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.2rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-s);
   background: var(--fg);
   color: var(--c-paper);
 }
@@ -260,7 +261,7 @@
 .tj__tab {
   padding: 0.6rem 1.15rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-s);
   background: transparent;
   color: var(--fg-muted);
   font: inherit;
@@ -268,8 +269,8 @@
   cursor: pointer;
   transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
-.tj__tab:hover { color: var(--fg); border-color: rgb(24 35 29 / 0.4); }
-.tj__tab[aria-selected='true'] { background: var(--fg); color: var(--c-paper); border-color: var(--fg); }
+.tj__tab:hover { color: var(--fg); border-color: rgb(37 48 46 / 0.4); }
+.tj__tab[aria-selected="true"] { background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
 .tj__panel {
   display: grid;
   gap: var(--space-l);
@@ -357,14 +358,14 @@
   justify-items: start;
   padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
   background: var(--c-forest);
-  color: #efe9dd;
+  color: var(--c-ivory);
   border-radius: var(--radius-m);
 }
 .tj__invite-text { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 320; line-height: 1.3; max-width: 30rem; }
-.tj__invite-text em { color: #e0a383; }
-.tj__invite .tj__btn--primary { background: #efe9dd; color: var(--c-forest); }
-.tj__invite .tj__btn--primary:hover { background: #e0a383; }
-.tj__invite .tj__btn:focus-visible { outline-color: #e0a383; }
+.tj__invite-text em { color: var(--c-champagne); }
+.tj__invite .tj__btn--primary { background: var(--c-ivory); color: var(--c-forest); }
+.tj__invite .tj__btn--primary:hover { background: var(--c-champagne); }
+.tj__invite .tj__btn:focus-visible { outline-color: var(--c-champagne); }
 .tj__end { display: grid; gap: 0.75rem; justify-items: start; }
 
 @media (max-width: 40rem) {

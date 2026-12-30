@@ -1,12 +1,13 @@
 ---
 /**
- * Footer — the "horizon" at the end of every journey: a closing invitation,
- * full navigation, configurable contact details and a crisis notice.
+ * Footer: urgent help first, then the practice's credentials, navigation,
+ * configurable contact details and the legal line.
  */
+import { Image } from 'astro:assets';
 import { site } from '@/config/site';
 import Logo from '@/components/ui/Logo.astro';
-import Button from '@/components/ui/Button.astro';
 import { serviceCategories } from '@/data/serviceCategories';
+import { therapist } from '@/data/therapist';
 
 const year = new Date().getFullYear();
 const { contact } = site;
@@ -14,21 +15,22 @@ const hasContact = Boolean(contact.email || contact.phone || contact.whatsapp);
 ---
 
 <footer class="footer" data-theme="night">
-  <div class="footer__horizon" aria-hidden="true"></div>
   <div class="container">
-    <div class="footer__invite grid">
-      <p class="footer__statement" data-reveal="lines">
-        When you are ready, <em>we are here</em> — gently, and without judgement.
+    <aside class="footer__crisis" aria-labelledby="footer-urgent">
+      <h2 class="footer__heading" id="footer-urgent">Urgent help</h2>
+      <p>
+        Quest Calm Therapy is not an emergency service. If you or someone else is in immediate danger, contact your local emergency services or go to the nearest hospital emergency department.
       </p>
-      <div class="footer__cta">
-        <Button href={site.cta.href} variant="solid" cursor="Begin">{site.cta.label}</Button>
-      </div>
-    </div>
+    </aside>
 
     <div class="footer__cols">
       <div class="footer__col footer__brand">
-        <a href="/" aria-label={`${site.name} — home`} class="footer__logo"><Logo /></a>
-        <p class="muted">{site.tagline}. Led by Certified Professional Counselor Mojisola Adebimpe Oladele.</p>
+        <a href="/" aria-label={`${site.name}, home`} class="footer__logo"><Logo /></a>
+        <p class="muted">{site.tagline}, led by {therapist.name}, {therapist.credential}.</p>
+        <p class="footer__member">
+          <Image src={therapist.membership.logo} alt="" width={40} densities={[1, 2]} class="footer__seal" />
+          <span>Member of the {therapist.membership.name} ({therapist.membership.abbreviation})</span>
+        </p>
       </div>
 
       <nav class="footer__col" aria-labelledby="footer-explore">
@@ -70,12 +72,6 @@ const hasContact = Boolean(contact.email || contact.phone || contact.whatsapp);
       </div>
     </div>
 
-    <aside class="footer__crisis" aria-label="Urgent help">
-      <p>
-        <strong>In crisis?</strong> Quest Calm Therapy is not an emergency service. If you or someone else is in immediate danger, please contact your local emergency services or go to the nearest hospital.
-      </p>
-    </aside>
-
     <div class="footer__base">
       <p>© {year} {site.name}. All rights reserved. <span class="footer__illus">Photography is illustrative and features models.</span></p>
       <ul role="list">
@@ -95,43 +91,11 @@ const hasContact = Boolean(contact.email || contact.phone || contact.whatsapp);
     overflow: hidden;
     background: var(--bg);
     color: var(--fg);
-    padding-top: var(--space-2xl);
-  }
-  /* A low sunrise glowing along the top edge — the end of the night. */
-  .footer__horizon {
-    position: absolute;
-    left: 50%;
-    top: -60vw;
-    width: 140vw;
-    height: 80vw;
-    translate: -50% 0;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(201 155 145 / 0.16), rgb(176 112 79 / 0.05) 60%, transparent);
-    pointer-events: none;
+    padding-top: var(--space-xl);
   }
   .footer .container {
     position: relative;
   }
-  .footer__invite {
-    align-items: end;
-    padding-bottom: var(--space-xl);
-    border-bottom: 1px solid var(--line);
-  }
-  .footer__statement {
-    grid-column: 1 / span 8;
-    font-family: var(--font-display);
-    font-size: var(--fs-h2);
-    font-weight: 300;
-    line-height: 1.04;
-    letter-spacing: -0.03em;
-    font-variation-settings: 'SOFT' 100, 'opsz' 144;
-  }
-  .footer__statement em { color: var(--accent); }
-  .footer__cta {
-    grid-column: 10 / -1;
-    justify-self: end;
-  }
-
   .footer__cols {
     display: grid;
     grid-template-columns: 1.6fr repeat(3, 1fr);
@@ -167,14 +131,34 @@ const hasContact = Boolean(contact.email || contact.phone || contact.whatsapp);
   .footer__social { margin-top: 1.25rem; }
 
   .footer__crisis {
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-m);
-    font-size: var(--fs-small);
-    color: var(--fg-muted);
-    max-width: 52rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 1rem var(--space-l);
+    align-items: baseline;
+    padding-bottom: var(--space-l);
+    border-bottom: 1px solid var(--line);
   }
-  .footer__crisis strong { color: var(--fg); }
+  .footer__crisis .footer__heading {
+    margin: 0;
+    color: var(--c-champagne);
+  }
+  .footer__crisis p {
+    max-width: 46rem;
+    color: var(--fg);
+  }
+  .footer__member {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--fg-muted);
+  }
+  .footer__seal {
+    flex: none;
+    width: 40px;
+    height: auto;
+    border-radius: 50%;
+    background: var(--c-ivory);
+  }
 
   .footer__base {
     display: flex;
@@ -200,7 +184,7 @@ const hasContact = Boolean(contact.email || contact.phone || contact.whatsapp);
     letter-spacing: -0.055em;
     white-space: nowrap;
     text-align: center;
-    background: linear-gradient(180deg, rgb(241 235 223 / 0.16), rgb(241 235 223 / 0.02) 85%);
+    background: linear-gradient(180deg, rgb(247 244 237 / 0.14), rgb(247 244 237 / 0.02) 85%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -210,8 +194,7 @@ const hasContact = Boolean(contact.email || contact.phone || contact.whatsapp);
   @media (max-width: 63.99rem) {
     .footer__cols { grid-template-columns: 1fr 1fr; }
     .footer__brand { grid-column: 1 / -1; }
-    .footer__statement { grid-column: 1 / -1; }
-    .footer__cta { grid-column: 1 / -1; justify-self: start; margin-top: var(--space-m); }
+    .footer__crisis { grid-template-columns: 1fr; }
   }
   @media (max-width: 30rem) {
     .footer__cols { grid-template-columns: 1fr; }

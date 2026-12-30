@@ -1,6 +1,6 @@
 ---
 title: What to expect from your first therapy session
-description: Nervous about starting counselling? A gentle walk through what usually happens in a first session — and how to make it feel a little easier.
+description: Nervous about starting counselling? A calm walk through what usually happens in a first session, and how to make it feel a little easier.
 category: Starting therapy
 publishedAt: 2026-11-27
 relatedServices: [mental-health-support, assessment-and-referral]
@@ -23,7 +23,7 @@ If you are feeling nervous, that is completely normal. Here is what a first sess
 
 ## Before the session
 
-Most first sessions begin with a short enquiry or phone call to arrange a time. This is a good moment to ask practical questions — how long sessions last, how often people usually meet, whether sessions are in person or online, and what the fees are.
+Most first sessions begin with a short enquiry or phone call to arrange a time. This is a good moment to ask practical questions: how long sessions last, how often people usually meet, whether sessions are in person or online, and what the fees are.
 
 You don’t need to prepare anything. Some people find it helpful to jot down a few notes about what has been on their mind, but it is equally fine to arrive with nothing more than a feeling that something needs to change.
 
@@ -35,7 +35,7 @@ They may ask about your relationships, work or studies, sleep, health and any su
 
 ## Talking about confidentiality
 
-Early on, your counsellor should explain how your information is kept private — and the rare situations in which confidentiality may need to be shared, such as when someone’s safety is at serious risk. Understanding these boundaries helps counselling feel safe. If anything is unclear, ask.
+Early on, your counsellor should explain how your information is kept private, and the rare situations in which confidentiality may need to be shared, such as when someone’s safety is at serious risk. Understanding these boundaries helps counselling feel safe. If anything is unclear, ask.
 
 ## Agreeing on what you hope for
 
@@ -45,13 +45,13 @@ You may also discuss how often to meet and how you will review progress together
 
 ## How you might feel afterwards
 
-People leave first sessions feeling all sorts of things: relieved, tired, hopeful, raw or unsure. All of these are normal. Talking about difficult things can stir up emotions, so it can help to plan something gentle for afterwards — a walk, a quiet meal or time with someone you trust.
+People leave first sessions feeling all sorts of things: relieved, tired, hopeful, raw or unsure. All of these are normal. Talking about difficult things can stir up emotions, so it can help to plan something gentle for afterwards: a walk, a quiet meal or time with someone you trust.
 
 ## Finding the right fit
 
-The relationship between you and your counsellor matters. It is fine to notice whether you feel listened to, respected and comfortable. If something doesn’t feel right, you can say so — and a professional counsellor will welcome that conversation.
+The relationship between you and your counsellor matters. It is fine to notice whether you feel listened to, respected and comfortable. If something doesn’t feel right, you can say so, and a professional counsellor will welcome that conversation.
 
-## A few gentle tips
+## A few practical tips
 
 - **Be as honest as you can.** There is no right or wrong thing to say.
 - **Ask questions.** About the process, confidentiality, or anything else that matters to you.
@@ -60,6 +60,6 @@ The relationship between you and your counsellor matters. It is fine to notice w
 
 ## When you are ready
 
-If you are thinking about counselling, Quest Calm offers a calm, confidential place to begin. You can [send a short enquiry](/contact) — no need to share your whole story yet — or read more about [emotional wellbeing support](/services/mental-health-support).
+If you are thinking about counselling, Quest Calm offers a calm, confidential place to begin. You can [send a short enquiry](/contact) without sharing your whole story yet, or read more about [emotional wellbeing support](/services/mental-health-support).
 
 *If you are in crisis or worried about your immediate safety, please contact your local emergency services or go to your nearest hospital.*

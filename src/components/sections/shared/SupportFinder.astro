@@ -1,6 +1,6 @@
 ---
 /**
- * "What brings you here?" — a compassionate service-discovery moment.
+ * "What brings you here?": a service discovery moment.
  * Visitors choose the phrase that resonates; a photograph, a short
  * reflection and relevant support appear beside it.
  *
@@ -36,10 +36,10 @@ const paths = supportPaths.map((p) => ({
 <section class="section finder" data-theme={theme} aria-labelledby="finder-title" data-finder>
   <div class="container finder__grid">
     <div class="finder__intro">
-      <p class="eyebrow" data-reveal="fade">How can we support you?</p>
+      <p class="eyebrow" data-reveal="fade">Where to start</p>
       <h2 id="finder-title" class="finder__title" data-reveal="lines">What brings you <em>here?</em></h2>
       <p class="finder__lede muted" data-reveal="rise">
-        Choose whatever feels closest to where you are today. This isn’t an assessment — just a gentle place to start. Many people recognise themselves in more than one.
+        Choose whatever feels closest to where you are today. It is not an assessment, only a place to start, and many people recognise themselves in more than one.
       </p>
 
       <div class="finder__tabs" role="tablist" aria-label="What brings you here?" aria-orientation="vertical" data-finder-tabs hidden>
@@ -53,7 +53,7 @@ const paths = supportPaths.map((p) => ({
             tabindex={i === 0 ? 0 : -1}
             class="finder__tab"
           >
-            <span class="finder__tab-mark" aria-hidden="true"></span>
+            <span class="finder__tab-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <span class="finder__tab-label">{p.feeling}</span>
           </button>
         ))}
@@ -70,7 +70,7 @@ const paths = supportPaths.map((p) => ({
           data-finder-panel
           data-active={i === 0 ? 'true' : undefined}
         >
-          <Photo photo={p.photo} aspect="5 / 4" shape="soft" class="finder__photo" sizes="(max-width: 768px) 92vw, 40vw" widths={[480, 800, 1100]} reveal={false} />
+          <Photo photo={p.photo} aspect="5 / 4" shape="rect" class="finder__photo" sizes="(max-width: 768px) 92vw, 40vw" widths={[480, 800, 1100]} reveal={false} />
           <div class="finder__card">
             <h3 class="finder__panel-title">{p.feeling}</h3>
             <p class="finder__reflection">{p.reflection}</p>
@@ -201,13 +201,30 @@ const paths = supportPaths.map((p) => ({
     cursor: pointer;
     transition: color var(--dur-base) var(--ease-out);
   }
-  .finder__tab-mark {
+  .finder__tab-num {
     flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    border: 1px solid currentColor;
-    transition: background-color var(--dur-base), transform var(--dur-base) var(--ease-out);
+    width: 1.6rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-style: normal;
+    font-weight: 560;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-faint);
+    transition: color var(--dur-base);
+  }
+  /* The selected row gains a hairline that draws in from the left. */
+  .finder__tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms var(--ease-out);
   }
   .finder__tab-label { transition: transform 600ms var(--ease-out); }
   .finder__tab:hover { color: var(--fg); }
@@ -215,11 +232,8 @@ const paths = supportPaths.map((p) => ({
     color: var(--fg);
     font-style: italic;
   }
-  .finder__tab[aria-selected='true'] .finder__tab-mark {
-    background: var(--accent);
-    border-color: var(--accent);
-    transform: scale(1.25);
-  }
+  .finder__tab[aria-selected='true'] .finder__tab-num { color: var(--accent); }
+  .finder__tab[aria-selected='true']::after { transform: scaleX(1); }
   .finder__tab[aria-selected='true'] .finder__tab-label { transform: translateX(0.35rem); }
 
   .finder__stage { grid-column: 7 / -1; display: grid; gap: var(--space-xl); }
@@ -229,7 +243,7 @@ const paths = supportPaths.map((p) => ({
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .finder__panel[hidden] { display: none; }
-  .finder__panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--radius-m); }
+  .finder__panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
   :global(.finder__photo) { grid-column: 1 / -1; grid-row: 1; }
   /* The words overlap only the photograph's lower edge, like a note laid on it. */
   .finder__card {
@@ -242,7 +256,7 @@ const paths = supportPaths.map((p) => ({
     gap: 0.9rem;
     padding: clamp(1.4rem, 1rem + 1.5vw, 2.25rem);
     background: var(--c-paper);
-    border-radius: var(--radius-m);
+    border-top: 2px solid var(--accent);
     box-shadow: var(--shadow-soft);
   }
   .finder__panel-title { font-size: var(--fs-h4); font-weight: 380; }
@@ -304,17 +318,19 @@ const paths = supportPaths.map((p) => ({
     .finder__tab {
       width: auto;
       padding: 0.6rem 1rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-s);
       font-size: 1rem;
       scroll-snap-align: start;
     }
-    .finder__tab-mark { display: none; }
+    .finder__tab::after { display: none; }
+    .finder__tab-num { width: auto; }
     .finder__tab[aria-selected='true'] {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
+      background: var(--ink);
+      color: var(--ink-fg);
+      border-color: var(--ink);
     }
+    .finder__tab[aria-selected='true'] .finder__tab-num { color: inherit; }
     .finder__tab[aria-selected='true'] .finder__tab-label { transform: none; }
     :global(.finder__photo) { grid-column: 1 / -1; }
     .finder__card { grid-column: 1 / -1; margin: -3rem var(--space-s) 0; }

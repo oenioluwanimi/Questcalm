@@ -11,7 +11,7 @@ interface Props {
   heading?: string;
   id?: string;
 }
-const { items, heading = 'Questions, gently answered', id = 'faq' } = Astro.props;
+const { items, heading = 'Questions people often ask', id = 'faq' } = Astro.props;
 ---
 
 <section class="section faq" id={id} aria-labelledby={`${id}-title`} data-theme="light">

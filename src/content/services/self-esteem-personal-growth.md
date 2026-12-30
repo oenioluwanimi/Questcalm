@@ -19,7 +19,7 @@ expect:
   - title: Quietening the inner critic
     body: Learning to notice harsh self-talk and respond to yourself with greater fairness and compassion.
   - title: Strengths and values
-    body: Recognising what you are good at and what truly matters to you — and letting that guide your choices.
+    body: Recognising what you are good at and what matters most to you, and letting that guide your choices.
   - title: Growing with confidence
     body: Setting meaningful goals and taking supported steps towards them.
 image: womanLaughingSun
@@ -29,13 +29,13 @@ seed: 113
 
 ## Understanding self-esteem
 
-Self-esteem is the way we value and think about ourselves. Low self-esteem is not a mental health condition in itself, but it can make life feel harder — affecting relationships, work, decision-making and the way we cope with challenges. It is also closely connected with anxiety and low mood.
+Self-esteem is the way we value and think about ourselves. Low self-esteem is not a mental health condition in itself, but it can make life feel harder, affecting relationships, work, decision making and the way we cope with challenges. It is also closely connected with anxiety and low mood.
 
 Low self-esteem often has roots in earlier experiences: criticism, comparison, bullying, rejection or difficult relationships. Over time, these messages can become an inner voice that feels like the truth.
 
 ## Personal growth
 
-Personal growth is not about becoming someone else. It is about understanding yourself more fully — your needs, values, strengths and patterns — and choosing how you want to live. Many people come to counselling not because something is wrong, but because they want to grow.
+Personal growth is not about becoming someone else. It is about understanding yourself more fully (your needs, values, strengths and patterns) and choosing how you want to live. Many people come to counselling not because something is wrong, but because they want to grow.
 
 ## How counselling can help
 

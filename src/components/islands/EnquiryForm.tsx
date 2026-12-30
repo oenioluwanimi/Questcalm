@@ -49,7 +49,7 @@ function validate(v: Values): Errors {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) errors.email = 'Please enter a valid email address, like name@example.com.';
   if (v.contactMethod === 'phone' && v.phone.replace(/[^\d]/g, '').length < 7)
     errors.phone = 'Please add a phone number so we can call you back.';
-  if (v.phone && !/^[+\d][\d\s().-]{6,}$/.test(v.phone.trim())) errors.phone = 'Please check the phone number — digits, spaces and + only.';
+  if (v.phone && !/^[+\d][\d\s().-]{6,}$/.test(v.phone.trim())) errors.phone = 'Please check the phone number: digits, spaces and + only.';
   if (v.message.length > MESSAGE_LIMIT) errors.message = `Please keep your message under ${MESSAGE_LIMIT} characters.`;
   if (!v.consent) errors.consent = 'Please confirm you’re happy for us to contact you.';
   return errors;
@@ -121,7 +121,7 @@ export default function EnquiryForm({ endpoint, services, defaultService = '', f
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...payload, _subject: 'New enquiry — Quest Calm Therapy' }),
+        body: JSON.stringify({ ...payload, _subject: 'New enquiry: Quest Calm Therapy' }),
       });
       setStatus(res.ok ? 'success' : 'error');
     } catch {
@@ -139,7 +139,7 @@ export default function EnquiryForm({ endpoint, services, defaultService = '', f
         <h2>Thank you, {values.name.split(' ')[0]}.</h2>
         <p>
           Your enquiry has been received. Quest Calm will be in touch by {values.contactMethod === 'phone' ? 'phone' : 'email'} as soon as possible.
-          Reaching out takes courage — well done for taking this step.
+          Reaching out takes courage. Thank you for taking this step.
         </p>
       </div>
     );
@@ -245,7 +245,7 @@ export default function EnquiryForm({ endpoint, services, defaultService = '', f
         </Field>
       </div>
 
-      <Field id={id('availability')} label="When are you usually available?" hint="Optional — e.g. weekday evenings">
+      <Field id={id('availability')} label="When are you usually available?" hint="Optional, for example weekday evenings">
         <input
           id={id('availability')}
           name="availability"
@@ -258,7 +258,7 @@ export default function EnquiryForm({ endpoint, services, defaultService = '', f
       <Field
         id={id('message')}
         label="Anything you’d like us to know?"
-        hint="Optional. A sentence or two is plenty — please don’t include medical history or other sensitive details here."
+        hint="Optional. A sentence or two is plenty. Please don’t include medical history or other sensitive details here."
         error={fieldError('message')}
       >
         <textarea
@@ -310,7 +310,7 @@ export default function EnquiryForm({ endpoint, services, defaultService = '', f
 
       <p className="enquiry__privacy" id={id('privacy')}>
         Your details are used only to respond to your enquiry. If you are in crisis or at risk of harm, please contact your local emergency services
-        immediately — this form is not monitored around the clock.
+        immediately. This form is not monitored around the clock.
       </p>
 
       <div className="enquiry__actions">

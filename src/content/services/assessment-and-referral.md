@@ -21,7 +21,7 @@ expect:
   - title: Agreeing next steps
     body: Discussing whether counselling at Quest Calm is a good fit, and what that support could look like.
   - title: Referral where needed
-    body: Where another professional would serve you better — such as a doctor or psychiatrist — help to find appropriate support.
+    body: Where another professional, such as a doctor or psychiatrist, would serve you better, help to find appropriate support.
 image: friendsConversation
 tone: sage
 seed: 89
@@ -29,7 +29,7 @@ seed: 89
 
 ## Finding the right support
 
-Mental health difficulties do not always arrive with clear labels. You may simply know that something is not right — that you are not sleeping, not coping, or not feeling like yourself. An assessment offers a structured, compassionate way to understand what is happening.
+Mental health difficulties do not always arrive with clear labels. You may simply know that something is not right: that you are not sleeping, not coping, or not feeling like yourself. An assessment offers a structured, compassionate way to understand what is happening.
 
 ## What an assessment involves
 
@@ -39,4 +39,4 @@ At the end, you will talk together about what might help next. That may be a cou
 
 ## Working alongside other professionals
 
-Some experiences — for example, severe depression, hearing or seeing things others do not, or significant changes in thinking and behaviour — may need medical or psychiatric assessment. In these situations, counselling can be a valuable part of care, but it should not replace specialist treatment. Quest Calm will always be honest about this and help you take the next step.
+Some experiences, such as severe depression, hearing or seeing things others do not, or significant changes in thinking and behaviour, may need medical or psychiatric assessment. In these situations, counselling can be a valuable part of care, but it should not replace specialist treatment. Quest Calm will always be honest about this and help you take the next step.

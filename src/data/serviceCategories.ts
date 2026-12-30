@@ -20,13 +20,13 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: 'wellbeing',
     label: 'Emotional wellbeing',
-    description: 'Support for anxiety, low mood, stress and the everyday weight of life — and help understanding what you need.',
+    description: 'Support for anxiety, low mood, stress and the everyday weight of life, and help understanding what you need.',
     photo: 'womanSmilingRoom',
   },
   {
     id: 'trauma-loss',
     label: 'Trauma & loss',
-    description: 'A steady, unhurried space to heal from what happened and to carry grief with gentleness.',
+    description: 'Steady, unhurried support to recover from what happened and to carry grief in your own way.',
     photo: 'manForest',
   },
   {

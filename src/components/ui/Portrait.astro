@@ -1,8 +1,9 @@
 ---
 /**
- * The lead therapist's portrait in an arched frame — a recurring "window"
- * motif. Served as AVIF/WebP at responsive sizes; the photograph itself is
- * shown untreated to preserve her authentic appearance.
+ * The lead therapist's portrait. The original photograph is shown exactly as
+ * supplied: no overlay, tint, filter, blend or retouching sits on top of it.
+ * Only the frame around it is designed: square edges, an offset hairline and
+ * an optional caption plate. Served as AVIF/WebP at responsive sizes.
  */
 import { Picture } from 'astro:assets';
 import { therapist } from '@/data/therapist';
@@ -12,8 +13,10 @@ interface Props {
   eager?: boolean;
   class?: string;
   aspect?: string;
+  /** Show the name and role beneath the photograph. */
+  caption?: boolean;
 }
-const { sizes = '(max-width: 768px) 90vw, 45vw', eager = false, class: className, aspect = '4 / 5' } = Astro.props;
+const { sizes = '(max-width: 768px) 90vw, 45vw', eager = false, class: className, aspect = '4 / 5', caption = false } = Astro.props;
 ---
 
 <figure class:list={['portrait', className]} style={`--portrait-aspect:${aspect}`}>
@@ -26,27 +29,45 @@ const { sizes = '(max-width: 768px) 90vw, 45vw', eager = false, class: className
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
-      class="portrait__img clip-media"
+      class="portrait__img"
     />
-    <span class="portrait__light" aria-hidden="true"></span>
   </div>
+  {caption && (
+    <figcaption class="portrait__caption">
+      <span>{therapist.name}</span>
+      <span>{therapist.role}</span>
+    </figcaption>
+  )}
   <slot />
 </figure>
 
 <style>
   .portrait {
     position: relative;
+    margin: 0;
+  }
+  /* An offset hairline frame: a quiet passe-partout behind the photograph. */
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    translate: clamp(0.75rem, 1.5vw, 1.25rem) clamp(0.75rem, 1.5vw, 1.25rem);
+    border: 1px solid var(--accent);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .portrait:has(.portrait__caption)::before {
+    bottom: 3.25rem;
   }
   .portrait__frame {
     position: relative;
     overflow: hidden;
     aspect-ratio: var(--portrait-aspect);
-    border-radius: 999px 999px var(--radius-s) var(--radius-s);
-    background: #2b2b2d;
-    box-shadow: var(--shadow-soft);
+    background: var(--c-charcoal);
   }
   .portrait__frame :global(picture),
   .portrait__frame :global(img) {
+    display: block;
     width: 100%;
     height: 100%;
   }
@@ -54,12 +75,16 @@ const { sizes = '(max-width: 768px) 90vw, 45vw', eager = false, class: className
     object-fit: cover;
     object-position: 50% 18%;
   }
-  /* A warm wash of light at the top of the arch, like a window at dawn. */
-  .portrait__light {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(70% 45% at 50% 0%, rgb(240 210 176 / 0.18), transparent 70%);
-    mix-blend-mode: screen;
-    pointer-events: none;
+  .portrait__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    margin-top: 0.4rem;
+    font-size: var(--fs-label);
+    font-weight: 560;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
   }
 </style>

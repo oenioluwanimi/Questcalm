@@ -19,7 +19,7 @@ const siteUrl = (Astro.site ?? new URL('https://questcalm.example')).toString();
 const principles = [
   {
     title: 'Compassion',
-    body: 'Everyone who reaches out deserves to be met with warmth, patience and respect. Compassion is not a technique here — it is the ground everything else grows from.',
+    body: 'Everyone who reaches out deserves to be met with warmth, patience and respect. Compassion is not a technique here. It is the ground everything else grows from.',
     tone: 'dusk' as const,
     seed: 201,
   },
@@ -31,7 +31,7 @@ const principles = [
   },
   {
     title: 'Growth',
-    body: 'Healing is more than the absence of pain. We walk alongside you as you build resilience, strengthen relationships and grow into a calmer sense of self.',
+    body: 'Feeling better is more than the absence of pain. We work alongside you as you build resilience, strengthen relationships and grow into a calmer sense of self.',
     tone: 'dawn' as const,
     seed: 227,
   },
@@ -46,26 +46,26 @@ const commitments = [
 ---
 
 <BaseLayout
-  title="About Quest Calm Therapy — Our Purpose & Philosophy"
-  description="Quest Calm Therapy is a professional counselling practice built on compassion, confidentiality and growth — supporting people of all ages towards emotional wellbeing."
+  title="About Quest Calm Therapy | Purpose and Approach"
+  description="Quest Calm Therapy is a professional counselling practice built on compassion, confidentiality and growth, supporting people of all ages, couples and families."
   schema={[breadcrumbSchema(siteUrl, crumbs)]}
 >
-  <PageHero eyebrow="About Quest Calm" crumbs={crumbs} lede="Quest Calm Therapy exists so that no one has to face anxiety, low mood, addiction, trauma, grief or overwhelming stress alone — and so that everyone who reaches out is met with professional care and genuine kindness.">
-    <Fragment slot="title">A quieter place to <em>begin again</em></Fragment>
+  <PageHero eyebrow="About Quest Calm" crumbs={crumbs} lede="Quest Calm Therapy exists so that people facing anxiety, low mood, addiction, trauma, grief or overwhelming stress have somewhere professional, confidential and kind to turn.">
+    <Fragment slot="title">Care that is professional, and <em>human</em></Fragment>
   </PageHero>
 
   <section class="section purpose" data-theme="light" aria-labelledby="purpose-title">
     <div class="container grid">
       <p class="eyebrow purpose__eyebrow" data-reveal="fade">Our purpose</p>
       <h2 id="purpose-title" class="purpose__title">
-        <span data-scrub-text>We believe calm is not the absence of struggle, but the steadiness to meet it — and that everyone can find their way back to it with the right support.</span>
+        <span data-scrub-text>Calm is not the absence of struggle. It is the steadiness to meet it, and with the right support most people can build more of it.</span>
       </h2>
       <div class="purpose__copy">
         <p data-reveal="rise">
-          The name says it simply: a <em>quest</em> for <em>calm</em>. Healing is rarely instant. It is a journey — sometimes winding, often brave — from feeling overwhelmed towards clarity, restoration and peace.
+          The name says it simply: a <em>quest</em> for <em>calm</em>. Change is rarely instant. It usually takes time, some courage and a steady relationship with someone trained to help.
         </p>
         <p class="muted" data-reveal="rise" data-delay="0.1">
-          Quest Calm Therapy offers counselling for individuals, couples and families — from anxiety, low mood and stress to trauma, grief, addiction and relationship difficulties — alongside workshops, mental health talks and training for church counsellors. Whether you come for yourself, for someone you love or for your community, you will find a thoughtful, confidential space to begin.
+          Quest Calm Therapy offers counselling for individuals, couples and families, covering anxiety, low mood and stress as well as trauma, grief, addiction and relationship difficulties. The practice also runs workshops, mental health talks and training for church counsellors. You can come for yourself, for someone you love or on behalf of your community.
         </p>
       </div>
     </div>
@@ -76,12 +76,12 @@ const commitments = [
       <Photo photo="familyPicnic" aspect="4 / 3" class="people__main" drift={0.06} sizes="(max-width: 768px) 92vw, 55vw" />
       <div class="people__copy">
         <p class="eyebrow" data-reveal="fade">Who we support</p>
-        <h2 id="people-title" class="people__title" data-reveal="lines">For every age, and <em>every season</em></h2>
+        <h2 id="people-title" class="people__title" data-reveal="lines">For every age and <em>stage of life</em></h2>
         <p class="muted" data-reveal="rise">
-          Young adults finding their way. Parents holding everything together. Couples rebuilding trust. Elders carrying a lifetime of memories. Whoever you are, and whatever you bring, you deserve a place to be heard.
+          Young adults finding their way. Parents holding everything together. Couples rebuilding trust. Older people carrying a lifetime of memories. Whatever you bring, you will be listened to properly.
         </p>
       </div>
-      <Photo photo="grandmotherChild" aspect="3 / 4" shape="arch" class="people__side" sizes="(max-width: 768px) 60vw, 24vw" widths={[400, 640, 900]} />
+      <Photo photo="grandmotherChild" aspect="3 / 4" shape="rect" class="people__side" sizes="(max-width: 768px) 60vw, 24vw" widths={[400, 640, 900]} />
     </div>
   </section>
 
@@ -89,7 +89,7 @@ const commitments = [
     <div class="container">
       <div class="principles__head">
         <p class="eyebrow" data-reveal="fade">Our philosophy</p>
-        <h2 id="principles-title" data-reveal="lines">Three quiet <em>convictions</em></h2>
+        <h2 id="principles-title" data-reveal="lines">Three <em>convictions</em></h2>
       </div>
       <ol class="principles__list" role="list">
         {principles.map((p, i) => (
@@ -110,7 +110,7 @@ const commitments = [
     <div class="container grid">
       <div class="commit__head">
         <p class="eyebrow" data-reveal="fade">Our commitment</p>
-        <h2 id="commit-title" data-reveal="lines">Compassionate care, <em>held to a high standard</em></h2>
+        <h2 id="commit-title" data-reveal="lines">Kind care, <em>held to a high standard</em></h2>
         <div data-reveal="rise">
           <Button href="/meet-the-therapist" variant="text">Meet our lead counsellor</Button>
         </div>

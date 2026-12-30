@@ -1,6 +1,6 @@
 ---
 title: Healthy ways to manage stress that fit real life
-description: Practical, realistic ways to manage stress — for busy parents, professionals, carers and leaders who don’t have hours to spare.
+description: Practical, realistic ways to manage stress for busy parents, professionals, carers and leaders who don’t have hours to spare.
 category: Resilience
 publishedAt: 2026-11-13
 relatedServices: [stress-management, stress-resilience-workshops]
@@ -19,7 +19,7 @@ tone: dawn
 seed: 163
 ---
 
-Most advice about stress assumes you have time: a weekend retreat, an hour of exercise, a long bath. But for many people — working parents, carers, students, church leaders, people juggling several jobs — time is exactly what is missing.
+Most advice about stress assumes you have time: a weekend retreat, an hour of exercise, a long bath. But for many people (working parents, carers, students, church leaders, people juggling several jobs) time is exactly what is missing.
 
 The good news is that managing stress doesn’t always require big changes. Small, consistent habits can make a real difference.
 
@@ -31,7 +31,7 @@ Take a moment to notice:
 
 - **What are my main sources of pressure right now?**
 - **Which of these can I change, and which do I need to find ways to cope with?**
-- **How does stress show up in me** — headaches, irritability, poor sleep, withdrawal?
+- **How does stress show up in me?** Headaches, irritability, poor sleep, withdrawal?
 
 Simply naming these things can bring a sense of clarity.
 
@@ -47,9 +47,9 @@ Simply naming these things can bring a sense of clarity.
 
 **Break tasks down.** Large, vague demands feel overwhelming. Write down the very next small step and focus only on that.
 
-**Connect with others.** Talking to a friend, family member or faith community can lighten the load. You don’t have to carry everything alone.
+**Connect with others.** Talking to a friend, family member or faith community can lighten the load. Letting someone share the weight is a strength, not a failure.
 
-**Make space for what matters.** Even five minutes doing something you value — prayer, music, gardening, reading — can restore a sense of meaning.
+**Make space for what matters.** Even five minutes doing something you value, such as prayer, music, gardening or reading, can restore a sense of meaning.
 
 ## Learning to say no
 

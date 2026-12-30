@@ -35,7 +35,7 @@ None of these signs mean something is wrong with you. They are messages that you
 
 When you notice stress rising, small actions can make a real difference:
 
-1. **Pause and breathe.** Slowing your breath — especially lengthening the out-breath — can help your body shift out of high alert. Our [Moment of Calm](/a-moment-of-calm) exercise offers a gentle guide.
+1. **Pause and breathe.** Slowing your breath, especially lengthening the out breath, can help your body shift out of high alert. Our [Moment of Calm](/a-moment-of-calm) exercise offers a gentle guide.
 2. **Name it.** Simply saying "I’m feeling stressed" can create a little distance from the feeling.
 3. **Check the basics.** Sleep, food, water and movement all affect how we cope with pressure.
 4. **Reach out.** Talking to someone you trust can lighten the load and bring perspective.

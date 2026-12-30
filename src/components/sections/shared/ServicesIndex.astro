@@ -3,9 +3,9 @@
  * Services as an editorial index rather than a card grid.
  *
  * - `areas` (homepage): the five areas of practice. Hovering a row floats an
- *   arched photograph beside the pointer; each row lists its services.
+ *   photograph beside the pointer; each row lists its services.
  * - `full` (services page): every service grouped by area, with a gentle
- *   category filter. Hovering floats the service's generative sigil.
+ *   category filter. Hovering floats the service's generative mark.
  *
  * Everything renders as plain, crawlable HTML; the filter and the floating
  * preview are progressive enhancements.
@@ -25,8 +25,8 @@ interface Props {
 }
 const {
   mode = 'areas',
-  heading = 'Support for the seasons that <em>weigh on us</em>',
-  intro = 'Every person’s path to healing is different. Quest Calm offers individual, couples and family counselling across five areas of practice, alongside workshops, talks and training for communities and churches.',
+  heading = 'Where counselling <em>can help</em>',
+  intro = 'Individual, couples and family counselling across five areas of practice, as well as workshops, talks and training for churches, schools and organisations.',
   headingLevel = 'h2',
   showIntro = true,
 } = Astro.props;
@@ -66,7 +66,7 @@ const indexOf = (id: string) => services.findIndex((s) => s.id === id);
                 </ul>
               </div>
               <span class="services__mini services__mini--photo" aria-hidden="true">
-                <Photo photo={category.photo} aspect="4 / 5" shape="arch" sizes="5rem" widths={[160, 240]} reveal={false} />
+                <Photo photo={category.photo} aspect="4 / 5" shape="rect" sizes="5rem" widths={[160, 240]} reveal={false} />
               </span>
               <svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
@@ -115,7 +115,7 @@ const indexOf = (id: string) => services.findIndex((s) => s.id === id);
     {mode === 'areas'
       ? groups.map(({ category }) => (
           <div class="services__float-art">
-            <Photo photo={category.photo} aspect="4 / 5" shape="arch" sizes="20rem" widths={[400, 640]} reveal={false} />
+            <Photo photo={category.photo} aspect="4 / 5" shape="rect" sizes="20rem" widths={[400, 640]} reveal={false} />
           </div>
         ))
       : services.map((s) => (
@@ -335,27 +335,36 @@ const indexOf = (id: string) => services.findIndex((s) => s.id === id);
     gap: 1rem;
     padding-top: 0.6rem;
   }
+  /* Services within an area: a typeset list divided by hairlines, not pills. */
   .services__tags {
     position: relative;
     z-index: 1;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.4rem 1.4rem;
+  }
+  .services__tags li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .services__tags li::before {
+    content: '';
+    width: 0.6rem;
+    height: 1px;
+    background: var(--accent);
   }
   .services__tags a {
-    display: inline-block;
-    padding: 0.35rem 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     color: var(--fg);
-    text-decoration: none;
-    background: var(--bg);
-    transition: border-color var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.25em;
+    transition: color var(--dur-fast), text-decoration-color var(--dur-fast);
   }
   .services__tags a:hover {
-    border-color: var(--accent);
     color: var(--accent);
+    text-decoration-color: currentColor;
   }
 
   /* — Full (services page) -------------------------------------------- */
@@ -405,7 +414,7 @@ const indexOf = (id: string) => services.findIndex((s) => s.id === id);
     aspect-ratio: 4 / 5;
     margin: calc(clamp(12rem, 16vw, 16rem) * -0.625) 0 0 calc(clamp(12rem, 16vw, 16rem) / -2);
     mix-blend-mode: normal;
-    filter: drop-shadow(0 30px 40px rgb(16 26 21 / 0.25));
+    filter: drop-shadow(0 30px 40px rgb(15 31 29 / 0.25));
   }
   .services__float.is-active { opacity: 1; }
   .services__float-art {

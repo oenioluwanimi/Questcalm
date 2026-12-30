@@ -15,13 +15,13 @@ whoFor:
   - Those supporting others through loss while neglecting their own grief
 expect:
   - title: Room for every feeling
-    body: Sadness, anger, guilt, relief or numbness — all of it is welcome. There is no wrong way to grieve.
+    body: "Sadness, anger, guilt, relief or numbness: all of it is welcome. There is no wrong way to grieve."
   - title: Remembering and honouring
     body: Sessions can be a place to talk about the person or life you have lost, and what they mean to you.
   - title: Navigating daily life
     body: Support with the practical and emotional challenges of living alongside loss, from anniversaries to difficult conversations.
   - title: Finding meaning again
-    body: In time, counselling can help you integrate your loss and rediscover hope, purpose and connection.
+    body: In time, counselling can help you integrate your loss and find hope, purpose and connection again.
 image: generations
 tone: mist
 seed: 37
@@ -29,7 +29,7 @@ seed: 37
 
 ## Understanding grief
 
-Grief touches every part of life. It can affect sleep, appetite, concentration, relationships and faith. It may arrive in waves, sometimes when we least expect it, and it can feel very isolating — especially when those around us seem to have moved on.
+Grief touches every part of life. It can affect sleep, appetite, concentration, relationships and faith. It may arrive in waves, sometimes when we least expect it, and it can feel very isolating, especially when those around us seem to have moved on.
 
 Loss is not only about death. The end of a marriage, a miscarriage, a diagnosis, the loss of a job or a home can all bring deep grief.
 

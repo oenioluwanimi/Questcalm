@@ -1,0 +1,103 @@
+---
+/**
+ * Four short chapters that travel with the mind form. Each is ordinary,
+ * readable HTML; the form behind it only illustrates what the words say.
+ */
+import Button from '@/components/ui/Button.astro';
+import { mindChapters } from '@/data/home';
+import { site } from '@/config/site';
+---
+
+<section class="chapters" id="chapters" aria-labelledby="chapters-title">
+  <h2 class="sr-only" id="chapters-title">How counselling can help</h2>
+  {mindChapters.map((chapter, i) => (
+    <article class="chapter" data-mind-chapter={i} aria-labelledby={`chapter-${i}`}>
+      <div class="container chapter__inner">
+        <p class="chapter__label" data-reveal="fade">
+          <span class="chapter__num">{String(i + 1).padStart(2, '0')}</span>
+          <span>{chapter.label}</span>
+        </p>
+        <h3 class="chapter__title" id={`chapter-${i}`} data-reveal="lines">{chapter.title}</h3>
+        <p class="chapter__body" data-reveal="rise">{chapter.body}</p>
+        {i === mindChapters.length - 1 && (
+          <div class="chapter__actions" data-reveal="rise" data-delay="0.1">
+            <Button href={site.cta.href} variant="solid" cursor="Book">{site.cta.label}</Button>
+            <Button href="/about" variant="text">How we work</Button>
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .chapters {
+    position: relative;
+    z-index: var(--z-content);
+    padding-bottom: 12vh;
+  }
+  .chapter {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+  .chapter__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 1.5rem;
+  }
+  .chapter__inner > * {
+    grid-column: 1 / span 6;
+  }
+  .chapter__label {
+    display: flex;
+    gap: 1.1rem;
+    align-items: baseline;
+    font-size: var(--fs-label);
+    font-weight: 560;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .chapter__num {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .chapter__title {
+    font-size: var(--fs-h2);
+    font-weight: 320;
+    line-height: 1.04;
+    max-width: 14ch;
+  }
+  .chapter__body {
+    grid-column: 1 / span 5;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+    color: var(--fg-muted);
+    max-width: 32rem;
+  }
+  .chapter__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 63.99rem) {
+    .chapter__inner > * { grid-column: 1 / span 8; }
+  }
+
+  @media (max-width: 47.99rem) {
+    .chapter {
+      align-items: flex-end;
+      padding-bottom: 14svh;
+    }
+    .chapter__inner { grid-template-columns: minmax(0, 1fr); }
+    .chapter__inner > * { grid-column: 1 / -1; }
+    .chapter__title { font-size: clamp(2rem, 9vw, 2.8rem); max-width: none; }
+    .chapter__body { font-size: 1.04rem; }
+  }
+</style>

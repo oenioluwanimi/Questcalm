@@ -4,10 +4,10 @@ shortTitle: Depression & low mood
 order: 3
 category: wellbeing
 format: Individual support
-summary: Compassionate support when life feels heavy, colourless or hard to face — helping you find small footholds back towards hope.
-lede: Depression is more than sadness. It can drain energy, meaning and connection. You do not have to wait until things are unbearable to reach out — support can begin today.
+summary: Compassionate support when life feels heavy, colourless or hard to face, helping you find small footholds back towards hope.
+lede: Depression is more than sadness. It can drain energy, meaning and connection. You do not have to wait until things are unbearable to reach out. Support can begin now.
 seoTitle: Depression & Low Mood Counselling | Quest Calm Therapy
-seoDescription: Confidential counselling for depression and persistent low mood with Quest Calm Therapy — a compassionate space to be heard and find your way forward.
+seoDescription: Confidential counselling for depression and persistent low mood with Quest Calm Therapy. Be heard, without judgement, and find a way forward.
 whoFor:
   - People who have felt low, flat or hopeless for weeks at a time
   - Anyone who has lost interest or pleasure in things they used to enjoy
@@ -15,13 +15,13 @@ whoFor:
   - Those who feel disconnected from others, or as though they are carrying everything alone
 expect:
   - title: A safe place to speak
-    body: Room to talk honestly about how you feel — including the thoughts that are hard to say out loud — without judgement.
+    body: Room to talk honestly about how you feel, including the thoughts that are hard to say out loud, without judgement.
   - title: Understanding your low mood
-    body: Gently exploring what may be contributing, from life events and losses to stress, relationships and patterns of thinking.
+    body: Exploring what may be contributing, from life events and losses to stress, relationships and patterns of thinking.
   - title: Small, steady steps
     body: Working together on manageable changes that help restore energy, routine and a sense of achievement.
   - title: Reconnecting
-    body: Rediscovering what matters to you and rebuilding connection with people, purpose and hope.
+    body: Finding again what matters to you and rebuilding connection with people, purpose and hope.
 image: manThoughtful
 tone: moss
 seed: 79
@@ -31,7 +31,7 @@ seed: 79
 
 Everyone feels down from time to time. Depression is different: a low mood that persists for weeks, often alongside a loss of interest in daily life, changes in sleep or appetite, tiredness, difficulty concentrating, feelings of guilt or worthlessness, and withdrawal from others.
 
-Depression can affect anyone, at any age and in any walk of life. It is not a weakness or a failing of faith or character — it is a common health condition, and people can and do recover.
+Depression can affect anyone, at any age and in any walk of life. It is not a weakness or a failing of faith or character. It is a common health condition, and people can and do recover.
 
 ## How counselling can help
 

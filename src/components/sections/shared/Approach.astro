@@ -31,9 +31,9 @@ const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, 
           <svg viewBox="0 0 500 500" class="approach__svg">
             <defs>
               <radialGradient id="approach-fill" cx="35%" cy="30%" r="80%">
-                <stop offset="0%" stop-color="#f6e7d8"></stop>
-                <stop offset="45%" stop-color="#c99b91" data-approach-stop-a></stop>
-                <stop offset="100%" stop-color="#6b4c55" data-approach-stop-b></stop>
+                <stop offset="0%" stop-color="#f1e8da"></stop>
+                <stop offset="45%" stop-color="#a8937c" data-approach-stop-a></stop>
+                <stop offset="100%" stop-color="#2f5550" data-approach-stop-b></stop>
               </radialGradient>
             </defs>
             {rings.map((d) => <path d={d} class="approach__ring" data-approach-ring></path>)}
@@ -80,8 +80,8 @@ const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, 
     let visible = false;
     let raf = 0;
 
-    const colorA = gsap.utils.interpolate('#c99b91', '#c3ccb7');
-    const colorB = gsap.utils.interpolate('#6b4c55', '#4f6a59');
+    const colorA = gsap.utils.interpolate('#a8937c', '#b7c5bd');
+    const colorB = gsap.utils.interpolate('#2f5550', '#193c39');
 
     const draw = () => {
       const irregularity = lerp(0.34, 0.015, eased);

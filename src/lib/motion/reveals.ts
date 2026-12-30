@@ -13,6 +13,7 @@
  */
 import { gsap, ScrollTrigger, SplitText } from './gsap';
 import { ease, duration, stagger } from './tokens';
+import { prefersReducedMotion } from './env';
 
 const delayOf = (el: Element) => Number((el as HTMLElement).dataset.delay ?? 0);
 
@@ -109,6 +110,8 @@ function scrubText(el: HTMLElement) {
 }
 
 export function initReveals(root: ParentNode = document) {
+  // Reduced motion: content is shown as is (see utilities.css), with no entrance tweens.
+  if (prefersReducedMotion()) return;
   root.querySelectorAll<HTMLElement>('[data-reveal="lines"]').forEach(revealLines);
   root.querySelectorAll<HTMLElement>('[data-reveal="rise"]').forEach((el) => revealRise(el));
   root.querySelectorAll<HTMLElement>('[data-reveal="fade"]').forEach(revealFade);

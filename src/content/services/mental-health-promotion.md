@@ -5,7 +5,7 @@ order: 15
 category: community
 format: Talks & events
 summary: Thoughtful talks and sessions that open honest conversations about mental health in churches, schools, workplaces and events.
-lede: Silence and stigma keep too many people from seeking help. A well-placed conversation can change that — helping communities understand mental health and care for one another.
+lede: Silence and stigma keep too many people from seeking help. The right conversation can change that, helping communities understand mental health and care for one another.
 seoTitle: Mental Health Talks, Speaking & Awareness | Quest Calm Therapy
 seoDescription: Mental health talks and awareness sessions from Quest Calm Therapy for churches, schools, workplaces, conferences and community events.
 whoFor:

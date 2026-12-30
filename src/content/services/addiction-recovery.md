@@ -21,7 +21,7 @@ expect:
   - title: Practical tools
     body: Sessions focus on realistic strategies for managing urges, coping with stress and rebuilding routines that support recovery.
   - title: Ongoing support
-    body: Recovery is a journey with ups and downs. Counselling offers a steady, consistent place to return to along the way.
+    body: Recovery has good weeks and hard ones. Counselling offers a steady, consistent place to return to throughout.
 image: menTalking
 tone: clay
 seed: 11
@@ -29,15 +29,15 @@ seed: 11
 
 ## Understanding addiction
 
-Addiction can take many forms — alcohol, drugs, gambling, pornography, gaming, or other behaviours that begin as relief and slowly become a burden. Many people carry deep shame about it, and that shame can make it harder to ask for help.
+Addiction can take many forms: alcohol, drugs, gambling, pornography, gaming, or other behaviours that begin as relief and slowly become a burden. Many people carry deep shame about it, and that shame can make it harder to ask for help.
 
-Counselling offers a confidential space to step back from the habit and look gently at what sits beneath it: stress, loneliness, trauma, grief or simply not knowing another way to cope.
+Counselling offers a confidential space to step back from the habit and look carefully at what sits beneath it: stress, loneliness, trauma, grief or simply not knowing another way to cope.
 
 ## How counselling can support recovery
 
-Recovery is personal. Rather than a one-size-fits-all programme, addiction recovery counselling at Quest Calm focuses on you — your history, your goals and the life you want to build.
+Recovery is personal. Rather than a one-size-fits-all programme, addiction recovery counselling at Quest Calm focuses on you: your history, your goals and the life you want to build.
 
-Your counsellor can help you recognise the patterns and triggers behind the behaviour, develop healthier ways of coping, and strengthen the motivation and support that make lasting change possible. Where medical support may be needed — for example, if stopping a substance could cause withdrawal — you will be encouraged to involve a doctor alongside counselling.
+Your counsellor can help you recognise the patterns and triggers behind the behaviour, develop healthier ways of coping, and strengthen the motivation and support that make lasting change possible. Where medical support may be needed, for example if stopping a substance could cause withdrawal, you will be encouraged to involve a doctor alongside counselling.
 
 ## Support for families
 

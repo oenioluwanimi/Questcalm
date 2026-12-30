@@ -48,8 +48,8 @@ const { photo, eyebrow, statement, focus } = Astro.props;
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgb(16 26 21 / 0.35) 0%, rgb(16 26 21 / 0) 30%, rgb(16 26 21 / 0.2) 55%, rgb(16 26 21 / 0.82) 100%),
-      linear-gradient(90deg, rgb(16 26 21 / 0.45), transparent 60%);
+      linear-gradient(180deg, rgb(15 31 29 / 0.35) 0%, rgb(15 31 29 / 0) 30%, rgb(15 31 29 / 0.2) 55%, rgb(15 31 29 / 0.82) 100%),
+      linear-gradient(90deg, rgb(15 31 29 / 0.45), transparent 60%);
   }
   .band__inner {
     position: relative;
@@ -64,8 +64,8 @@ const { photo, eyebrow, statement, focus } = Astro.props;
     font-weight: 300;
     line-height: 1.08;
     letter-spacing: -0.025em;
-    font-variation-settings: 'SOFT' 100, 'opsz' 144;
-    text-shadow: 0 2px 30px rgb(16 26 21 / 0.4);
+    font-optical-sizing: auto;
+    text-shadow: 0 2px 30px rgb(15 31 29 / 0.4);
   }
   .band__statement :global(em) { color: var(--accent); }
 </style>

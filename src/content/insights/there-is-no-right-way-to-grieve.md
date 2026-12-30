@@ -1,6 +1,6 @@
 ---
 title: There is no right way to grieve
-description: Grief is as individual as the love behind it. Some gentle reflections on living alongside loss, and when support can help.
+description: Grief is as individual as the love behind it. Some reflections on living alongside loss, and when support can help.
 category: Grief & loss
 publishedAt: 2026-11-04
 relatedServices: [grief-counselling]
@@ -19,7 +19,7 @@ When someone we love dies, or we lose something central to our lives, people oft
 
 You might feel deep sadness, but also anger, guilt, relief, confusion or numbness. You may find yourself unable to concentrate, sleeping too much or too little, or questioning your faith and your sense of meaning. All of these are common responses to loss.
 
-Grief is not only about death. Divorce, miscarriage, illness, retirement, migration or the loss of a relationship can all bring profound grief — sometimes without the recognition or support that bereavement receives.
+Grief is not only about death. Divorce, miscarriage, illness, retirement, migration or the loss of a relationship can all bring profound grief, sometimes without the recognition or support that bereavement receives.
 
 ## Gentle ways to care for yourself
 

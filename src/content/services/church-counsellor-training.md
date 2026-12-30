@@ -15,7 +15,7 @@ whoFor:
   - Churches wishing to strengthen their pastoral care practice
 expect:
   - title: Core listening skills
-    body: Developing attentive, empathetic listening — the foundation of all good counselling.
+    body: Developing attentive, empathetic listening, the foundation of all good counselling.
   - title: Understanding common struggles
     body: Insight into issues often brought to church counsellors, such as grief, trauma, addiction and emotional distress.
   - title: Safe practice
@@ -35,7 +35,7 @@ Mojisola Adebimpe Oladele has experience training church counsellors, helping mi
 
 ## What the training offers
 
-Training focuses on practical counselling skills grounded in compassion and professional good practice — from listening well and responding to emotional pain, to understanding the limits of pastoral counselling and recognising when someone needs specialist help.
+Training focuses on practical counselling skills grounded in compassion and professional good practice. It covers listening well and responding to emotional pain, as well as understanding the limits of pastoral counselling and recognising when someone needs specialist help.
 
 ## Arranging training
 

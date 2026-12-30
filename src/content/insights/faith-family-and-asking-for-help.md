@@ -1,6 +1,6 @@
 ---
 title: Faith, family and the courage to ask for help
-description: Why seeking professional support matters — and how therapy can sit comfortably alongside faith, family and cultural values.
+description: Why seeking professional support matters, and how therapy can sit comfortably alongside faith, family and cultural values.
 category: Starting therapy
 publishedAt: 2026-10-02
 relatedServices: [mental-health-support, church-counsellor-training, mental-health-promotion]
@@ -24,7 +24,7 @@ These instincts come from good places: strong family bonds, deep faith, a desire
 
 ## Mental health is part of whole health
 
-Mental health is about how we think, feel, relate and cope with life. Everyone has mental health, just as everyone has physical health — and both can go through difficult seasons.
+Mental health is about how we think, feel, relate and cope with life. Everyone has mental health, just as everyone has physical health, and both can go through difficult seasons.
 
 Struggling emotionally does not mean someone is weak, faithless or “mad.” Anxiety, depression, grief, trauma and addiction are human experiences that can affect anyone. With the right support, people can and do recover.
 
@@ -40,14 +40,14 @@ Just as we pray for healing *and* visit a doctor when we are physically unwell, 
 
 Friends, family and faith leaders offer invaluable care. Professional counselling adds:
 
-- **Confidentiality** — a space to speak openly without worrying about how it will affect family or community relationships.
-- **Training** — an understanding of how emotional difficulties work and what tends to help.
-- **Objectivity** — a listener who is not personally involved in your situation.
-- **Focus** — time that is entirely about you and your wellbeing.
+- **Confidentiality:** room to speak openly without worrying about how it will affect family or community relationships.
+- **Training:** an understanding of how emotional difficulties work and what tends to help.
+- **Objectivity:** a listener who is not personally involved in your situation.
+- **Focus:** time that is entirely about you and your wellbeing.
 
 ## Breaking the silence, together
 
-Stigma changes when people speak. Every honest conversation — at the dinner table, in a church, at work — makes it a little easier for someone else to ask for help.
+Stigma changes when people speak. Every honest conversation, at the dinner table, in a church or at work, makes it a little easier for someone else to ask for help.
 
 You can help by listening without judgement, checking in on people who seem to be struggling, and speaking about mental health with compassion.
 
