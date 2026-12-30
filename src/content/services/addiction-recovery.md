@@ -4,7 +4,7 @@ shortTitle: Addiction recovery
 order: 8
 category: recovery-change
 format: Individual support
-summary: Compassionate, non-judgemental support for loosening the grip of addiction and rebuilding a life you value.
+summary: Non-judgemental support to understand what drives addiction and to rebuild a life you value.
 lede: Addiction is rarely just about a substance or a habit. It is often a way of coping with something that hurts. Recovery begins when that story can be told safely.
 seoTitle: Addiction Recovery Counselling | Quest Calm Therapy
 seoDescription: Confidential, compassionate addiction recovery counselling with Quest Calm Therapy. Understand what drives the habit and build a steadier path forward.

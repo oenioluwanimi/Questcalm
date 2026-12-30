@@ -1,46 +1,48 @@
 ---
 /**
- * The practice, in plain terms: who it is for and what it offers. The first
- * quiet, light section after the immersive opening.
+ * The practice, in plain terms: who leads it, what it helps with, who it is
+ * for and the standards it keeps. Two photographs overlap in an arch so the
+ * section has a clear focal point; the copy sits beside them, not adrift.
  */
 import Button from '@/components/ui/Button.astro';
 import Photo from '@/components/ui/Photo.astro';
+import { therapist } from '@/data/therapist';
 
-const audiences = [
-  { term: 'Individuals', detail: 'Adults, young people and older people' },
-  { term: 'Couples and families', detail: 'Communication, conflict and change' },
-  { term: 'Groups and churches', detail: 'Workshops, talks and counsellor training' },
+const facts = [
+  { term: 'Who we see', detail: 'Adults, young people and older people; couples and families; groups and churches.' },
+  { term: 'How it starts', detail: 'A first conversation about what you need. From there, sessions are planned with you, not for you.' },
+  { term: 'Our standards', detail: 'Confidential, ethical practice. The limits of confidentiality are explained clearly in your first session.' },
 ];
 ---
 
-<section class="section intro" data-theme="light" aria-labelledby="intro-title">
-  <div class="container grid intro__grid">
-    <p class="eyebrow intro__eyebrow" data-reveal="fade">The practice</p>
-    <h2 class="intro__title" id="intro-title">
-      <span data-scrub-text>
-        Quest Calm Therapy is a counselling practice for people who want to understand what they are carrying, and to carry it differently.
-      </span>
-    </h2>
-
-    <div class="intro__art">
-      <Photo photo="womenConversationSofa" aspect="4 / 5" shape="rect" class="intro__photo" drift={0.06} sizes="(max-width: 768px) 92vw, 36vw" />
+<section class="section intro" aria-labelledby="intro-title">
+  <div class="container intro__grid">
+    <div class="intro__art" aria-hidden="false">
+      <div class="intro__halo" aria-hidden="true"></div>
+      <Photo photo="womenKitchen" aspect="4 / 5" shape="arch" class="intro__main" drift={0.05} sizes="(max-width: 768px) 80vw, 34vw" />
+      <Photo photo="womanWindowLight" aspect="1 / 1" shape="soft" class="intro__inset" sizes="(max-width: 768px) 40vw, 16vw" widths={[320, 480, 720]} />
     </div>
 
     <div class="intro__copy">
-      <p class="lead" data-reveal="rise">
-        We support people through anxiety, low mood, stress, addiction, trauma, grief and difficulties in relationships. Sessions are confidential, unhurried and free of judgement.
+      <p class="eyebrow" data-reveal="fade">About the practice</p>
+      <h2 class="intro__title" id="intro-title" data-reveal="rise">
+        Professional, confidential support for what feels <em>hard to talk about.</em>
+      </h2>
+      <p class="intro__lede" data-reveal="rise">
+        Quest Calm Therapy is led by {therapist.name}, a {therapist.credential} and member of {therapist.membership.abbreviation}. We help with anxiety, low mood, stress, trauma, grief, addiction and difficulties in relationships.
       </p>
 
-      <dl class="intro__audiences" data-reveal-stagger>
-        {audiences.map((a) => (
-          <div class="intro__audience">
-            <dt>{a.term}</dt>
-            <dd>{a.detail}</dd>
+      <dl class="intro__facts" data-reveal-stagger>
+        {facts.map((f, i) => (
+          <div class="intro__fact">
+            <dt><span class="intro__num">{String(i + 1).padStart(2, '0')}</span>{f.term}</dt>
+            <dd>{f.detail}</dd>
           </div>
         ))}
       </dl>
 
-      <div data-reveal="rise" data-delay="0.1">
+      <div class="intro__actions" data-reveal="rise">
+        <Button href="/meet-the-therapist" variant="solid" magnetic={false}>Meet {therapist.firstName}</Button>
         <Button href="/about" variant="text">How we work</Button>
       </div>
     </div>
@@ -48,55 +50,109 @@ const audiences = [
 </section>
 
 <style>
+  .intro {
+    position: relative;
+    background: var(--c-porcelain);
+  }
   .intro__grid {
-    row-gap: var(--space-l);
-  }
-  .intro__eyebrow {
-    grid-column: 1 / -1;
-  }
-  .intro__title {
-    grid-column: 1 / span 10;
-    font-size: clamp(1.9rem, 1.1rem + 3vw, 4.2rem);
-    font-weight: 320;
-    line-height: 1.1;
-    letter-spacing: -0.022em;
-    margin-bottom: var(--space-l);
-  }
-  .intro__art {
-    grid-column: 1 / span 5;
-  }
-  .intro__copy {
-    grid-column: 7 / span 6;
     display: grid;
-    gap: var(--space-l);
-    align-content: end;
-  }
-  .intro__audiences {
-    margin: 0;
-    border-top: 1px solid var(--line);
-  }
-  .intro__audience {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    gap: 1rem;
-    padding-block: 1.1rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .intro__audience dt {
-    font-family: var(--font-display);
-    font-size: var(--fs-h4);
-    line-height: 1.2;
-  }
-  .intro__audience dd {
-    margin: 0;
-    color: var(--fg-muted);
-    align-self: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    align-items: center;
   }
 
+  /* Art: a large arch, a small square overlapping its lower corner, and a
+     soft mist halo behind both. */
+  .intro__art {
+    position: relative;
+    padding: 0 12% 12% 0;
+  }
+  .intro__halo {
+    position: absolute;
+    left: -8%;
+    top: 12%;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, var(--c-mist-green), transparent 70%);
+    z-index: 0;
+  }
+  .intro__art :global(.intro__main) {
+    position: relative;
+    z-index: 1;
+    width: 88%;
+  }
+  .intro__art :global(.intro__inset) {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    width: 42%;
+  }
+  .intro__art :global(.intro__inset .photo__frame) {
+    border: 6px solid var(--c-porcelain);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .intro__copy {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 36rem;
+  }
+  .intro__title {
+    font-size: var(--fs-h2);
+    max-width: 18ch;
+  }
+  .intro__lede {
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    color: var(--fg-muted);
+  }
+
+  .intro__facts {
+    display: grid;
+    margin: 0.4rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .intro__fact {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .intro__fact dt {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    font-weight: 620;
+    color: var(--fg);
+  }
+  .intro__num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .intro__fact dd {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  .intro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 63.99rem) {
+    .intro__fact { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
   @media (max-width: 47.99rem) {
-    .intro__audience {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-    }
+    .intro__grid { grid-template-columns: 1fr; }
+    .intro__art { max-width: 26rem; }
   }
 </style>

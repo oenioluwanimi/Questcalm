@@ -276,15 +276,15 @@ const indexOf = (id: string) => services.findIndex((s) => s.id === id);
   .services__num { font-size: 1.1rem; }
   .services__name {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem);
-    font-weight: 320;
+    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.25rem);
+    font-weight: 500;
     line-height: 1.02;
     letter-spacing: -0.03em;
     transition: transform 700ms var(--ease-out), color 500ms;
   }
   .services__row:hover .services__name {
     transform: translateX(0.6rem);
-    font-style: italic;
+    font-style: normal;
     color: var(--accent);
   }
   .services__summary {
@@ -316,7 +316,7 @@ const indexOf = (id: string) => services.findIndex((s) => s.id === id);
   }
   .services__row--area .services__num { padding-top: 0.9rem; }
   .services__row--area .services__arrow { margin-top: 0.9rem; }
-  .services__row--area .services__name { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.3rem); }
+  .services__row--area .services__name { font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2.1rem); }
   .services__cover { text-decoration: none; color: inherit; }
   /* The area title's link covers the whole row; service links sit above it. */
   .services__cover::after {

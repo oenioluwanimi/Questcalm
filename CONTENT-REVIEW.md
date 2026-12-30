@@ -124,24 +124,29 @@ perceptionmodifier.com was studied **only** to find gaps in the range of topics 
 
 ## 7. Redesign: new direction and copy to approve
 
-The site has a new creative direction: a deep eucalyptus and ivory palette, Newsreader and Hanken Grotesk typefaces, and a signature animation on the homepage.
+The site has been rebuilt with a lighter direction: porcelain, mist green, muted teal, warm sand and deep forest, set in Plus Jakarta Sans, with a new sculptural animation on the homepage.
 
-- [ ] **The signature animation.** One set of strands moves through four chapters as you scroll:
-  - **Complexity:** tangled threads.
-  - **Awareness:** the threads gather into a woven sphere.
-  - **Understanding:** an abstract head in profile, drawn as contour lines with connections inside.
-  - **Integration:** a balanced, slowly breathing ring.
+- [ ] **The signature animation.** A porcelain sculpture changes as you scroll through four chapters:
+  - **Complexity:** fluid streams circle the form.
+  - **Awareness:** they settle into a calm head.
+  - **Understanding:** the back of the head opens into a fine lattice.
+  - **Connection:** two linked rings.
 
   The head is an artistic form, not a medical or anatomical image. Please confirm the metaphor feels right for the practice.
-- [ ] **New homepage copy.** The hero ("Understand what you feel. Find steadier ground.") and the four chapter texts are new writing (`src/data/home.ts`). The final chapter says, on purpose: "The aim is not a life without difficulty."
-- [ ] **Who the practice supports.** The homepage now lists the following. Please confirm each is accurate:
-  - "people of all ages, couples and families";
-  - "Adults, young people and older people";
-  - "Groups and churches: workshops, talks and counsellor training".
-- [ ] **Copy rewrite across the site.** Headings, buttons, services, articles, FAQs, metadata and footer were edited to remove dashes and stock phrases ("journey", "safe space", "you are not alone" and similar), in British English. The facts are unchanged, but some sentences now read differently. The service and article review in sections 1 and 2 still applies.
-- **Mojisola's portrait.** The photograph is unchanged. A soft "light wash" that earlier versions laid over it (a screen-blend overlay) has been removed, so her photograph now appears exactly as supplied. Only the frame around it changed: square edges, an offset hairline and a name caption.
-- **Urgent help.** The crisis notice now opens the footer on every page, and the hero links to it ("Need urgent help?"). The wording is unchanged.
-- **Fonts.** Newsreader and Hanken Grotesk are open source (SIL Open Font License) and self-hosted. No external font service is called.
+- [ ] **New homepage copy.** The hero ("Making sense of what you feel, with someone trained to help."), the introduction, the four chapter texts (`src/data/home.ts`) and the closing call to action are new writing. The final chapter says, on purpose, that counselling "will not make life free of difficulty".
+- [ ] **Who the practice supports.** The homepage lists "Adults, young people and older people; couples and families; groups and churches". Please confirm.
+- [ ] **Copy rewrite across the site.** Headings, buttons, page introductions, About principles and the therapist page were rewritten in plain British English without dashes. The facts are unchanged. Official names keep their own spelling ("Certified Professional Counselor/Therapist", "Africa Network of Professional Counselors").
+- [ ] **New photographs.** Six Pexels photographs were added and are credited on `/photo-credits`:
+  - women talking in a kitchen (PNW Production);
+  - two women over coffee (Thirdman);
+  - two photographs of a man in thought (August de Richelieu);
+  - a woman by a window (Iyke Ibeh);
+  - a woman with eyes closed, Bauchi (Bakarii_photography).
+
+  The people pictured are models, not clients or staff, and the footer says that photography is illustrative. Three earlier photographs were removed. All photos received a subtle, consistent colour grade; no content was altered.
+- **Mojisola's portrait.** The photograph file is unchanged and is never retouched or overlaid. It appears on the homepage feature, the therapist page and, new in this version, as a small round avatar in the hero's "Led by" line. The avatar is a CSS crop of the same file.
+- **Urgent help.** The crisis notice opens the footer on every page, and the hero links to it ("In crisis? Get urgent help"). The wording is unchanged.
+- **Fonts.** Plus Jakarta Sans and Newsreader are open source (SIL Open Font License) and self-hosted. No external font service is called.
 
 ## 8. Already flagged in the README (unchanged)
 

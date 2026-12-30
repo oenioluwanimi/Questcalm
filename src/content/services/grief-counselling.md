@@ -4,7 +4,7 @@ shortTitle: Grief counselling
 order: 7
 category: trauma-loss
 format: Individual support
-summary: A compassionate companion through loss, helping you hold your grief and carry the love that remains.
+summary: Support after the death of someone close or another significant loss, at a pace that suits you.
 lede: Grief is the price of love, and it rarely follows a straight line. Counselling offers a quiet place to feel what you feel, honour who you have lost and find a way to carry on.
 seoTitle: Grief & Bereavement Counselling | Quest Calm Therapy
 seoDescription: Gentle grief counselling with Quest Calm Therapy. Compassionate support after the death of a loved one or other significant loss.
@@ -18,7 +18,7 @@ expect:
     body: "Sadness, anger, guilt, relief or numbness: all of it is welcome. There is no wrong way to grieve."
   - title: Remembering and honouring
     body: Sessions can be a place to talk about the person or life you have lost, and what they mean to you.
-  - title: Navigating daily life
+  - title: Managing daily life
     body: Support with the practical and emotional challenges of living alongside loss, from anniversaries to difficult conversations.
   - title: Finding meaning again
     body: In time, counselling can help you integrate your loss and find hope, purpose and connection again.
@@ -35,7 +35,7 @@ Loss is not only about death. The end of a marriage, a miscarriage, a diagnosis,
 
 ## How grief counselling helps
 
-Grief counselling does not try to rush you through stages or "fix" your sorrow. Instead, it offers steady companionship: a place to speak openly, to be heard without hurry, and to understand your own grieving process.
+Grief counselling does not try to rush you through stages or "fix" your sorrow. Instead, it gives you regular, protected time: a place to speak openly, to be heard without hurry, and to understand your own grieving process.
 
 Over time, counselling can help you adjust to life after loss, cope with painful emotions and the questions they raise, and find ways of continuing bonds with the person you love.
 

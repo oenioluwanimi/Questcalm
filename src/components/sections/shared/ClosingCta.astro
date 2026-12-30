@@ -1,11 +1,12 @@
 ---
 /**
- * Closing invitation: one clear next step, set against eucalyptus, with the
- * signature head drawn faintly behind it as a reminder of where we began.
+ * Closing invitation: one clear next step in a mist panel, with the linked
+ * rings from the sculpture's final state: where the homepage story ends.
  */
+import { Image } from 'astro:assets';
 import Button from '@/components/ui/Button.astro';
-import MindMark from '@/components/ui/MindMark.astro';
 import { site } from '@/config/site';
+import rings from '@/assets/brand/mind-rings.png';
 
 interface Props {
   eyebrow?: string;
@@ -14,22 +15,27 @@ interface Props {
 const { eyebrow = 'Next step', secondary = { label: 'Take a moment to breathe', href: '/a-moment-of-calm' } } = Astro.props;
 ---
 
-<section class="closing" data-theme="dark" aria-labelledby="closing-title">
-  <div class="closing__mark" aria-hidden="true" data-parallax="0.15">
-    <MindMark lines={40} facing="left" />
-  </div>
-  <div class="container closing__inner">
-    <p class="eyebrow closing__eyebrow" data-reveal="fade">{eyebrow}</p>
-    <h2 class="closing__title" id="closing-title" data-reveal="lines">
-      <slot name="title">Begin with one <em>conversation.</em></slot>
-    </h2>
-    <div class="closing__side">
-      <p class="closing__body lead" data-reveal="rise">
-        <slot>A short, confidential enquiry is enough to start. You do not need to explain everything in a form.</slot>
-      </p>
-      <div class="closing__actions" data-reveal="rise" data-delay="0.15">
-        <Button href={site.cta.href} variant="solid" cursor="Book">{site.cta.label}</Button>
-        <Button href={secondary.href} variant="text">{secondary.label}</Button>
+<section class="closing" aria-labelledby="closing-title">
+  <div class="container">
+    <div class="closing__panel">
+      <div class="closing__copy">
+        <p class="eyebrow" data-reveal="fade">{eyebrow}</p>
+        <h2 class="closing__title" id="closing-title" data-reveal="rise">
+          <slot name="title">Begin with one <em>conversation.</em></slot>
+        </h2>
+        <p class="closing__body" data-reveal="rise">
+          <slot>A short, confidential enquiry is enough to start. You do not need to explain everything in a form.</slot>
+        </p>
+        <div class="closing__actions" data-reveal="rise">
+          <Button href={site.cta.href} variant="solid" cursor="Book">{site.cta.label}</Button>
+          <Button href={secondary.href} variant="ghost" magnetic={false}>{secondary.label}</Button>
+        </div>
+        <p class="closing__urgent">
+          Need help right now? <a href="/contact#urgent-help">See urgent support options</a>.
+        </p>
+      </div>
+      <div class="closing__art" aria-hidden="true">
+        <Image src={rings} alt="" widths={[360, 560, 820]} sizes="(max-width: 768px) 70vw, 30vw" class="closing__rings" />
       </div>
     </div>
   </div>
@@ -38,68 +44,69 @@ const { eyebrow = 'Next step', secondary = { label: 'Take a moment to breathe', 
 <style>
   .closing {
     position: relative;
-    overflow: hidden;
-    background: var(--bg);
-    color: var(--fg);
-    padding-block: var(--space-2xl);
+    padding-block: var(--space-xl) var(--space-2xl);
+    background: var(--c-porcelain);
   }
-  .closing::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(50% 70% at 82% 50%, rgb(197 175 150 / 0.1), transparent 70%);
-    pointer-events: none;
-  }
-  .closing__mark {
-    position: absolute;
-    right: -2vw;
-    top: 50%;
-    width: min(40vw, 34rem);
-    translate: 0 -50%;
-    color: var(--c-sage-light);
-    opacity: 0.22;
-    pointer-events: none;
-  }
-  .closing__inner {
+  .closing__panel {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(1rem, 2vw, 2rem);
-    row-gap: var(--space-m);
-    align-items: end;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding: clamp(2rem, 5vw, 5rem);
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(60% 80% at 85% 50%, rgb(255 255 255 / 0.55), transparent 70%),
+      linear-gradient(135deg, var(--c-mist-green), #e7efea 60%, var(--c-sand-light));
+    overflow: hidden;
   }
-  .closing__eyebrow {
-    grid-column: 1 / -1;
+  .closing__copy {
+    display: grid;
+    gap: 1.2rem;
+    max-width: 36rem;
   }
   .closing__title {
-    grid-column: 1 / span 7;
     font-size: var(--fs-display);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-  }
-  .closing__side {
-    grid-column: 8 / span 4;
-    display: grid;
-    gap: var(--space-m);
-    padding-bottom: 0.6rem;
+    line-height: 1.04;
   }
   .closing__body {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
     color: var(--fg-muted);
   }
   .closing__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
-    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+  .closing__urgent {
+    font-size: var(--fs-small);
+    color: var(--fg-muted);
+  }
+  .closing__urgent a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .closing__art {
+    display: grid;
+    place-items: center;
+  }
+  .closing__art :global(.closing__rings) {
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    filter: drop-shadow(0 30px 40px rgb(38 62 59 / 0.18));
+    animation: closing-float 9s var(--ease-in-out) infinite;
+  }
+  @keyframes closing-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-2deg); }
   }
 
-  @media (max-width: 63.99rem) {
-    .closing__title { grid-column: 1 / -1; }
-    .closing__side { grid-column: 1 / span 9; }
-  }
   @media (max-width: 47.99rem) {
-    .closing__inner > * { grid-column: 1 / -1 !important; }
-    .closing__mark { width: 80vw; right: -30vw; opacity: 0.12; }
+    .closing__panel { grid-template-columns: 1fr; }
+    .closing__art { order: -1; }
+    .closing__art :global(.closing__rings) { max-width: 16rem; }
   }
 </style>

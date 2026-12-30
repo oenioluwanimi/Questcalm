@@ -39,7 +39,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  font-optical-sizing: auto;
+  font-weight: var(--fw-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -94,29 +94,36 @@ h3,
 h4,
 .display {
   font-family: var(--font-display);
-  font-weight: 330;
+  font-weight: var(--fw-heading);
   line-height: var(--lh-snug);
   letter-spacing: var(--tracking-display);
-  font-optical-sizing: auto;
   text-wrap: balance;
 }
 
 h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); }
-h2 { font-size: var(--fs-h2); line-height: 1.02; }
-h3 { font-size: var(--fs-h3); }
-h4 { font-size: var(--fs-h4); }
+h2 { font-size: var(--fs-h2); line-height: 1.1; }
+h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; }
+h4 { font-size: var(--fs-h4); letter-spacing: -0.012em; }
 
 em,
 .italic {
   font-style: italic;
 }
 
+/* Emphasis inside headings is a change of colour, not of style. */
 h1 em,
 h2 em,
+h3 em,
 .display em {
-  font-weight: 300;
-  font-optical-sizing: auto;
+  font-style: normal;
   color: var(--accent);
+}
+
+/* The serif is a quiet accent for quotations and small editorial notes. */
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -124,12 +131,12 @@ p {
 }
 
 strong {
-  font-weight: 600;
+  font-weight: var(--fw-strong);
 }
 
 ::selection {
-  background: var(--c-sage-soft);
-  color: var(--c-night);
+  background: var(--c-mist-green);
+  color: var(--c-forest);
 }
 
 /* — Focus ---------------------------------------------------------------- */

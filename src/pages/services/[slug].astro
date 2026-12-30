@@ -63,9 +63,8 @@ const enquireHref = `/contact?service=${service.id}`;
     breadcrumbSchema(siteUrl, crumbs),
   ]}
 >
-  <PageHero eyebrow={`${category.label} · ${data.format}`} crumbs={crumbs} lede={data.lede}>
+  <PageHero motif="calm" eyebrow={`${category.label} · ${data.format}`} crumbs={crumbs} lede={data.lede}>
     <Fragment slot="title" set:html={titleHtml} />
-    <Fragment slot="art"><Sigil seed={data.seed} tone={data.tone} /></Fragment>
     <div class="svc-hero-actions" data-reveal="rise" data-delay="0.5">
       <Button href={enquireHref} variant="solid" cursor="Enquire">Enquire about this service</Button>
     </div>
@@ -182,7 +181,7 @@ const enquireHref = `/contact?service=${service.id}`;
 </BaseLayout>
 
 <style>
-  .svc-hero-actions { margin-top: var(--space-m); grid-column: 1 / span 7; }
+  .svc-hero-actions { margin-top: 0.6rem; }
 
   .svc-visual {
     background: var(--bg);
@@ -200,7 +199,7 @@ const enquireHref = `/contact?service=${service.id}`;
   .svc-visual__cat {
     font-family: var(--font-display);
     font-size: var(--fs-h3);
-    font-weight: 320;
+    font-weight: 500;
     line-height: 1.1;
   }
   .svc-visual__desc { color: var(--fg-muted); font-size: 0.95rem; }
@@ -260,7 +259,7 @@ const enquireHref = `/contact?service=${service.id}`;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-display);
     font-size: var(--fs-h4);
-    font-weight: 340;
+    font-weight: 500;
     line-height: 1.3;
   }
   .svc-who__list li::before {
@@ -335,12 +334,12 @@ const enquireHref = `/contact?service=${service.id}`;
     z-index: 1;
     font-family: var(--font-display);
     font-size: var(--fs-display);
-    font-weight: 280;
+    font-weight: 500;
     line-height: 0.95;
     letter-spacing: -0.04em;
     transition: transform 900ms var(--ease-out), color 600ms;
   }
-  .svc-next__link:hover .svc-next__title { transform: translateX(2rem); color: var(--accent); font-style: italic; }
+  .svc-next__link:hover .svc-next__title { transform: translateX(2rem); color: var(--accent); font-style: normal; }
   .svc-next__art {
     position: absolute;
     right: var(--gutter);

@@ -213,9 +213,9 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     left: 0;
     top: 100%;
     font-family: var(--font-display);
-    font-style: italic;
+    font-style: normal;
     font-size: 1.05em;
-    font-weight: 380;
+    font-weight: 500;
     white-space: nowrap;
   }
   .header__link:hover span {
@@ -328,13 +328,13 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   }
   .menu__label {
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 11vw, 4rem);
-    font-weight: 320;
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: 500;
     line-height: 1.05;
     letter-spacing: -0.03em;
   }
   .menu__link[aria-current='page'] .menu__label {
-    font-style: italic;
+    font-style: normal;
     color: var(--accent);
   }
   .menu__foot {

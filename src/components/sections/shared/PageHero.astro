@@ -1,38 +1,49 @@
 ---
 /**
- * Opening composition for inner pages: an oversized editorial headline with
- * an offset lede, optional breadcrumbs and an optional artwork slot.
+ * Opening composition for inner pages: headline and lede on the left, and a
+ * small mist arch on the right holding one state of the signature sculpture,
+ * so every page belongs to the same story as the homepage. Pass `art` to
+ * replace the arch, or `motif={false}` for plain text pages.
  * Pass the headline through the `title` slot to use <em> emphasis.
  */
+import { Image } from 'astro:assets';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import type { Crumb } from '@/lib/utils/schema';
-import MindMark from '@/components/ui/MindMark.astro';
+import calm from '@/assets/brand/mind-calm.png';
+import lattice from '@/assets/brand/mind-lattice.png';
+import rings from '@/assets/brand/mind-rings.png';
+import sculpture from '@/assets/brand/mind-sculpture.png';
+
+const motifs = { calm, lattice, rings, sculpture };
 
 interface Props {
   eyebrow: string;
   lede?: string;
   crumbs?: Crumb[];
   theme?: 'light' | 'dark' | 'night' | 'linen';
+  motif?: keyof typeof motifs | false;
 }
 
-const { eyebrow, lede, crumbs, theme = 'light' } = Astro.props;
+const { eyebrow, lede, crumbs, theme = 'light', motif = 'calm' } = Astro.props;
 const hasArt = Astro.slots.has('art');
+const showArch = !hasArt && motif !== false;
 ---
 
-<section class:list={['page-hero', { 'page-hero--art': hasArt }]} data-theme={theme}>
-  <div class="page-hero__glow" aria-hidden="true"></div>
-  {!hasArt && (
-    <div class="page-hero__contours" aria-hidden="true" data-parallax="0.2">
-      <MindMark lines={34} filaments={false} />
-    </div>
-  )}
+<section class:list={['page-hero', { 'page-hero--side': hasArt || showArch }]} data-theme={theme}>
   <div class="container page-hero__inner">
-    {crumbs && <div class="page-hero__crumbs" data-reveal="fade"><Breadcrumbs crumbs={crumbs} /></div>}
-    <p class="eyebrow" data-reveal="fade">{eyebrow}</p>
-    <h1 class="page-hero__title" data-reveal="lines" data-reveal-immediate><slot name="title" /></h1>
-    {lede && <p class="page-hero__lede lead" data-reveal="rise" data-delay="0.35">{lede}</p>}
-    <slot />
-    {hasArt && <div class="page-hero__art" data-parallax="0.2"><slot name="art" /></div>}
+    <div class="page-hero__copy">
+      {crumbs && <div class="page-hero__crumbs" data-reveal="fade"><Breadcrumbs crumbs={crumbs} /></div>}
+      <p class="eyebrow" data-reveal="fade">{eyebrow}</p>
+      <h1 class="page-hero__title" data-reveal="rise" data-reveal-immediate><slot name="title" /></h1>
+      {lede && <p class="page-hero__lede" data-reveal="rise" data-delay="0.15">{lede}</p>}
+      <slot />
+    </div>
+    {hasArt && <div class="page-hero__art"><slot name="art" /></div>}
+    {showArch && (
+      <div class="page-hero__arch" aria-hidden="true">
+        <Image src={motifs[motif]} alt="" widths={[320, 520, 760]} sizes="(max-width: 768px) 50vw, 24vw" loading="eager" class="page-hero__form" />
+      </div>
+    )}
   </div>
 </section>
 
@@ -40,79 +51,68 @@ const hasArt = Astro.slots.has('art');
   .page-hero {
     position: relative;
     overflow: hidden;
-    background: var(--bg);
+    background:
+      radial-gradient(50% 60% at 85% 20%, rgb(220 232 226 / 0.6), transparent 70%),
+      var(--bg);
     color: var(--fg);
-    padding-top: clamp(8rem, 7rem + 8vw, 14rem);
-    padding-bottom: var(--space-2xl);
-  }
-  .page-hero__glow {
-    position: absolute;
-    width: 70vmax;
-    height: 70vmax;
-    right: -25vmax;
-    top: -35vmax;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(197 175 150 / 0.2), rgb(129 155 140 / 0.12) 45%, transparent 70%);
-    pointer-events: none;
-  }
-  /* The signature head, in outline only: a quiet echo of the homepage. */
-  .page-hero__contours {
-    position: absolute;
-    right: 4vw;
-    top: 50%;
-    width: min(34vw, 28rem);
-    translate: 0 -42%;
-    color: var(--fg);
-    opacity: 0.32;
-    pointer-events: none;
+    padding-top: clamp(7.5rem, 6rem + 6vw, 11rem);
+    padding-bottom: var(--space-xl);
   }
   .page-hero__inner {
-    position: relative;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(1rem, 2vw, 2rem);
-    row-gap: var(--space-m);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
   }
-  .page-hero__inner > * { grid-column: 1 / -1; }
-  .page-hero__crumbs { margin-bottom: var(--space-s); }
+  .page-hero--side .page-hero__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+  .page-hero__copy {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 48rem;
+  }
+  .page-hero__crumbs { margin-bottom: 0.6rem; }
   .page-hero__title {
-    grid-column: 1 / span 11;
-    font-size: var(--fs-display);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-    margin-top: var(--space-xs);
+    font-size: var(--fs-h1);
+    line-height: 1.06;
+    max-width: 20ch;
   }
-  .page-hero--art .page-hero__inner > :not(.page-hero__art) { grid-column: 1 / span 8; }
   .page-hero__lede {
-    grid-column: 6 / span 6;
-    margin-top: var(--space-l);
+    max-width: 38rem;
+    font-size: var(--fs-lead);
+    line-height: 1.65;
     color: var(--fg-muted);
   }
-  .page-hero--art .page-hero__lede { grid-column: 1 / span 6; }
-  .page-hero--art .page-hero__inner > .page-hero__art {
-    grid-column: 9 / -1;
-    grid-row: 2 / span 4;
-    align-self: center;
+
+  .page-hero__arch {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
     width: 100%;
-    max-width: 30rem;
+    max-width: 22rem;
+    justify-self: end;
+    border-radius: 999px 999px var(--radius-l) var(--radius-l);
+    background: linear-gradient(180deg, #d3e3dc, var(--c-mist-green) 45%, #eef2ec);
+  }
+  .page-hero__arch :global(.page-hero__form) {
+    width: 82%;
+    height: auto;
+    max-height: 92%;
+    object-fit: contain;
+    filter: drop-shadow(0 24px 30px rgb(38 62 59 / 0.16));
+    translate: 0 -6%;
+  }
+  .page-hero__art {
+    width: 100%;
+    max-width: 26rem;
     justify-self: end;
   }
+
   @media (max-width: 47.99rem) {
-    .page-hero__contours { width: 62vw; right: -18vw; top: 30%; opacity: 0.16; }
-    .page-hero--art .page-hero__inner > :not(.page-hero__art),
-    .page-hero__title,
-    .page-hero__lede,
-    .page-hero--art .page-hero__title,
-    .page-hero--art .page-hero__lede {
-      grid-column: 1 / -1;
-    }
-    .page-hero--art .page-hero__inner > .page-hero__art {
-      grid-column: 1 / -1;
-      grid-row: auto;
-      max-width: 18rem;
-      justify-self: center;
-      margin-top: var(--space-l);
-    }
+    .page-hero--side .page-hero__inner { grid-template-columns: 1fr; }
+    .page-hero__arch { display: none; }
+    .page-hero__art { justify-self: start; max-width: 18rem; }
   }
 </style>

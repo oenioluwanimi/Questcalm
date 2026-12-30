@@ -22,7 +22,7 @@ const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, 
   <div class="container">
     <div class="approach__head">
       <p class="eyebrow" data-reveal="fade">{eyebrow}</p>
-      <h2 id="approach-title" data-reveal="lines">From overwhelm<br /> to <em>steady ground</em></h2>
+      <h2 id="approach-title" data-reveal="rise">How counselling <em>works here</em></h2>
     </div>
 
     <div class="approach__body">
@@ -31,9 +31,9 @@ const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, 
           <svg viewBox="0 0 500 500" class="approach__svg">
             <defs>
               <radialGradient id="approach-fill" cx="35%" cy="30%" r="80%">
-                <stop offset="0%" stop-color="#f1e8da"></stop>
-                <stop offset="45%" stop-color="#a8937c" data-approach-stop-a></stop>
-                <stop offset="100%" stop-color="#2f5550" data-approach-stop-b></stop>
+                <stop offset="0%" stop-color="#fdfcfa"></stop>
+                <stop offset="45%" stop-color="#dcc9b8" data-approach-stop-a></stop>
+                <stop offset="100%" stop-color="#4e7770" data-approach-stop-b></stop>
               </radialGradient>
             </defs>
             {rings.map((d) => <path d={d} class="approach__ring" data-approach-ring></path>)}
@@ -80,8 +80,8 @@ const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, 
     let visible = false;
     let raf = 0;
 
-    const colorA = gsap.utils.interpolate('#a8937c', '#b7c5bd');
-    const colorB = gsap.utils.interpolate('#2f5550', '#193c39');
+    const colorA = gsap.utils.interpolate('#dcc9b8', '#dce8e2');
+    const colorB = gsap.utils.interpolate('#4e7770', '#3d635c');
 
     const draw = () => {
       const irregularity = lerp(0.34, 0.015, eased);
@@ -148,7 +148,7 @@ const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, 
   }
   .approach__head h2 {
     margin-top: var(--space-s);
-    font-size: var(--fs-h1);
+    font-size: var(--fs-h2);
   }
   .approach__body {
     display: grid;
@@ -170,13 +170,13 @@ const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, 
   }
   .approach__ring {
     fill: none;
-    stroke: var(--c-moss);
+    stroke: var(--c-teal);
     stroke-width: 0.8;
     opacity: 0.25;
   }
   .approach__counter {
     font-family: var(--font-display);
-    font-style: italic;
+    font-style: normal;
     font-size: 1.1rem;
     color: var(--fg-muted);
   }
@@ -206,9 +206,9 @@ const rings = [190, 222, 248].map((radius, i) => blobPath({ seed: SEED + i + 1, 
     text-transform: none;
   }
   .approach__title {
-    font-size: var(--fs-h2);
-    line-height: 1.04;
-    font-weight: 310;
+    font-size: var(--fs-h3);
+    line-height: 1.15;
+    font-weight: 500;
   }
   .approach__text {
     color: var(--fg-muted);

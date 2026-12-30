@@ -19,8 +19,8 @@ const imageUrl = absoluteUrl(shareImage.src, siteUrl);
 
 const focus = [
   { title: 'Addiction recovery', href: '/services/addiction-recovery', body: 'Compassionate support to understand what drives addiction and to build a life that sustains recovery.' },
-  { title: 'Trauma therapy', href: '/services/trauma-therapy', body: 'Gentle, paced work that puts safety first, helping painful experiences loosen their hold on the present.' },
-  { title: 'Grief counselling', href: '/services/grief-counselling', body: 'A steady companion through loss, with room for every feeling and time to find meaning again.' },
+  { title: 'Trauma therapy', href: '/services/trauma-therapy', body: 'Paced work that puts your safety first, so that painful experiences have less hold on the present.' },
+  { title: 'Grief counselling', href: '/services/grief-counselling', body: 'Support after a loss, with time to talk about the person or the life you have lost, and to adjust.' },
   { title: 'Mental health support', href: '/services/mental-health-support', body: 'Support for anxiety, low mood, stress and the moments when life simply feels like too much.' },
 ];
 ---
@@ -31,38 +31,40 @@ const focus = [
   type="profile"
   image={shareImage.src}
   imageAlt={therapist.portraitAlt}
-  surface="dark"
   schema={[therapistSchema(siteUrl, imageUrl), breadcrumbSchema(siteUrl, crumbs)]}
 >
-  <section class="profile-hero" data-theme="dark" aria-labelledby="profile-title">
-    <div class="profile-hero__glow" aria-hidden="true"></div>
+  <section class="profile-hero" aria-labelledby="profile-title">
     <div class="container profile-hero__grid">
-      <div class="profile-hero__crumbs" data-reveal="fade"><Breadcrumbs crumbs={crumbs} /></div>
-
-      <h1 class="profile-hero__name" id="profile-title">
-        <span class="profile-hero__line" data-reveal="lines" data-reveal-immediate>Mojisola</span>
-        <span class="profile-hero__line profile-hero__line--italic" data-reveal="lines" data-reveal-immediate data-delay="0.12">Adebimpe</span>
-        <span class="profile-hero__line" data-reveal="lines" data-reveal-immediate data-delay="0.24">Oladele</span>
-      </h1>
-
-      <div class="profile-hero__portrait">
-        <Portrait eager sizes="(max-width: 768px) 86vw, 38vw" aspect="4 / 5" />
+      <div class="profile-hero__copy">
+        <div class="profile-hero__crumbs" data-reveal="fade"><Breadcrumbs crumbs={crumbs} /></div>
+        <p class="eyebrow" data-reveal="fade">Meet the therapist</p>
+        <h1 class="profile-hero__name" id="profile-title" data-reveal="rise" data-reveal-immediate>{therapist.name}</h1>
+        <p class="profile-hero__role" data-reveal="fade">{therapist.role}, {therapist.organisation}</p>
+        <p class="profile-hero__lede" data-reveal="rise">
+          Mojisola helps individuals of all ages build emotional wellbeing through self-discovery and personal growth.
+        </p>
+        <dl class="profile-hero__facts" data-reveal-stagger>
+          <div><dt>Credential</dt><dd>{therapist.credential}</dd></div>
+          <div><dt>Membership</dt><dd>{therapist.membership.name} ({therapist.membership.abbreviation})</dd></div>
+        </dl>
+        <div class="profile-hero__actions" data-reveal="rise">
+          <Button href="/contact" variant="solid" cursor="Book">Book a consultation</Button>
+          <Button href="#focus-title" variant="ghost" magnetic={false}>Areas of specialisation</Button>
+        </div>
       </div>
 
-      <dl class="profile-hero__facts" data-reveal-stagger>
-        <div><dt>Role</dt><dd>{therapist.role}, {therapist.organisation}</dd></div>
-        <div><dt>Credential</dt><dd>{therapist.credential}</dd></div>
-        <div><dt>Membership</dt><dd>{therapist.membership.name} ({therapist.membership.abbreviation})</dd></div>
-      </dl>
+      <div class="profile-hero__portrait">
+        <Portrait eager sizes="(max-width: 768px) 86vw, 36vw" aspect="4 / 5" caption />
+      </div>
     </div>
   </section>
 
-  <section class="section profile-intro" data-theme="light" aria-labelledby="profile-about">
-    <div class="container grid">
-      <p class="eyebrow profile-intro__eyebrow" data-reveal="fade">Profile</p>
-      <h2 id="profile-about" class="profile-intro__statement">
-        <span data-scrub-text>Helping individuals of all ages achieve emotional wellbeing through self-discovery and personal growth.</span>
-      </h2>
+  <section class="section profile-intro" aria-labelledby="profile-about">
+    <div class="container profile-intro__grid">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Profile</p>
+        <h2 id="profile-about" class="profile-intro__statement" data-reveal="rise">Specialising in addiction recovery, trauma, grief and mental health support.</h2>
+      </div>
       <div class="profile-intro__copy">
         <p class="lead" data-reveal="rise">{therapist.summary}</p>
         <p class="muted" data-reveal="rise" data-delay="0.1">{therapist.practice}</p>
@@ -147,80 +149,84 @@ const focus = [
   .profile-hero {
     position: relative;
     overflow: hidden;
-    background: var(--bg);
-    color: var(--fg);
+    background:
+      radial-gradient(45% 60% at 80% 30%, rgb(220 232 226 / 0.7), transparent 70%),
+      var(--c-porcelain);
     padding-top: clamp(7rem, 6rem + 5vw, 10rem);
-    padding-bottom: var(--space-2xl);
-  }
-  .profile-hero__glow {
-    position: absolute;
-    inset: auto -20% -40% 30%;
-    height: 90%;
-    background: radial-gradient(closest-side, rgb(197 175 150 / 0.2), transparent);
-    pointer-events: none;
+    padding-bottom: var(--space-xl);
   }
   .profile-hero__grid {
-    position: relative;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(1rem, 2vw, 2rem);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    align-items: center;
   }
-  .profile-hero__crumbs { grid-column: 1 / -1; margin-bottom: var(--space-l); }
+  .profile-hero__copy {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 38rem;
+  }
+  .profile-hero__crumbs { margin-bottom: 0.4rem; }
   .profile-hero__name {
-    grid-column: 1 / span 8;
-    grid-row: 2;
-    align-self: end;
-    z-index: 2;
-    font-size: clamp(3.4rem, 1rem + 9.6vw, 11rem);
-    font-weight: 260;
-    line-height: 0.88;
-    letter-spacing: -0.05em;
-    padding-bottom: var(--space-l);
-    pointer-events: none;
+    font-size: var(--fs-h1);
+    max-width: 14ch;
   }
-  .profile-hero__line { display: block; }
-  .profile-hero__line--italic {
-    font-style: italic;
-    color: var(--accent);
-    padding-left: 12%;
+  .profile-hero__role {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--fg-muted);
   }
-  .profile-hero__portrait {
-    grid-column: 8 / -1;
-    grid-row: 2 / span 2;
-    z-index: 1;
+  .profile-hero__lede {
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    color: var(--fg-muted);
   }
   .profile-hero__facts {
-    grid-column: 1 / span 6;
-    grid-row: 3;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    align-self: end;
+    margin: 0.4rem 0 0;
     border-top: 1px solid var(--line);
-    padding-top: 1.25rem;
   }
-  .profile-hero__facts dt {
-    font-size: var(--fs-label);
-    font-weight: 600;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--fg-faint);
-    margin-bottom: 0.4rem;
+  .profile-hero__facts > div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
   }
-  .profile-hero__facts dd { margin: 0; font-size: 0.95rem; color: var(--fg-muted); }
+  .profile-hero__facts dt { font-weight: 620; color: var(--fg); }
+  .profile-hero__facts dd { margin: 0; color: var(--fg-muted); }
+  .profile-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+  }
+  .profile-hero__portrait {
+    position: relative;
+    padding: 0 8% 8% 0;
+  }
+  .profile-hero__portrait::before {
+    content: '';
+    position: absolute;
+    inset: 10% 0 0 10%;
+    border-radius: var(--radius-l);
+    background: linear-gradient(160deg, var(--c-mist-green), #cfe0d8);
+  }
 
-  .profile-intro__eyebrow { grid-column: 1 / -1; margin-bottom: var(--space-m); }
+  .profile-intro__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
   .profile-intro__statement {
-    grid-column: 1 / span 10;
-    font-size: clamp(2rem, 1.1rem + 3.4vw, 4.6rem);
-    font-weight: 290;
-    line-height: 1.06;
+    margin-top: 1rem;
+    font-size: var(--fs-h2);
+    max-width: 16ch;
   }
   .profile-intro__copy {
-    grid-column: 6 / span 6;
     display: grid;
     gap: var(--space-m);
-    margin-top: var(--space-xl);
+    align-content: start;
   }
 
   .focus__head { margin-bottom: var(--space-xl); }
@@ -309,10 +315,10 @@ const focus = [
   .member__copy h2 { font-size: var(--fs-h2); }
 
   @media (max-width: 63.99rem) {
-    .profile-hero__name { grid-column: 1 / -1; grid-row: 2; font-size: clamp(3.2rem, 16vw, 7rem); }
-    .profile-hero__portrait { grid-column: 3 / -1; grid-row: 3; margin-top: -2rem; }
-    .profile-hero__facts { grid-column: 1 / -1; grid-row: 4; margin-top: var(--space-l); grid-template-columns: 1fr; gap: 1rem; }
-    .profile-intro__statement, .profile-intro__copy, .beyond__head, .beyond__items { grid-column: 1 / -1; }
+    .profile-hero__grid, .profile-intro__grid { grid-template-columns: 1fr; }
+    .profile-hero__portrait { max-width: 26rem; }
+    .profile-hero__facts > div { grid-template-columns: 1fr; gap: 0.2rem; }
+    .beyond__head, .beyond__items { grid-column: 1 / -1; }
     .focus__list { grid-template-columns: 1fr; }
     .focus__item:nth-child(odd) { border-right: 0; }
     .member__inner { grid-template-columns: 1fr; justify-items: start; }

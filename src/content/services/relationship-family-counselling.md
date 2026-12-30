@@ -10,7 +10,7 @@ seoTitle: Couples, Relationship & Family Counselling | Quest Calm Therapy
 seoDescription: Relationship, couples and family counselling with Quest Calm Therapy. Improve communication, resolve conflict and strengthen the bonds that matter.
 whoFor:
   - Couples experiencing frequent conflict, distance or a breakdown in communication
-  - Partners navigating a major change, such as a new baby, loss, illness or relocation
+  - Partners going through a major change, such as a new baby, loss, illness or relocation
   - Families struggling with tension, misunderstandings or a difficult season together
   - Individuals who want to understand and improve their relationship patterns
 expect:

@@ -21,7 +21,7 @@ export const serviceCategories: ServiceCategory[] = [
     id: 'wellbeing',
     label: 'Emotional wellbeing',
     description: 'Support for anxiety, low mood, stress and the everyday weight of life, and help understanding what you need.',
-    photo: 'womanSmilingRoom',
+    photo: 'womanWindowLight',
   },
   {
     id: 'trauma-loss',

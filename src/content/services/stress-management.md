@@ -35,7 +35,7 @@ Stress rarely comes from one place. Work, money, family responsibilities, health
 
 ## How counselling can help
 
-Stress management counselling offers a dedicated space to pause and take stock. Together you can untangle what is driving your stress, notice the early warning signs and explore practical strategies that fit your life, values and responsibilities.
+Stress management counselling offers a dedicated space to pause and take stock. Together you can work out what is driving your stress, notice the early warning signs and explore practical strategies that fit your life, values and responsibilities.
 
 The aim is not to remove every pressure, but to help you feel more in control, more rested and better able to cope.
 

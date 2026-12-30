@@ -16,23 +16,30 @@ interface Props {
 const { photo, eyebrow, statement, focus } = Astro.props;
 ---
 
-<section class="band" data-theme="night" aria-label={eyebrow ?? 'A moment of reflection'}>
-  <Photo photo={photo} aspect="auto" shape="rect" class="band__photo" drift={0.1} focus={focus} sizes="100vw" widths={[800, 1200, 1600, 2000]} reveal={false} />
-  <div class="band__veil" aria-hidden="true"></div>
-  <div class="container band__inner">
-    {eyebrow && <p class="eyebrow" data-reveal="fade">{eyebrow}</p>}
-    <p class="band__statement" data-reveal="lines" set:html={statement} />
+<section class="band-wrap" aria-label={eyebrow ?? 'A moment of reflection'}>
+  <div class="band" data-theme="night">
+    <Photo photo={photo} aspect="auto" shape="rect" class="band__photo" drift={0.08} focus={focus} sizes="96vw" widths={[800, 1200, 1600, 2000]} reveal={false} />
+    <div class="band__veil" aria-hidden="true"></div>
+    <div class="band__inner">
+      {eyebrow && <p class="eyebrow" data-reveal="fade">{eyebrow}</p>}
+      <p class="band__statement" data-reveal="rise" set:html={statement} />
+    </div>
   </div>
 </section>
 
 <style>
+  .band-wrap {
+    padding: var(--space-l) var(--gutter);
+    background: var(--c-porcelain);
+  }
   .band {
     position: relative;
-    min-height: clamp(30rem, 88vh, 56rem);
+    min-height: clamp(26rem, 76vh, 48rem);
     display: grid;
     align-items: end;
     overflow: hidden;
-    background: var(--c-night);
+    border-radius: var(--radius-l);
+    background: var(--c-forest);
     color: var(--fg);
   }
   .band :global(.band__photo) {
@@ -41,31 +48,30 @@ const { photo, eyebrow, statement, focus } = Astro.props;
   }
   .band :global(.band__photo .photo__frame) {
     height: 100%;
-    background: var(--c-night);
+    border-radius: 0;
+    background: var(--c-forest);
   }
-  /* A night-to-dawn veil keeps text legible and ties the photo to the palette. */
+  /* A forest veil at the foot keeps the statement legible. */
   .band__veil {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgb(15 31 29 / 0.35) 0%, rgb(15 31 29 / 0) 30%, rgb(15 31 29 / 0.2) 55%, rgb(15 31 29 / 0.82) 100%),
-      linear-gradient(90deg, rgb(15 31 29 / 0.45), transparent 60%);
+      linear-gradient(180deg, transparent 35%, rgb(27 45 42 / 0.25) 60%, rgb(27 45 42 / 0.78) 100%),
+      linear-gradient(90deg, rgb(27 45 42 / 0.4), transparent 55%);
   }
   .band__inner {
     position: relative;
     display: grid;
-    gap: var(--space-m);
-    padding-block: var(--space-2xl) var(--space-xl);
+    gap: var(--space-s);
+    padding: var(--space-xl) clamp(1.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4rem);
   }
   .band__statement {
-    max-width: 22ch;
-    font-family: var(--font-display);
+    max-width: 24ch;
     font-size: var(--fs-h2);
-    font-weight: 300;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    font-optical-sizing: auto;
-    text-shadow: 0 2px 30px rgb(15 31 29 / 0.4);
+    font-weight: 560;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-shadow: 0 2px 30px rgb(27 45 42 / 0.35);
   }
-  .band__statement :global(em) { color: var(--accent); }
+  .band__statement :global(em) { font-style: normal; color: var(--c-sand); }
 </style>

@@ -17,6 +17,12 @@
  */
 import type { ImageMetadata } from 'astro';
 
+import manDeepThought from '@/assets/photos/man-deep-thought-window.jpg';
+import manThinking from '@/assets/photos/man-thinking-hands.jpg';
+import womanEyesClosed from '@/assets/photos/woman-eyes-closed-bauchi.jpg';
+import womanWindowLight from '@/assets/photos/woman-window-light.jpg';
+import womenCoffee from '@/assets/photos/women-coffee-conversation.jpg';
+import womenKitchen from '@/assets/photos/women-talking-kitchen.jpg';
 import armchairSunlight from '@/assets/photos/armchair-sunlight.jpg';
 import bibleStudy from '@/assets/photos/bible-study-pair.jpg';
 import blanketWindow from '@/assets/photos/woman-blanket-window.jpg';
@@ -33,15 +39,12 @@ import journaling from '@/assets/photos/woman-journaling.jpg';
 import manForest from '@/assets/photos/man-forest-calm.jpg';
 import manReading from '@/assets/photos/man-reading-armchair.jpg';
 import manSmiling from '@/assets/photos/man-smiling-dreadlocks.jpg';
-import manThoughtful from '@/assets/photos/man-window-light.jpg';
 import menTalking from '@/assets/photos/two-men-talking-outdoors.jpg';
 import pathWalk from '@/assets/photos/woman-walking-grass-path.jpg';
 import reflectionPark from '@/assets/photos/woman-diary-park.jpg';
 import windowReading from '@/assets/photos/woman-reading-window.jpg';
 import womanLaughingSun from '@/assets/photos/woman-laughing-nsukka.jpg';
-import womanSmilingRoom from '@/assets/photos/woman-smiling-sofa.jpg';
 import womanTeaSofa from '@/assets/photos/woman-tea-sofa.jpg';
-import womenConversationSofa from '@/assets/photos/women-conversation-sofa.jpg';
 import womenOutdoors from '@/assets/photos/women-outdoors-abuja.jpg';
 import workshopAudience from '@/assets/photos/workshop-audience.jpg';
 import youngManPark from '@/assets/photos/man-reading-park.jpg';
@@ -62,19 +65,60 @@ export const photoLicence = { name: 'Pexels License', url: 'https://www.pexels.c
 
 /** Applied uniformly to every photo (scripted with sharp) so the set reads as one campaign. */
 export const photoEdits =
-  'Resized to at most 2000px; a gentle, uniform split tone towards the brand palette (slightly cooler shadows, slightly warmer highlights, a softened black point); saturation reduced slightly on the most vivid images; a small exposure lift on darker images; light output sharpening. No retouching of faces or skin, no compositing.';
+  'Resized to at most 2000px; a gentle, uniform grade towards the brand palette (a faint teal in the shadows, faint warmth in the highlights, a soft matte black point); saturation reduced slightly on the most vivid images; a mid-tone lift on darker images; light output sharpening. No retouching of faces or skin, no compositing.';
 
 const pexels = (slug: string, id: number) => `https://www.pexels.com/photo/${slug}-${id}/`;
 const profile = (handle: string) => `https://www.pexels.com/@${handle}/`;
 
 export const photos = {
-  womenConversationSofa: {
-    src: womenConversationSofa,
-    alt: 'Two women talk on a leather sofa in a bright, art-filled living room, one listening closely as the other speaks',
-    focus: '48% 30%',
-    photographer: 'RDNE Stock project',
-    profile: profile('rdne'),
-    sourceUrl: pexels('women-sitting-on-a-couch-of-a-living-room', 7490937),
+  womenKitchen: {
+    src: womenKitchen,
+    alt: 'Two women talk in a bright kitchen, one listening with a warm, attentive expression',
+    focus: '62% 30%',
+    photographer: 'PNW Production',
+    profile: profile('pnw-prod'),
+    sourceUrl: pexels('women-talking-to-each-other-in-the-kitchen', 8091150),
+  },
+  womenCoffee: {
+    src: womenCoffee,
+    alt: 'A woman in a pink jumper smiles as she talks with a friend over mugs of coffee at a kitchen table',
+    focus: '30% 40%',
+    photographer: 'Thirdman',
+    profile: profile('thirdman'),
+    sourceUrl: pexels('women-having-a-conversation', 7659464),
+  },
+  manDeepThought: {
+    src: manDeepThought,
+    alt: 'A man in a dark cardigan looks out of a bright window, quiet and thoughtful',
+    focus: '45% 30%',
+    photographer: 'August de Richelieu',
+    profile: profile('august-de-richelieu'),
+    sourceUrl: pexels('a-man-in-deep-thoughts', 7428872),
+  },
+  manThinking: {
+    src: manThinking,
+    alt: 'A man in a white shirt rests his chin on his clasped hands, looking into the distance',
+    focus: '50% 30%',
+    photographer: 'August de Richelieu',
+    profile: profile('august-de-richelieu'),
+    sourceUrl: pexels('a-man-thinking', 7428308),
+  },
+  womanWindowLight: {
+    src: womanWindowLight,
+    alt: 'A woman stands beside a sheer curtain in soft daylight, her hand resting on the window',
+    focus: '40% 35%',
+    photographer: 'Iyke Ibeh',
+    profile: profile('theiykeibeh'),
+    sourceUrl: pexels('woman-standing-by-window', 17849108),
+  },
+  womanEyesClosed: {
+    src: womanEyesClosed,
+    alt: 'A woman with her eyes closed and a calm, settled expression',
+    focus: '50% 40%',
+    photographer: 'Bakarii_photography',
+    profile: profile('bakarii_photography-2159420192'),
+    sourceUrl: pexels('peaceful-portrait-of-woman-with-eyes-closed', 36322502),
+    location: 'Bauchi, Nigeria',
   },
   headwrapWindow: {
     src: headwrapWindow,
@@ -157,14 +201,6 @@ export const photos = {
     profile: profile('vlada-karpovich'),
     sourceUrl: pexels('woman-in-gray-jacket-holding-cup-of-tea', 6802974),
   },
-  womanSmilingRoom: {
-    src: womanSmilingRoom,
-    alt: 'A woman in glasses and a white top smiles warmly from a grey armchair',
-    focus: '50% 30%',
-    photographer: 'Joshua Mcknight',
-    profile: profile('joshuamckn'),
-    sourceUrl: pexels('woman-in-white-top-sitting-indoors', 3290230),
-  },
   manForest: {
     src: manForest,
     alt: 'A man in a cap stands quietly among green trees, looking into the distance',
@@ -197,14 +233,6 @@ export const photos = {
     profile: profile('matilda-jacob-2151151510'),
     sourceUrl: pexels('joyful-african-women-relaxing-outdoors-together', 35767445),
     location: 'Abuja, Nigeria',
-  },
-  manThoughtful: {
-    src: manThoughtful,
-    alt: 'A man in a white hoodie stands at a window, drawing back the curtain to look out',
-    focus: '55% 30%',
-    photographer: 'Ron Lach',
-    profile: profile('ron-lach'),
-    sourceUrl: pexels('man-looking-through-window', 9902133),
   },
   manSmiling: {
     src: manSmiling,

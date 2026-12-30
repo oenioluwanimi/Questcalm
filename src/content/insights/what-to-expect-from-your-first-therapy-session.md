@@ -4,7 +4,7 @@ description: Nervous about starting counselling? A calm walk through what usuall
 category: Starting therapy
 publishedAt: 2026-11-27
 relatedServices: [mental-health-support, assessment-and-referral]
-cover: womenConversationSofa
+cover: womenCoffee
 featured: true
 sources:
   - title: Mental health treatments

@@ -23,7 +23,7 @@ export const supportPaths: SupportPath[] = [
     id: 'overwhelmed',
     feeling: 'I feel overwhelmed',
     reflection:
-      'When everything feels like too much, even small tasks can seem impossible. You don’t need to have it all worked out first. A calm, unhurried conversation can help you breathe, untangle what is weighing on you and find your footing again.',
+      'When everything feels like too much, even small tasks can seem impossible. You don’t need to have it all worked out first. Talking it through with a counsellor can help you see what is weighing on you and decide what to tackle first.',
     photo: 'blanketWindow',
     services: ['stress-management', 'mental-health-support', 'stress-resilience-workshops'],
     insight: 'healthy-ways-to-manage-stress',

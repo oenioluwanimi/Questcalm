@@ -22,7 +22,7 @@ expect:
     body: Working together on manageable changes that help restore energy, routine and a sense of achievement.
   - title: Reconnecting
     body: Finding again what matters to you and rebuilding connection with people, purpose and hope.
-image: manThoughtful
+image: manDeepThought
 tone: moss
 seed: 79
 ---

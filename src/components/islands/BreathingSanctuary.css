@@ -55,8 +55,8 @@
   max-width: 9rem;
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-style: italic;
-  font-weight: 360;
+  font-style: normal;
+  font-weight: 500;
   line-height: 1.15;
   color: var(--c-night);
 }
@@ -184,7 +184,7 @@
 
 .sanctuary__brand {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: 1.15rem;
   color: rgb(247 244 237 / 0.75);
 }
@@ -293,7 +293,7 @@
 
 .sanctuary__title {
   font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem);
-  font-weight: 290;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.035em;
 }
@@ -368,7 +368,7 @@
 .sanctuary__choice-name {
   font-family: var(--font-display);
   font-size: 1.3rem;
-  font-weight: 380;
+  font-weight: 500;
 }
 
 .sanctuary__choice-rhythm {
@@ -457,8 +457,8 @@
 .sanctuary__phase {
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 1.5rem + 4vw, 5rem);
-  font-style: italic;
-  font-weight: 280;
+  font-style: normal;
+  font-weight: 500;
   letter-spacing: -0.03em;
   text-shadow: 0 2px 40px rgb(15 31 29 / 0.5);
   animation: phase-in 1.4s var(--ease-out) both;
@@ -471,7 +471,7 @@
 .sanctuary__count {
   font-family: var(--font-display);
   font-size: 1.3rem;
-  font-weight: 300;
+  font-weight: 500;
   color: rgb(247 244 237 / 0.65);
   min-height: 2rem;
   font-variant-numeric: tabular-nums;

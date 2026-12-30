@@ -196,7 +196,7 @@ const paths = supportPaths.map((p) => ({
     color: var(--fg-muted);
     font-family: var(--font-display);
     font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
-    font-weight: 340;
+    font-weight: 500;
     text-align: left;
     cursor: pointer;
     transition: color var(--dur-base) var(--ease-out);
@@ -230,7 +230,7 @@ const paths = supportPaths.map((p) => ({
   .finder__tab:hover { color: var(--fg); }
   .finder__tab[aria-selected='true'] {
     color: var(--fg);
-    font-style: italic;
+    font-style: normal;
   }
   .finder__tab[aria-selected='true'] .finder__tab-num { color: var(--accent); }
   .finder__tab[aria-selected='true']::after { transform: scaleX(1); }
@@ -259,7 +259,7 @@ const paths = supportPaths.map((p) => ({
     border-top: 2px solid var(--accent);
     box-shadow: var(--shadow-soft);
   }
-  .finder__panel-title { font-size: var(--fs-h4); font-weight: 380; }
+  .finder__panel-title { font-size: var(--fs-h4); font-weight: 500; }
   .is-enhanced .finder__panel-title {
     position: absolute;
     width: 1px;

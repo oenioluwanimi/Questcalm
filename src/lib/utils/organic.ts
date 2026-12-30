@@ -104,12 +104,12 @@ export const blobPath = (options: BlobOptions) => smoothClosedPath(blobPoints(op
  * All are drawn from the brand palette in src/styles/tokens.css.
  */
 export const tones = {
-  dusk: { line: '#7a5f45', accent: '#b59a7c', ground: '#ece3d6' },
-  sage: { line: '#3e5e57', accent: '#819b8c', ground: '#e2e8e3' },
-  clay: { line: '#6e5640', accent: '#a8937c', ground: '#efe7db' },
-  moss: { line: '#193c39', accent: '#5d7f74', ground: '#dfe6e1' },
-  dawn: { line: '#80664c', accent: '#c5af96', ground: '#f3ece1' },
-  mist: { line: '#25302e', accent: '#819b8c', ground: '#e9ece6' },
+  dusk: { line: '#3d635c', accent: '#c9b29c', ground: '#f1e9e0' },
+  sage: { line: '#3d635c', accent: '#a9c4ba', ground: '#e4eee9' },
+  clay: { line: '#8a6648', accent: '#dcc9b8', ground: '#f4ede5' },
+  moss: { line: '#263e3b', accent: '#7fa59b', ground: '#dce8e2' },
+  dawn: { line: '#4e7770', accent: '#dcc9b8', ground: '#f6f0e8' },
+  mist: { line: '#263e3b', accent: '#a9c4ba', ground: '#ebf2ee' },
 } as const;
 
 export type Tone = keyof typeof tones;

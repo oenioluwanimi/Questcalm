@@ -3,7 +3,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/shared/PageHero.astro';
 import Approach from '@/components/sections/shared/Approach.astro';
 import ClosingCta from '@/components/sections/shared/ClosingCta.astro';
-import Sigil from '@/components/ui/Sigil.astro';
 import Button from '@/components/ui/Button.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { therapist } from '@/data/therapist';
@@ -19,19 +18,19 @@ const siteUrl = (Astro.site ?? new URL('https://questcalm.example')).toString();
 const principles = [
   {
     title: 'Compassion',
-    body: 'Everyone who reaches out deserves to be met with warmth, patience and respect. Compassion is not a technique here. It is the ground everything else grows from.',
+    body: 'Everyone who gets in touch is met with warmth, patience and respect, whatever they bring and however they say it.',
     tone: 'dusk' as const,
     seed: 201,
   },
   {
     title: 'Self-discovery',
-    body: 'Lasting change often begins with understanding. Counselling offers space to explore your story, recognise your patterns and reconnect with what matters to you.',
+    body: 'Lasting change often begins with understanding. Counselling gives you time to look at your story, recognise your patterns and decide what matters to you.',
     tone: 'sage' as const,
     seed: 214,
   },
   {
     title: 'Growth',
-    body: 'Feeling better is more than the absence of pain. We work alongside you as you build resilience, strengthen relationships and grow into a calmer sense of self.',
+    body: 'Feeling better matters. So does building resilience, and relationships that hold up when life is difficult. We work on both, at your pace.',
     tone: 'dawn' as const,
     seed: 227,
   },
@@ -50,19 +49,17 @@ const commitments = [
   description="Quest Calm Therapy is a professional counselling practice built on compassion, confidentiality and growth, supporting people of all ages, couples and families."
   schema={[breadcrumbSchema(siteUrl, crumbs)]}
 >
-  <PageHero eyebrow="About Quest Calm" crumbs={crumbs} lede="Quest Calm Therapy exists so that people facing anxiety, low mood, addiction, trauma, grief or overwhelming stress have somewhere professional, confidential and kind to turn.">
+  <PageHero motif="rings" eyebrow="About Quest Calm" crumbs={crumbs} lede="Quest Calm Therapy exists so that people facing anxiety, low mood, addiction, trauma, grief or overwhelming stress have somewhere professional, confidential and kind to turn.">
     <Fragment slot="title">Care that is professional, and <em>human</em></Fragment>
   </PageHero>
 
   <section class="section purpose" data-theme="light" aria-labelledby="purpose-title">
     <div class="container grid">
       <p class="eyebrow purpose__eyebrow" data-reveal="fade">Our purpose</p>
-      <h2 id="purpose-title" class="purpose__title">
-        <span data-scrub-text>Calm is not the absence of struggle. It is the steadiness to meet it, and with the right support most people can build more of it.</span>
-      </h2>
+      <h2 id="purpose-title" class="purpose__title" data-reveal="rise">Counselling that is unhurried, private and <em>practical.</em></h2>
       <div class="purpose__copy">
         <p data-reveal="rise">
-          The name says it simply: a <em>quest</em> for <em>calm</em>. Change is rarely instant. It usually takes time, some courage and a steady relationship with someone trained to help.
+          The name says it simply: a <em>quest</em> for <em>calm</em>. Change is rarely instant. It usually takes time, some courage and a working relationship with someone trained to help.
         </p>
         <p class="muted" data-reveal="rise" data-delay="0.1">
           Quest Calm Therapy offers counselling for individuals, couples and families, covering anxiety, low mood and stress as well as trauma, grief, addiction and relationship difficulties. The practice also runs workshops, mental health talks and training for church counsellors. You can come for yourself, for someone you love or on behalf of your community.
@@ -78,23 +75,22 @@ const commitments = [
         <p class="eyebrow" data-reveal="fade">Who we support</p>
         <h2 id="people-title" class="people__title" data-reveal="lines">For every age and <em>stage of life</em></h2>
         <p class="muted" data-reveal="rise">
-          Young adults finding their way. Parents holding everything together. Couples rebuilding trust. Older people carrying a lifetime of memories. Whatever you bring, you will be listened to properly.
+          We work with young adults, parents, couples, families and older people. Whatever has brought you here, you will be listened to properly and treated with respect.
         </p>
       </div>
-      <Photo photo="grandmotherChild" aspect="3 / 4" shape="rect" class="people__side" sizes="(max-width: 768px) 60vw, 24vw" widths={[400, 640, 900]} />
+      <Photo photo="womenCoffee" aspect="3 / 4" shape="rect" class="people__side" sizes="(max-width: 768px) 60vw, 24vw" widths={[400, 640, 900]} />
     </div>
   </section>
 
-  <section class="section principles" data-theme="dark" aria-labelledby="principles-title">
+  <section class="section principles" data-theme="sand" aria-labelledby="principles-title">
     <div class="container">
       <div class="principles__head">
         <p class="eyebrow" data-reveal="fade">Our philosophy</p>
-        <h2 id="principles-title" data-reveal="lines">Three <em>convictions</em></h2>
+        <h2 id="principles-title" data-reveal="rise">What guides <em>our work</em></h2>
       </div>
       <ol class="principles__list" role="list">
         {principles.map((p, i) => (
           <li class="principle" data-reveal="rise">
-            <div class="principle__art" aria-hidden="true"><Sigil seed={p.seed} tone={p.tone} /></div>
             <span class="numeral principle__num">{pad2(i + 1)}</span>
             <h3 class="principle__title">{p.title}</h3>
             <p class="principle__body">{p.body}</p>
@@ -132,21 +128,21 @@ const commitments = [
 <style>
   .purpose__eyebrow { grid-column: 1 / -1; margin-bottom: var(--space-m); }
   .purpose__title {
-    grid-column: 1 / span 10;
-    font-size: clamp(1.9rem, 1.1rem + 3vw, 4rem);
-    font-weight: 300;
-    line-height: 1.1;
+    grid-column: 1 / span 6;
+    font-size: var(--fs-h2);
+    max-width: 16ch;
   }
   .purpose__copy {
-    grid-column: 6 / span 6;
+    grid-column: 7 / span 6;
     display: grid;
     gap: var(--space-m);
-    margin-top: var(--space-xl);
+    align-self: end;
     font-size: var(--fs-lead);
-    line-height: 1.55;
+    line-height: 1.65;
+    color: var(--fg-muted);
   }
   .purpose__copy .muted { font-size: var(--fs-body); }
-  .purpose__copy em { font-family: var(--font-display); color: var(--accent); }
+  .purpose__copy em { font-style: normal; font-weight: 600; color: var(--accent); }
 
   .people { padding-top: 0; }
   .people__grid {
@@ -168,21 +164,20 @@ const commitments = [
   :global(.people__side) { grid-column: 9 / span 3; grid-row: 2; margin-bottom: calc(var(--space-xl) * -1); }
 
   .principles__head { margin-bottom: var(--space-xl); }
-  .principles__head h2 { margin-top: var(--space-s); font-size: var(--fs-h1); }
+  .principles__head h2 { margin-top: var(--space-s); font-size: var(--fs-h2); }
   .principles__list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(2rem, 4vw, 4rem);
   }
-  .principle:nth-child(2) { margin-top: clamp(3rem, 8vw, 8rem); }
-  .principle:nth-child(3) { margin-top: clamp(1.5rem, 4vw, 4rem); }
   .principle {
     display: grid;
     gap: 0.75rem;
     align-content: start;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--c-teal);
   }
-  .principle__art { width: 72%; margin-bottom: var(--space-m); }
-  .principle__num { font-size: 1.1rem; }
+  .principle__num { font-size: 0.85rem; font-weight: 600; }
   .principle__title { font-size: var(--fs-h3); }
   .principle__body { color: var(--fg-muted); }
 
@@ -208,7 +203,7 @@ const commitments = [
   .commit__item dt {
     font-family: var(--font-display);
     font-size: 1.3rem;
-    font-weight: 380;
+    font-weight: 500;
     line-height: 1.2;
   }
   .commit__item dd { margin: 0; color: var(--fg-muted); }
@@ -220,8 +215,6 @@ const commitments = [
     .people__copy { grid-column: 1 / -1; grid-row: 3; }
     .commit__list { margin-top: var(--space-l); }
     .principles__list { grid-template-columns: 1fr; }
-    .principle:nth-child(n) { margin-top: 0; }
-    .principle__art { width: 45%; }
   }
   @media (max-width: 40rem) {
     .commit__item { grid-template-columns: 1fr; gap: 0.5rem; }

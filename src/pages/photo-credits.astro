@@ -19,6 +19,7 @@ const entries = (Object.keys(photos) as PhotoKey[]).map((key): PhotoData & { key
   schema={[breadcrumbSchema(siteUrl, crumbs)]}
 >
   <PageHero
+    motif={false}
     eyebrow="Photography"
     crumbs={crumbs}
     lede={`With thanks to the photographers whose work helps this website feel human. Every image is used under the ${photoLicence.name}.`}

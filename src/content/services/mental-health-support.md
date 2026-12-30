@@ -17,12 +17,12 @@ expect:
   - title: Being heard
     body: A calm, confidential space to talk openly about what is on your mind, without fear of judgement.
   - title: Clarity
-    body: Together you untangle thoughts and feelings, making it easier to see what is driving your distress.
+    body: Together you sort through thoughts and feelings, making it easier to see what is driving your distress.
   - title: Coping skills
     body: Practical approaches to managing stress, anxious thoughts and low mood in daily life.
   - title: Growth
     body: Space to understand your needs, values and strengths more deeply.
-image: womenConversationSofa
+image: womenKitchen
 tone: sage
 seed: 41
 ---

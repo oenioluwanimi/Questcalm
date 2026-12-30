@@ -39,7 +39,7 @@ const label = await Astro.slots.render('default');
 </Tag>
 
 <style>
-  /* Buttons are square-edged and quiet: a filled ink block for the primary
+  /* Buttons are calm and clear: a filled forest block for the primary
      action, a hairline frame for the secondary, an underlined link for the
      tertiary. The hover is a single wash, never a bounce or glow. */
   .btn {
@@ -47,12 +47,12 @@ const label = await Astro.slots.render('default');
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 3.35rem;
-    padding: 0 1.6rem 0 1.7rem;
-    border-radius: var(--radius-s);
-    font-size: 0.94rem;
-    font-weight: 560;
-    letter-spacing: 0.015em;
+    min-height: 3.25rem;
+    padding: 0 1.35rem 0 1.5rem;
+    border-radius: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
     text-decoration: none;
     isolation: isolate;
     overflow: hidden;
@@ -62,7 +62,7 @@ const label = await Astro.slots.render('default');
   .btn__inner {
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.7rem;
     pointer-events: none;
   }
   /* Rolling label: the text slides up and its clone takes its place. */
@@ -104,7 +104,7 @@ const label = await Astro.slots.render('default');
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--c-charcoal);
+    background: var(--ink-hover);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 620ms var(--ease-out);
@@ -114,17 +114,25 @@ const label = await Astro.slots.render('default');
   }
   :global([data-theme='dark']) .btn--solid::before,
   :global([data-theme='night']) .btn--solid::before {
-    background: var(--c-champagne-light);
+    background: var(--c-sand);
   }
 
   .btn--ghost {
     color: var(--fg);
     border: 1px solid var(--line-strong);
-    background: transparent;
+    background: rgb(253 252 250 / 0.5);
   }
   .btn--ghost:hover {
-    border-color: currentColor;
-    background: color-mix(in srgb, var(--fg) 5%, transparent);
+    border-color: var(--fg);
+    background: var(--c-white);
+  }
+  :global([data-theme='dark']) .btn--ghost,
+  :global([data-theme='night']) .btn--ghost {
+    background: transparent;
+  }
+  :global([data-theme='dark']) .btn--ghost:hover,
+  :global([data-theme='night']) .btn--ghost:hover {
+    background: rgb(248 247 243 / 0.08);
   }
 
   .btn--text {

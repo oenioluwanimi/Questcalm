@@ -4,7 +4,7 @@ description: Depression can drain energy, meaning and connection. Understanding 
 category: Emotional wellness
 publishedAt: 2026-11-20
 relatedServices: [depression-counselling, assessment-and-referral]
-cover: manThoughtful
+cover: manDeepThought
 sources:
   - title: Depressive disorder (depression)
     publisher: World Health Organization

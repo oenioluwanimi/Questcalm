@@ -22,7 +22,7 @@ import { site } from '@/config/site';
         {i === mindChapters.length - 1 && (
           <div class="chapter__actions" data-reveal="rise" data-delay="0.1">
             <Button href={site.cta.href} variant="solid" cursor="Book">{site.cta.label}</Button>
-            <Button href="/about" variant="text">How we work</Button>
+            <Button href="/about" variant="ghost" magnetic={false}>How we work</Button>
           </div>
         )}
       </div>
@@ -34,70 +34,79 @@ import { site } from '@/config/site';
   .chapters {
     position: relative;
     z-index: var(--z-content);
-    padding-bottom: 12vh;
+    padding-bottom: 14vh;
   }
   .chapter {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 92vh;
+    min-height: 92svh;
     display: flex;
     align-items: center;
   }
   .chapter__inner {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(1rem, 2vw, 2rem);
-    row-gap: 1.5rem;
+    row-gap: 1.1rem;
   }
   .chapter__inner > * {
-    grid-column: 1 / span 6;
+    max-width: min(42vw, 34rem);
   }
   .chapter__label {
     display: flex;
-    gap: 1.1rem;
-    align-items: baseline;
-    font-size: var(--fs-label);
-    font-weight: 560;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--fg-muted);
+    gap: 0.75rem;
+    align-items: center;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--accent);
   }
   .chapter__num {
-    color: var(--accent);
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--c-mist-green);
+    color: var(--c-forest);
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
   }
   .chapter__title {
     font-size: var(--fs-h2);
-    font-weight: 320;
-    line-height: 1.04;
-    max-width: 14ch;
+    line-height: 1.1;
+    max-width: 16ch;
   }
   .chapter__body {
-    grid-column: 1 / span 5;
     font-size: var(--fs-lead);
-    line-height: 1.55;
+    line-height: 1.65;
     color: var(--fg-muted);
-    max-width: 32rem;
   }
   .chapter__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
+    gap: 0.75rem;
     align-items: center;
     margin-top: 0.75rem;
   }
 
   @media (max-width: 63.99rem) {
-    .chapter__inner > * { grid-column: 1 / span 8; }
+    .chapter__inner > * { max-width: 50vw; }
   }
 
+  /* Phones: each chapter is a porcelain sheet below the arch. */
   @media (max-width: 47.99rem) {
     .chapter {
       align-items: flex-end;
-      padding-bottom: 14svh;
+      min-height: 100svh;
+      padding-bottom: 4svh;
     }
-    .chapter__inner { grid-template-columns: minmax(0, 1fr); }
-    .chapter__inner > * { grid-column: 1 / -1; }
-    .chapter__title { font-size: clamp(2rem, 9vw, 2.8rem); max-width: none; }
-    .chapter__body { font-size: 1.04rem; }
+    .chapter__inner {
+      margin-inline: calc(var(--gutter) * 0.5);
+      padding: 1.5rem calc(var(--gutter) * 0.5 + 0.25rem);
+      border-radius: var(--radius-l);
+      background: rgb(248 247 243 / 0.94);
+      box-shadow: 0 20px 50px -30px rgb(38 62 59 / 0.4);
+      backdrop-filter: blur(6px);
+    }
+    .chapter__inner > * { max-width: none; }
+    .chapter__title { font-size: clamp(1.6rem, 6.5vw, 2rem); }
+    .chapter__body { font-size: 1rem; }
   }
 </style>

@@ -18,23 +18,23 @@ export interface MindChapter {
 export const mindChapters: MindChapter[] = [
   {
     label: 'Complexity',
-    title: 'A mind holds a great deal at once.',
-    body: 'Worry, memory, responsibility, faith, family, the things said and the things left unsaid. When everything moves together, it can be hard to tell one thread from another, or to know where to begin.',
+    title: 'When several things press at once',
+    body: 'Worry about work or money, a loss you have not had time to grieve, tension at home. When everything arrives together, it is hard to think clearly or to know where to start. This is often when people first get in touch.',
   },
   {
     label: 'Awareness',
-    title: 'Naming a thread loosens the knot.',
-    body: 'Counselling starts with noticing. Together we slow things down enough to see what is really there: the patterns, the triggers, the feelings that keep returning.',
+    title: 'Room to slow down and notice',
+    body: 'Early sessions give you time to talk without being rushed or judged. Your counsellor helps you sort out what is happening, what matters most to you, and what you would like to change.',
   },
   {
     label: 'Understanding',
-    title: 'Patterns begin to make sense.',
-    body: 'With time, the connections become clearer. Why a reaction feels so strong, where a habit began, what your body has been trying to tell you. Understanding does not erase what is hard, but it changes how you can respond to it.',
+    title: 'Seeing how things connect',
+    body: 'Over time, patterns become clearer: why some situations hit harder than others, how past experiences shape present reactions, and which ways of coping help or hold you back. Understanding does not remove what is difficult, but it gives you more choice in how you respond.',
   },
   {
-    label: 'Integration',
-    title: 'Nothing has to be cut away. It holds together differently.',
-    body: 'The aim is not a life without difficulty. It is steadier footing: ways of coping that you trust, relationships you can lean on, and a clearer sense of who you are when things are hard.',
+    label: 'Connection',
+    title: 'Steadier ground, and people to lean on',
+    body: 'Counselling will not make life free of difficulty. The aim is practical: ways of coping you trust, relationships that feel more secure, and a clearer sense of yourself when things are hard.',
   },
 ];
 
@@ -49,7 +49,7 @@ export const approachSteps: ApproachStep[] = [
   {
     kicker: 'Arrive',
     title: 'Somewhere to set things down',
-    body: 'Sessions are confidential, unhurried and free of judgement. You can speak honestly about what you are carrying, in your own words and at your own pace.',
+    body: 'Sessions are confidential, unhurried and free of judgement. You can speak honestly about what is on your mind, in your own words and at your own pace.',
   },
   {
     kicker: 'Understand',

@@ -12,8 +12,8 @@ The creative concept is a journey **from overwhelm to calm**. The palette moves 
 | Language | TypeScript (strict) |
 | Interactive islands | React 19 (`client:idle` / `client:visible` / `client:load`) |
 | Motion | GSAP 3 + ScrollTrigger + SplitText, Lenis smooth scroll |
-| 3D | Three.js (custom shaders, adaptive quality, lazy-loaded) |
-| Fonts | Self-hosted Fraunces Variable + Instrument Sans Variable (Fontsource) |
+| 3D | Homepage: raw WebGL raymarched SDF sculpture (no library). Breathing page: Three.js. Both lazy-loaded with adaptive quality |
+| Fonts | Self-hosted Plus Jakarta Sans Variable + Newsreader Variable as a minor accent (Fontsource) |
 | SEO | `@astrojs/sitemap`, JSON-LD, generated `robots.txt` |
 
 ## Getting started
@@ -76,14 +76,16 @@ src/
   components/
     seo/Seo.astro           Title/meta/canonical/OG/Twitter + JSON-LD @graph
     layout/                 Header (adaptive theme, mobile menu), Footer, Cursor
-    ui/                     Button, Logo, MindMark (signature head SVG), Sigil (generative thread marks), Portrait, Photo, InsightCard
-    sections/home/          MindStage (sticky canvas, chapter rail, progress), Hero, Chapters, Intro, TherapistFeature
+    ui/                     Button, Logo, Sigil (generative thread marks), Portrait, Photo, InsightCard
+    sections/home/          MindStage (sticky arch, sculpture, chapter rail, progress), Hero, Chapters, Intro, TherapistFeature
     sections/shared/        PageHero, ServicesIndex (areas | full), SupportFinder, PhotoBand, Approach, Expectations, MomentOfCalm, Faq, ClosingCta
     islands/                React: MindScene, BreathingSanctuary, EnquiryForm, TemperamentJourney
   lib/
     motion/                 GSAP setup, Lenis, declarative reveals, header, cursor, magnetic, accordion
-    three/                  Mind form engine and shaders, organic form (breathing page), capability detection
-    mind/geometry.ts        Shared, seeded geometry for the mind form and its SVG fallback
+    mind/sculpture.ts       Homepage sculpture: raw WebGL renderer, adaptive scale, pointer light
+    mind/sculptureShader.ts Raymarched SDF shader (fluid streams, head, gyroid lattice, linked rings)
+    mind/geometry.ts        Seeded geometry used by Sigil
+    three/                  Organic form (breathing page), capability detection
     breath/                 Breathing patterns + opt-in tone
     utils/                  Organic shape maths, schema builders, formatting
   pages/                    Routes (home, about, therapist, services, insights, contact, breathe, privacy, photo-credits, 404, robots.txt)
@@ -92,11 +94,11 @@ src/
 
 ## Design system
 
-- **Tokens** live in `src/styles/tokens.css`: palette, fluid type scale, spacing, motion and z-index. Sections choose a theme with `data-theme="light|dark|night|linen"`, and the header recolours itself to match.
-- **Palette:** deep eucalyptus `#193C39` and night `#0F1F1D` for immersive sections; warm ivory `#F7F4ED` and a cool mist `#E9ECE6` for reading; muted sage `#819B8C`; champagne `#C5AF96` as the single warm accent on dark grounds, deepening to bronze `#7A5F45` on light grounds so text keeps at least 4.5:1 contrast; charcoal `#25302E` for body text. Measured ratios are noted beside each token. Older names (`--c-clay`, `--c-rose`, `--c-linen`…) remain as aliases of the new colours.
-- **Type:** Newsreader (variable, optical size) for headlines, Hanken Grotesk for body text and labels.
-- **Shape:** square or near-square edges (2px), hairline rules and numbered labels. Pills and heavily rounded cards have been removed.
-- **Signature:** the mind form (see below), its build-time SVG `MindMark`, and `Sigil.astro`, which draws each service and article a small knot of strands from the same flow field. All pure SVG at build time, with no image requests.
+- **Tokens** live in `src/styles/tokens.css`: palette, fluid type scale, spacing, motion and z-index. Sections choose a theme with `data-theme="light|dark|night|linen|sand"`, and the header recolours itself to match.
+- **Palette:** light grounds first. Porcelain `#F8F7F3` and white `#FDFCFA` for reading, mist green `#DCE8E2` / `#EBF2EE` and warm sand `#DCC9B8` / `#F1E9E0` for alternating sections, muted teal `#4E7770` (deepened to `#3D635C` for text and accents so small text keeps at least 4.5:1 on every light ground), and deep forest `#263E3B` for body text and the few dark sections (breathing, footer). Older token names remain as aliases of the new colours.
+- **Type:** Plus Jakarta Sans for headlines and body, with a clear weight hierarchy (headings 560, body regular). Newsreader is kept only as an optional `.serif` accent. Emphasis in headings is shown with colour, not italics.
+- **Shape:** soft radii (6, 14 and 28px), arch frames for imagery and the sculpture, hairline rules and numbered labels.
+- **Signature:** the homepage sculpture (see below). Transparent stills rendered from the same shader (`src/assets/brand/mind-*.png`) appear in page heroes and the closing call to action, and act as the fallback without WebGL. `Sigil.astro` still marks individual services.
 
 ## Motion system
 
@@ -114,15 +116,16 @@ Safeguards:
 - Initial hidden states only apply once the `js` class is present, so content stays fully readable without JavaScript.
 - A fallback timeout reveals everything if the motion script never boots.
 - `prefers-reduced-motion` disables smooth scrolling, parallax, scrubbing and shader motion.
-- WebGL pauses when offscreen or when the tab is hidden, scales its pixel density to the device, and falls back to the SVG MindMark.
+- WebGL pauses when offscreen or when the tab is hidden, scales its resolution to the device, and falls back to a still image.
 
-### The signature mind form (homepage)
+### The signature sculpture (homepage)
 
-- One continuous scroll narrative in four chapters, told by the same strands of particles: **Complexity** (strands traced through a flow field), **Awareness** (gathered into a woven sphere), **Understanding** (an abstract head in profile drawn as contour lines, with filaments and travelling signals inside) and **Integration** (helical strands on a slowly breathing torus). The last chapter's copy is careful not to promise an end to difficulty.
-- `MindStage.astro` measures where each chapter sits and broadcasts progress (0 to 3) as a `qc:mind` event; the chapter rail and the WebGL form both follow it. Scrolling is never hijacked.
-- The engine (`src/lib/three/mindForm.ts`) blends positions in the vertex shader with a per-particle stagger, so transitions read as a murmuration rather than a crossfade. The pointer parts the strands softly (mouse only).
-- Adaptive quality: strand count chosen per device, then pixel ratio and finally particle count are reduced if measured frame times are slow.
-- Reduced motion: no animation; the form renders a still frame of the nearest chapter. Without WebGL the build-time `MindMark` SVG is shown. The copy never depends on either.
+- A single porcelain form sits in a mist arch beside the hero and transforms continuously as you read four chapters: **Complexity** (beaded fluid streams circling the form), **Awareness** (the streams settle into a calm head in three-quarter view), **Understanding** (the cranium opens into a fine gyroid lattice with warm light inside, the face stays solid) and **Connection** (two linked rings). The last chapter's copy is careful not to promise an end to difficulty.
+- It is a raymarched signed distance field (`src/lib/mind/sculptureShader.ts`): each state is a distance function and the shader blends them, so the morph is genuinely continuous rather than a crossfade. Shading is a pearlescent porcelain with soft translucency, ambient occlusion and a palette-limited sheen.
+- `MindStage.astro` measures where each chapter sits and broadcasts progress (0 to 3) as a `qc:mind` event; the rail and the sculpture follow it. Scrolling is never hijacked.
+- Signature interaction: with a mouse, the light and the head turn gently towards the pointer. Touch devices are unaffected.
+- Adaptive quality: render scale starts below device pixel ratio and drops, followed by the raymarch step count, if frames are slow.
+- Reduced motion: the form holds still and snaps to the nearest whole state. Without WebGL the pre-rendered still is shown. The copy never depends on either.
 
 ## Photography
 
